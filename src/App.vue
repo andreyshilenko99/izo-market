@@ -21,6 +21,9 @@ export default {
   data: () => ({
     //
   }),
+  mounted() {
+    this.$store.dispatch("get_categories");
+  },
 };
 </script>
 <style lang="scss">

@@ -27,7 +27,7 @@ import { mapGetters } from "vuex";
 export default {
   name: "Catalog",
   computed: {
-    ...mapGetters(["page_title"]),
+    ...mapGetters(["page_title", "categories"]),
   },
   data: () => ({
     target: "",
@@ -41,54 +41,6 @@ export default {
         text: "Каталог",
         disabled: false,
         href: "/catalog",
-      },
-    ],
-    categories: [
-      {
-        id: 1,
-        title: "Гибкие магниты",
-        subCat: [
-          {
-            id: 1,
-            title: "Магнитный винил",
-          },
-          {
-            id: 2,
-            title: "Магнитная лента",
-          },
-          {
-            id: 3,
-            title: "Мягкое железо",
-          },
-          {
-            id: 4,
-            title: "Магнитная бумага",
-          },
-          {
-            id: 5,
-            title: "Магнитные наклейки",
-          },
-        ],
-        img: "./assets/img/magnit.png",
-      },
-      {
-        id: 2,
-        title: "Широкоформатные материалы",
-        subCat: [
-          {
-            id: 1,
-            title: "Ферропленка",
-          },
-          {
-            id: 2,
-            title: "Магнитный винил с ПВХ",
-          },
-          {
-            id: 3,
-            title: "Пленка самоклеящаяся",
-          },
-        ],
-        img: "./assets/img/magnit.png",
       },
     ],
   }),

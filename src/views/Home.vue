@@ -1,12 +1,447 @@
 <template>
-  <section class="home">Home</section>
+  <section class="home">
+    <div class="banners">
+      <v-carousel height="400" hide-delimiter-background show-arrows-on-hover>
+        <v-carousel-item v-for="banner in banners" :key="banner.id">
+          <v-sheet height="100%" class="banner">
+            <a :href="banner.link">
+              <img :src="banner.img" alt="" />
+            </a>
+          </v-sheet>
+        </v-carousel-item>
+      </v-carousel>
+    </div>
+    <div class="home_categories">
+      <div
+        class="home_categories-item"
+        v-for="category in categories"
+        :key="category.id"
+      >
+        <h2>{{ category.title }}</h2>
+        <div class="home_categories-list">
+          <div
+            class="home_categories-list--item"
+            v-for="item in category.subCat"
+            :key="item.id"
+          >
+            <a :href="'/category?id=' + category.id + '&sub=' + item.id">
+              <h5>{{ item.title }}</h5>
+              <img :src="item.img" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home_hits">
+      <div class="home_hits_left">
+        <h2>Хиты продаж</h2>
+        <div class="home_hits_list">
+          <div
+            class="home_hits-item product-item"
+            v-for="item in items"
+            :key="item.id"
+          >
+            <div class="item-panel">
+              <div class="item-panel--wrapper">
+                <span class="item-status--sale" v-if="item.status1 == 'sale'">
+                  <img src="../assets/img/fireRed.svg" class="mr-2" alt="" />
+                  Акция</span
+                >
+                <span
+                  class="item-status--new"
+                  v-if="item.status == 'new'"
+                  :style="item.status1 == 'sale' ? 'left: 100px' : 'left: 0px'"
+                  >Новинка</span
+                >
+              </div>
+
+              <span class="item-favorites"
+                ><img
+                  v-if="item.favorites"
+                  src="../assets/img/heartFav.svg"
+                  alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
+              /></span>
+            </div>
+            <img :src="item.img" alt="" />
+            <h5 class="item-title">{{ item.title }}</h5>
+            <p class="item-price">
+              {{ prettify(item.price) }} ₽
+              <span class="item-sale-price" v-if="item.sale_price"
+                >{{ item.sale_price }} ₽</span
+              >
+            </p>
+            <div class="item-buttons-wrapper">
+              <button class="btn">В корзину</button>
+              <div class="item-count--wrapper">
+                <v-icon class="item-count-icon">mdi-minus</v-icon>
+                <input type="text" class="item-count" value="1" />
+                <v-icon class="item-count-icon">mdi-plus</v-icon>
+              </div>
+            </div>
+            <button class="btn">Купить в 1 клик</button>
+
+            <div class="item-bottom">
+              <ul class="item-bottom-price">
+                <li
+                  class="item-bottom-el"
+                  v-for="sale in item.sales"
+                  :key="sale.id"
+                >
+                  <span>от {{ sale.count }} шт. </span>
+                  <span
+                    ><b>{{ sale.price }}</b> ₽ / шт.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="home_hits_right"></div>
+    </div>
+  </section>
 </template>
 
 <script>
-// @ is an alias to /src
+import { mapGetters } from "vuex";
 
 export default {
   name: "Home",
   components: {},
+  computed: {
+    ...mapGetters(["categories"]),
+  },
+  data: () => ({
+    banners: [
+      {
+        id: 1,
+        img: require("@/assets/img/banner1.jpg"),
+        link: "/",
+      },
+      {
+        id: 2,
+        img: require("@/assets/img/banner2.png"),
+        link: "/",
+      },
+    ],
+    items: [
+      {
+        id: 1,
+        title:
+          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
+        img: require("@/assets/img/magnit.png"),
+        price: 1870,
+        status: "new",
+        favorites: false,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
+      },
+      {
+        id: 2,
+        title:
+          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
+        img: require("@/assets/img/magnit.png"),
+        price: 2870,
+        sale_price: 3870,
+        status: "new",
+        status1: "sale",
+        favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
+      },
+      {
+        id: 3,
+        title:
+          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
+        img: require("@/assets/img/magnit.png"),
+        price: 2870,
+        sale_price: 3870,
+        status: "new",
+        status1: "sale",
+        favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
+      },
+      {
+        id: 4,
+        title:
+          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
+        img: require("@/assets/img/magnit.png"),
+        price: 2870,
+        sale_price: 3870,
+        status: "new",
+        status1: "sale",
+        favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
+      },
+      {
+        id: 5,
+        title:
+          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
+        img: require("@/assets/img/magnit.png"),
+        price: 2870,
+        sale_price: 3870,
+        status: "new",
+        status1: "sale",
+        favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
+      },
+      {
+        id: 5,
+        title:
+          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
+        img: require("@/assets/img/magnit.png"),
+        price: 2870,
+        sale_price: 3870,
+        status: "new",
+        status1: "sale",
+        favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
+      },
+    ],
+  }),
+  mounted() {},
+  methods: {
+    prettify(num) {
+      var n = num.toString();
+      var separator = " ";
+      return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
+    },
+  },
 };
 </script>
+<style lang="scss">
+.banners {
+  .v-carousel {
+    border-radius: 8px;
+  }
+  .banner {
+    img {
+      width: 100%;
+    }
+  }
+
+  .v-window__next,
+  .v-window__prev {
+    background: var(--color);
+  }
+
+  .v-carousel__controls {
+    .v-carousel__controls__item {
+      color: var(--color);
+    }
+  }
+}
+
+.home_categories {
+  .home_categories-item {
+    display: flex;
+    flex-wrap: wrap;
+
+    h2 {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .home_categories-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+
+      &--item {
+        a {
+          display: flex;
+          width: 100%;
+          height: 100%;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 15px;
+          text-align: center;
+        }
+
+        background: #f0f2f1;
+        border-radius: 15px;
+        width: 230px;
+        height: 230px;
+        transition: 0.3s;
+
+        h5 {
+          color: #000;
+        }
+
+        img {
+          width: 130px;
+        }
+
+        &:hover {
+          background: #fff;
+          box-shadow: 0px 3px 20px rgba(0, 5, 115, 0.1);
+        }
+      }
+    }
+  }
+}
+
+.home_hits {
+  display: flex;
+  margin-top: 70px;
+  column-gap: 20px;
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .home_hits_left {
+    width: 100%;
+  }
+  // .home_hits_right {
+  //   width: 10%;
+  // }
+
+  .home_hits_list {
+    display: flex;
+    flex-wrap: wrap;
+
+    .home_hits-item {
+      width: calc(25% - 20px);
+      margin: 10px;
+
+      .item-status--new {
+        font-size: 10px;
+      }
+      .item-status--sale {
+        font-size: 10px;
+      }
+
+      .btn {
+        padding: 0 5px;
+      }
+    }
+  }
+}
+</style>

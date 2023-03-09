@@ -17,7 +17,7 @@
             <li class="footer__nav-item">
               <img src="../assets/img/mark.svg" alt="" />195221,
               Санкт-Петербург, <br />
-              Богословская улица
+              Кораблестроителей 32
             </li>
             <li class="footer__nav-item">
               <img src="../assets/img/clock.svg" alt="" />Пн-Чт: 9:00 — 18:00
@@ -30,14 +30,12 @@
         <v-col class="col-3">
           <h3 class="footer-title">Каталог</h3>
           <ul class="footer__nav">
-            <li class="footer__nav-item"><a>Гибкие магниты</a></li>
-            <li class="footer__nav-item"><a>Магнитные инструменты</a></li>
-            <li class="footer__nav-item"><a>Крепления и держатели</a></li>
-            <li class="footer__nav-item"><a>Для офиса и школы</a></li>
-            <li class="footer__nav-item"><a>Постоянные магниты</a></li>
-            <li class="footer__nav-item"><a>Лечебные магниты</a></li>
-            <li class="footer__nav-item"><a>Для дома и авто</a></li>
-            <li class="footer__nav-item"><a>Заготовки для магнитов</a></li>
+            <li class="footer__nav-item"><a>Магнитный винил</a></li>
+            <li class="footer__nav-item"><a>Магнитный винил с ПВХ</a></li>
+            <li class="footer__nav-item"><a>Ферропленка</a></li>
+            <li class="footer__nav-item"><a>Матовая пленка</a></li>
+            <li class="footer__nav-item"><a>Глянцевая пленка</a></li>
+            <li class="footer__nav-item"><a>Soft-Touch пленка</a></li>
           </ul>
         </v-col>
         <v-col class="col-3">

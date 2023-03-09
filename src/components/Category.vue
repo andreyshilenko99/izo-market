@@ -20,7 +20,11 @@
       <div class="category__items">
         <div class="category__items-panel"></div>
 
-        <div class="category__item" v-for="item in items" :key="item.id">
+        <div
+          class="category__item product-item"
+          v-for="item in items"
+          :key="item.id"
+        >
           <div class="item-panel">
             <div class="item-panel--wrapper">
               <span class="item-status--sale" v-if="item.status1 == 'sale'">
@@ -342,7 +346,10 @@ export default {
             text: "Магнитный винил", // получать название подкатегории
             disabled: false,
             href:
-              "/category?id=" + this.category_id + "&sub" + this.subcategory_id,
+              "/category?id=" +
+              this.category_id +
+              "&sub=" +
+              this.subcategory_id,
           });
         }
       } else {
@@ -411,151 +418,157 @@ export default {
     .category__items-panel {
       width: 100%;
     }
+  }
+}
+.product-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+  padding: 10px;
+  border-radius: 4px;
+  transition: 0.3s;
 
-    .category__item {
-      position: relative;
+  &:hover {
+    box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.08);
+
+    .item-title{
+      color: var(--color);
+    }
+  }
+
+  .item-title {
+    height: 100px;
+  }
+
+  .btn {
+    padding: 0 8px;
+  }
+
+  .item-bottom {
+    margin-top: 10px;
+    .item-bottom-price {
       display: flex;
       flex-direction: column;
-      width: 30%;
-      padding: 10px;
+      row-gap: 3px;
+      .item-bottom-el {
+        padding: 0px 8px;
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #e4e4e4;
+        border-radius: 4px;
+        color: #969696;
+      }
+    }
+  }
+
+  .item-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+
+    &--wrapper {
+      display: flex;
+      column-gap: 10px;
+    }
+  }
+
+  .item-status--new {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-family: "Montserrat";
+    border: 2px solid var(--color);
+    font-weight: bold;
+    color: var(--color);
+    text-transform: uppercase;
+    padding: 4px 6px;
+  }
+
+  .item-favorites {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    img {
+      height: 24px;
+    }
+  }
+
+  .item-status--sale {
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Montserrat";
+    top: 0;
+    left: 0;
+    border: 2px solid #ffce4c;
+    background: #ffce4c;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 4px 10px;
+
+    img {
+      width: 14px;
+    }
+  }
+
+  .item-price {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    font-size: 16px;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  .item-sale-price {
+    position: relative;
+    color: #1b2339;
+    font-size: 14px;
+    opacity: 0.6;
+
+    &::after {
+      content: "";
+      background: #eb5757;
+      bottom: 50%;
+      height: 2px;
+      left: 0;
+      position: absolute;
+      -webkit-transform: skewY(-12deg);
+      transform: skewY(-12deg);
+      width: 100%;
+    }
+  }
+
+  .item-buttons-wrapper {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 5px;
+
+    .item-count--wrapper {
+      display: flex;
+      justify-content: center;
+      column-gap: 5px;
+      border: 2px solid #e4e4e4;
       border-radius: 4px;
-      transition: 0.3s;
+      height: 40px;
+      flex-grow: 1;
 
-      &:hover {
-        box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.08);
+      input {
+        text-align: center;
+        width: 40px;
+        outline: none;
       }
 
-      .item-title {
-        height: 100px;
-      }
-
-      .btn {
-        padding: 0 8px;
-      }
-
-      .item-bottom {
-        margin-top: 10px;
-        .item-bottom-price {
-          display: flex;
-          flex-direction: column;
-          row-gap: 3px;
-          .item-bottom-el {
-            padding: 0px 8px;
-            display: flex;
-            justify-content: space-between;
-            border: 1px solid #e4e4e4;
-            border-radius: 4px;
-            color: #969696;
-          }
-        }
-      }
-
-      .item-panel {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 30px;
-
-        &--wrapper {
-          display: flex;
-          column-gap: 10px;
-        }
-      }
-
-      .item-status--new {
-        font-size: 12px;
-        font-family: "Montserrat";
-        border: 2px solid var(--color);
-        font-weight: bold;
-        color: var(--color);
-        text-transform: uppercase;
-        padding: 4px 6px;
-      }
-
-      .item-favorites {
+      .item-count-icon {
         cursor: pointer;
-        display: flex;
-        align-items: center;
-
-        img {
-          height: 24px;
-        }
-      }
-
-      .item-status--sale {
-        font-size: 12px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: "Montserrat";
-        top: 0;
-        left: 0;
-        border: 2px solid #ffce4c;
-        background: #ffce4c;
-        color: #fff;
-        font-weight: bold;
-        text-transform: uppercase;
-        padding: 4px 10px;
-
-        img {
-          width: 14px;
-        }
-      }
-
-      .item-price {
-        display: flex;
-        align-items: center;
-        column-gap: 10px;
-        font-size: 16px;
-        margin-top: 15px;
-        font-weight: bold;
-      }
-
-      .item-sale-price {
-        position: relative;
-        color: #1b2339;
-        font-size: 14px;
-        opacity: 0.6;
-
-        &::after {
-          content: "";
-          background: #eb5757;
-          bottom: 50%;
-          height: 2px;
-          left: 0;
-          position: absolute;
-          -webkit-transform: skewY(-12deg);
-          transform: skewY(-12deg);
-          width: 100%;
-        }
-      }
-
-      .item-buttons-wrapper {
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        column-gap: 5px;
-
-        .item-count--wrapper {
-          display: flex;
-          justify-content: center;
-          column-gap: 5px;
-          border: 2px solid #e4e4e4;
-          border-radius: 4px;
-          height: 40px;
-          flex-grow: 1;
-
-          input {
-            text-align: center;
-            width: 40px;
-            outline: none;
-          }
-
-          .item-count-icon {
-            cursor: pointer;
-          }
-        }
       }
     }
   }
