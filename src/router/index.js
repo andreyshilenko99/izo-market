@@ -1,9 +1,10 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
-import Home from "../views/Home.vue";
-import About from "../views/About.vue";
-import Catalog from "../views/Catalog.vue";
+import Backet from "../components/Backet.vue";
+import Contacts from "../components/Contacts.vue";
 import Category from "../components/Category.vue";
+import Home from "../views/Home.vue";
+import Catalog from "../views/Catalog.vue";
 
 Vue.use(VueRouter);
 
@@ -24,9 +25,14 @@ const routes = [
     component: Category,
   },
   {
-    path: "/about",
-    name: "About",
-    component: About,
+    path: "/contacts",
+    name: "Contacts",
+    component: Contacts,
+  },
+  {
+    path: "/backet",
+    name: "Backet",
+    component: Backet,
   },
 ];
 

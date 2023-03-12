@@ -7,6 +7,10 @@ export const store = new Vuex.Store({
   state: {
     page_title: "",
     categories: [],
+    backet: {
+      items: [],
+      count: 0,
+    },
   },
   getters: {
     page_title: (state) => {
@@ -15,6 +19,12 @@ export const store = new Vuex.Store({
     categories: (state) => {
       return state.categories;
     },
+    backet_items: (state) => {
+      return state.backet.items;
+    },
+    backet_count: (state) => {
+      return state.backet.count;
+    },
   },
   mutations: {
     set_title: (state, payload) => {
@@ -22,6 +32,27 @@ export const store = new Vuex.Store({
     },
     set_categories: (state, payload) => {
       state.categories = payload;
+    },
+    add_item: (state, payload) => {
+      state.backet.count++;
+      state.backet.items.push(payload);
+    },
+    changeCount: (state, payload) => {
+      state.backet.items.find((el) => el.id == payload.id).count +=
+        payload.count;
+      console.log(state.backet.items);
+    },
+    item_minus_count: (state, payload) => {
+      state.backet.items.find((el) => el.id == payload.id).count--;
+    },
+    item_plus_count: (state, payload) => {
+      state.backet.items.find((el) => el.id == payload.id).count++;
+    },
+    delete_item: (state, payload) => {
+      state.backet.count--;
+      state.backet.items = state.backet.items.filter(
+        (el) => el.id !== payload.id
+      );
     },
   },
   actions: {
@@ -137,6 +168,27 @@ export const store = new Vuex.Store({
         });
 
       context.commit("set_categories", res);
+    },
+    add_item_in_backet: (context, payload) => {
+      let item = context.state.backet.items.find((el) => el.id == payload.id);
+      if (item) {
+        context.commit("changeCount", payload);
+      } else {
+        context.commit("add_item", payload);
+      }
+    },
+    item_minus_count: (context, payload) => {
+      let item = context.state.backet.items.find((el) => el.id == payload.id);
+      if (item.count == 1) {
+        context.commit("delete_item", payload);
+      }
+      context.commit("item_minus_count", payload);
+    },
+    item_plus_count: (context, payload) => {
+      context.commit("item_plus_count", payload);
+    },
+    delete_item: (context, payload) => {
+      context.commit("delete_item", payload);
     },
   },
   modules: {},

@@ -385,7 +385,7 @@ export default {
         }
 
         background: #f0f2f1;
-        border-radius: 15px;
+        border-radius: 4px;
         width: 230px;
         height: 230px;
         transition: 0.3s;

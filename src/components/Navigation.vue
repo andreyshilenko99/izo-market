@@ -78,16 +78,17 @@
               <span>Избранное</span>
             </router-link>
           </div>
-          <div class="nav-icon">
+          <!-- <div class="nav-icon">
             <router-link to="" class="nav-icon-link">
               <img src="../assets/img/user.svg" alt="" />
               <span>Профиль</span>
             </router-link>
-          </div>
+          </div> -->
           <div class="nav-icon">
-            <router-link to="" class="nav-icon-link">
+            <router-link to="/backet" class="nav-icon-link nav-icon-backet">
               <img src="../assets/img/cart.svg" alt="" />
               <span>Корзина</span>
+              <i>{{ backet_count }}</i>
             </router-link>
           </div>
           <div class="nav__main-right--bottom">
@@ -102,9 +103,6 @@
 
               <router-link to="/contacts" class="nav__main-menu--items text"
                 >Контакты</router-link
-              >
-              <router-link to="/about" class="nav__main-menu--items text"
-                >О компании</router-link
               >
               <router-link to="/catalog" class="nav__main-menu--items text"
                 >Каталог</router-link
@@ -125,8 +123,13 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
+
 export default {
   name: "Navigation",
+  computed: {
+    ...mapGetters(["backet_count"]),
+  },
 
   data: () => ({
     dialog: false,
@@ -213,6 +216,27 @@ body .primary--text {
           width: 24px;
         }
       }
+      .nav-icon-backet {
+        position: relative;
+
+        i {
+          position: absolute;
+          min-width: 18px;
+          min-height: 18px;
+          font-size: 11px;
+          line-height: 13px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--color);
+          border-radius: 50%;
+          color: #ffffff;
+
+          top: -3px;
+          right: 12px;
+        }
+      }
+
       .nav__main-right--bottom {
         width: 100%;
         height: 40px;
@@ -248,14 +272,6 @@ body .primary--text {
 }
 .thanks-dialog {
   text-align: center;
-  .thanks-text {
-    .btn {
-      background: #fff;
-      border: 1px solid var(--color);
-      margin: 0 auto;
-      color: var(--color);
-    }
-  }
 }
 .call-dialog {
   display: flex;
@@ -332,6 +348,15 @@ body .primary--text {
   }
 
   .mdi {
+    color: #fff;
+  }
+}
+.btn-invert {
+  background: #fff;
+  border: 1px solid var(--color);
+  margin: 0 auto;
+  color: var(--color);
+  &:hover {
     color: #fff;
   }
 }

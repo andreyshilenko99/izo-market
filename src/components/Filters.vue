@@ -2,11 +2,11 @@
   <div class="filters">
     <div class="filters_top">
       <h4>Фильтры</h4>
-      <a class="folters-clear" v-if="active">
+      <a class="filters-clear" v-if="active">
         <img src="../assets/img/refresh.svg" alt="" /> Очистить</a
       >
     </div>
-    <div class="folters_availability">
+    <div class="filters_availability">
       <v-checkbox label="В наличии"></v-checkbox>
     </div>
     <div class="filters_price">
@@ -62,7 +62,7 @@ import "../../node_modules/multi-range-slider-vue/MultiRangeSliderBarOnly.css";
 export default {
   name: "Filters",
   data: () => ({
-    active: false,
+    active: true,
     barMinValue: 1000,
     barMaxValue: 90000,
     maxPrice: 10000,

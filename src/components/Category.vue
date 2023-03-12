@@ -24,6 +24,7 @@
           class="category__item product-item"
           v-for="item in items"
           :key="item.id"
+          :id="'item-' + item.id"
         >
           <div class="item-panel">
             <div class="item-panel--wrapper">
@@ -55,7 +56,7 @@
             >
           </p>
           <div class="item-buttons-wrapper">
-            <button class="btn">В корзину</button>
+            <button class="btn" @click="addItem(item)">В корзину</button>
             <div class="item-count--wrapper">
               <v-icon class="item-count-icon">mdi-minus</v-icon>
               <input type="text" class="item-count" value="1" />
@@ -356,6 +357,13 @@ export default {
         router.push("/catalog");
       }
     },
+    addItem(item) {
+      let elem = document.querySelector("#item-" + item.id);
+      let count = elem.querySelector(".item-count").value;
+
+      item.count = Number(count);
+      this.$store.dispatch("add_item_in_backet", item);
+    },
   },
   mounted() {
     this.$store.dispatch("set_title", "Магнитный винил");
@@ -432,7 +440,7 @@ export default {
   &:hover {
     box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.08);
 
-    .item-title{
+    .item-title {
       color: var(--color);
     }
   }
