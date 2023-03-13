@@ -8,8 +8,12 @@ export const store = new Vuex.Store({
     page_title: "",
     categories: [],
     backet: {
-      items: [],
-      count: 0,
+      items: localStorage.getItem("items")
+        ? JSON.parse(localStorage.getItem("items"))
+        : 0,
+      count: localStorage.getItem("count")
+        ? Number(localStorage.getItem("count"))
+        : 0,
     },
   },
   getters: {
@@ -40,7 +44,6 @@ export const store = new Vuex.Store({
     changeCount: (state, payload) => {
       state.backet.items.find((el) => el.id == payload.id).count +=
         payload.count;
-      console.log(state.backet.items);
     },
     item_minus_count: (state, payload) => {
       state.backet.items.find((el) => el.id == payload.id).count--;
@@ -53,6 +56,28 @@ export const store = new Vuex.Store({
       state.backet.items = state.backet.items.filter(
         (el) => el.id !== payload.id
       );
+      if (state.backet.items.length == 0) {
+        state.backet.count = 0;
+      }
+    },
+    updateLocalStorage: (state) => {
+      if (localStorage.getItem("items")) {
+        let items = localStorage.getItem("items");
+        let count = localStorage.getItem("count");
+
+        items = state.backet.items;
+        count = state.backet.count;
+
+        localStorage.setItem("items", JSON.stringify(items));
+        localStorage.setItem("count", JSON.stringify(count));
+      } else {
+        localStorage.setItem("items", JSON.stringify(state.backet.items));
+        localStorage.setItem("count", JSON.stringify(state.backet.count));
+      }
+    },
+    delete_all_items: (state) => {
+      state.backet.items = [];
+      state.backet.count = 0;
     },
   },
   actions: {
@@ -176,19 +201,28 @@ export const store = new Vuex.Store({
       } else {
         context.commit("add_item", payload);
       }
+      context.commit("updateLocalStorage");
     },
     item_minus_count: (context, payload) => {
       let item = context.state.backet.items.find((el) => el.id == payload.id);
       if (item.count == 1) {
         context.commit("delete_item", payload);
+      } else {
+        context.commit("item_minus_count", payload);
       }
-      context.commit("item_minus_count", payload);
+      context.commit("updateLocalStorage");
     },
     item_plus_count: (context, payload) => {
       context.commit("item_plus_count", payload);
+      context.commit("updateLocalStorage");
     },
     delete_item: (context, payload) => {
       context.commit("delete_item", payload);
+      context.commit("updateLocalStorage");
+    },
+    delete_all_items: (context) => {
+      context.commit("delete_all_items");
+      context.commit("updateLocalStorage");
     },
   },
   modules: {},

@@ -1,31 +1,70 @@
 <template>
   <div class="catalog">
-    <div class="breadcrumbs">Главная / Гибкие магниты / Магнитный винил</div>
-    <h1>Каталог товаров</h1>
-    <div class="catalog__main-categories">
-      <div class="catalog__main-card">
-        <h2>Гибкие магниты</h2>
-        <h3>
-          <router-link to="/catalog/category">Магнитный винил</router-link>
-        </h3>
-      </div>
+    <div class="breadcrumbs">
+      <v-breadcrumbs :items="breadcrumbs"></v-breadcrumbs>
     </div>
+    <h1>Каталог товаров</h1>
   </div>
 </template>
 
 <script>
+import router from "../router";
+
 export default {
   name: "Item",
   data: () => ({
-    categories: [
+    category_id: 1,
+    subcategory_id: 1,
+    item_id: router.history.current.query.id,
+    breadcrumbs: [
       {
-        id: 1,
-        title:
-          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: "./assets/img/magnit.png",
+        text: "Главная",
+        disabled: false,
+        href: "/",
+      },
+      {
+        text: "Каталог",
+        disabled: false,
+        href: "/catalog",
       },
     ],
   }),
+  methods: {
+    initBreadCrumbs() {
+      if (this.category_id) {
+        this.breadcrumbs.push({
+          text: "Гибкие магниты", // получать название катеогрии
+          disabled: false,
+          href: "/category?id=" + this.category_id,
+        });
+
+        if (this.subcategory_id) {
+          this.breadcrumbs.push({
+            text: "Магнитный винил", // получать название подкатегории
+            disabled: false,
+            href:
+              "/category?id=" +
+              this.category_id +
+              "&sub=" +
+              this.subcategory_id,
+          });
+        }
+
+        if (this.item_id) {
+          this.breadcrumbs.push({
+            text: "Лента 1", // получать название подкатегории
+            disabled: false,
+            href: "",
+          });
+        }
+      } else {
+        router.push("/catalog");
+      }
+    },
+  },
+  mounted() {
+    this.initBreadCrumbs();
+  },
   components: {},
 };
 </script>

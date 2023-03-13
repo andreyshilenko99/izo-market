@@ -48,7 +48,11 @@
             /></span>
           </div>
           <img :src="item.img" alt="" />
-          <h5 class="item-title">{{ item.title }}</h5>
+          <h5 class="item-title">
+            <router-link :to="'/item?id=' + item.id">{{
+              item.title
+            }}</router-link>
+          </h5>
           <p class="item-price">
             {{ prettify(item.price) }} ₽
             <span class="item-sale-price" v-if="item.sale_price"
@@ -56,11 +60,36 @@
             >
           </p>
           <div class="item-buttons-wrapper">
-            <button class="btn" @click="addItem(item)">В корзину</button>
+            <button
+              v-if="itemInBacket(item)"
+              class="btn btn-invert"
+              @click="addItem(item)"
+            >
+              В корзине
+            </button>
+            <button
+              v-else
+              class="btn"
+              @click="
+                addItem(item);
+                changeBtn($event);
+              "
+            >
+              В корзину
+            </button>
             <div class="item-count--wrapper">
-              <v-icon class="item-count-icon">mdi-minus</v-icon>
-              <input type="text" class="item-count" value="1" />
-              <v-icon class="item-count-icon">mdi-plus</v-icon>
+              <v-icon class="item-count-icon" @click="itemMinusCount"
+                >mdi-minus</v-icon
+              >
+              <input
+                @keypress="onlyNumber"
+                type="text"
+                class="item-count"
+                value="1"
+              />
+              <v-icon class="item-count-icon" @click="itemPlusCount"
+                >mdi-plus</v-icon
+              >
             </div>
           </div>
           <button class="btn">Купить в 1 клик</button>
@@ -164,27 +193,27 @@ export default {
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 1870,
-        status: "new",
+        status: "",
         favorites: false,
         sales: [
           {
             id: 1,
-            count: 8,
+            count: 4,
             price: 395,
           },
           {
             id: 2,
-            count: 14,
+            count: 8,
             price: 370,
           },
           {
             id: 3,
-            count: 31,
+            count: 12,
             price: 320,
           },
           {
             id: 4,
-            count: 100,
+            count: 18,
             price: 300,
           },
         ],
@@ -328,6 +357,12 @@ export default {
     Filters,
   },
   methods: {
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if ((keyCode < 48 || keyCode > 57) && keyCode !== 46) {
+        $event.preventDefault();
+      }
+    },
     // функция для создания пробела между тысячами (1 000, 12 000)
     prettify(num) {
       var n = num.toString();
@@ -346,11 +381,7 @@ export default {
           this.breadcrumbs.push({
             text: "Магнитный винил", // получать название подкатегории
             disabled: false,
-            href:
-              "/category?id=" +
-              this.category_id +
-              "&sub=" +
-              this.subcategory_id,
+            href: "",
           });
         }
       } else {
@@ -363,6 +394,39 @@ export default {
 
       item.count = Number(count);
       this.$store.dispatch("add_item_in_backet", item);
+    },
+    itemInBacket(item) {
+      let items = JSON.parse(localStorage.getItem("items"));
+      if (items.find((el) => el.id == item.id)) {
+        return true;
+      }
+      return false;
+    },
+    itemPlusCount(elem) {
+      let parentBtn = elem.srcElement;
+      parentBtn = parentBtn.parentElement;
+
+      let valueItem = parentBtn.querySelector(".item-count");
+      if (Number(valueItem.value) <= 1) {
+        valueItem.value = 1;
+      }
+      valueItem.value = Number(valueItem.value) + 1;
+    },
+    itemMinusCount(elem) {
+      let parentBtn = elem.srcElement;
+      parentBtn = parentBtn.parentElement;
+
+      let valueItem = parentBtn.querySelector(".item-count");
+      if (Number(valueItem.value) <= 1) {
+        valueItem.value = 1;
+      } else {
+        valueItem.value = Number(valueItem.value) - 1;
+      }
+    },
+    changeBtn(e) {
+      let elem = e.srcElement;
+      elem.innerHTML = "В корзине";
+      elem.classList.add("btn-invert");
     },
   },
   mounted() {
@@ -441,11 +505,16 @@ export default {
     box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.08);
 
     .item-title {
-      color: var(--color);
+      a {
+        color: var(--color);
+      }
     }
   }
 
   .item-title {
+    a {
+      color: #000;
+    }
     height: 100px;
   }
 
@@ -475,6 +544,7 @@ export default {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 30px;
+    height: 30px;
 
     &--wrapper {
       display: flex;
@@ -577,6 +647,10 @@ export default {
 
       .item-count-icon {
         cursor: pointer;
+
+        &::after {
+          display: none;
+        }
       }
     }
   }

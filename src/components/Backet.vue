@@ -2,13 +2,13 @@
   <div class="backet">
     <h1>
       Корзина
-      <a class="backet-clear" v-if="active">
+      <a class="backet-clear" v-if="backet_count !== 0" @click="deleteAllItems">
         <img src="../assets/img/refresh.svg" alt="" /> Очистить</a
       >
     </h1>
     <div class="backet_wrapper">
       <div class="backet_main">
-        <div class="backet_items" v-if="backet_items">
+        <div class="backet_items">
           <div class="backet-item" v-for="item in backet_items" :key="item.id">
             <img class="backet-item--logo" :src="item.img" alt="" />
             <div class="backet-item--title">
@@ -39,6 +39,159 @@
             </div>
           </div>
         </div>
+        <div class="backet_form">
+          <h2>Оформление заказа</h2>
+          <form class="backet-form">
+            <h4>Контактные данные получателя</h4>
+
+            <label class="backet-form--label">
+              Имя *
+              <input
+                type="text"
+                name="name"
+                v-model="uName"
+                placeholder="Введите имя"
+              />
+            </label>
+            <label class="backet-form--label">
+              Телефон *
+              <input
+                type="text"
+                name="phone"
+                v-model="uPhone"
+                placeholder="Введите телефон"
+              />
+            </label>
+            <label class="backet-form--label">
+              E-mail *
+              <input
+                type="text"
+                name="email"
+                v-model="uEmail"
+                placeholder="Введите e-mail"
+              />
+            </label>
+            <h4>Способ доставки</h4>
+            <div class="backet-form--radios">
+              <div
+                class="backet-form--radio"
+                :class="deliveryIs ? 'active-border' : ''"
+              >
+                <input
+                  id="deliveryRadio"
+                  type="radio"
+                  v-model="deliveryIs"
+                  :value="true"
+                />
+                <label for="deliveryRadio">
+                  Доставка
+                  <p>
+                    Доставка по Санкт-Петербургу (в предалх КАД), Москве (в
+                    предалх МКАД), Екатеринбургу дата и детали согласовываются с
+                    менеджером
+                  </p>
+                </label>
+              </div>
+              <div
+                class="backet-form--radio"
+                :class="!deliveryIs ? 'active-border' : ''"
+              >
+                <input
+                  id="selfRadio"
+                  type="radio"
+                  v-model="deliveryIs"
+                  :value="false"
+                />
+                <label for="selfRadio">
+                  Самовывоз
+                  <p>
+                    Санкт-Петербург, Москва, Екатеринбург, наличие товара
+                    согласовывается менеджером
+                  </p>
+                </label>
+              </div>
+            </div>
+
+            <div class="backet-form--delivery" v-if="deliveryIs">
+              <label class="backet-form--label">
+                Адрес доставки *
+                <input
+                  type="text"
+                  name="address"
+                  v-model="uAddress"
+                  placeholder="Введите адрес"
+                />
+              </label>
+              <label class="backet-form--label">
+                Лицо, принимающее груз *
+                <input
+                  type="text"
+                  name="fio"
+                  v-model="uFIO"
+                  placeholder="Введите ФИО"
+                />
+              </label>
+              <label class="backet-form--label">
+                Контактный телефон *
+                <input
+                  type="text"
+                  name="udopphone"
+                  v-model="uDopPhone"
+                  placeholder="Введите телефон"
+                />
+              </label>
+            </div>
+
+            <h4>Способ оплаты</h4>
+            <div class="backet-form--radios">
+              <div
+                class="backet-form--radio"
+                :class="cashIs ? 'active-border' : ''"
+              >
+                <input
+                  id="cashRadio"
+                  type="radio"
+                  v-model="cashIs"
+                  :value="true"
+                />
+                <label for="cashRadio">
+                  Наличными
+                  <p>
+                    Оплата наличными или картой при получении товара курьером
+                    или в офисе компании
+                  </p>
+                </label>
+              </div>
+              <div
+                class="backet-form--radio"
+                :class="!cashIs ? 'active-border' : ''"
+              >
+                <input
+                  id="cardRadio"
+                  type="radio"
+                  v-model="cashIs"
+                  :value="false"
+                />
+                <label for="cardRadio">
+                  Безналичная оплата от юр. лица
+                  <p>
+                    Счет выставляется после согласования с менеджером стоимости,
+                    наличия и условий поставки.
+                  </p>
+                </label>
+              </div>
+            </div>
+
+            <label class="backet-form--label">
+              Комментарий к заказу
+              <textarea
+                name="comment"
+                v-model="uComment"
+                placeholder="Введите комментарий"
+              />
+            </label>
+          </form>
+        </div>
       </div>
       <div class="backet_total">
         <div class="backet_total-main">
@@ -51,7 +204,7 @@
           <span class="backet_total-value">Согласовывается с менеджером</span>
 
           <h3>Итого</h3>
-          <b class="backet_total-value backet_total-price" v-if="backet_items"
+          <b class="backet_total-value backet_total-price"
             >{{ backetTotalPrice() }} ₽</b
           >
           <button class="btn">Оформить заказ</button>
@@ -75,6 +228,15 @@ export default {
   },
   data: () => ({
     active: true,
+    uName: "",
+    uPhone: "",
+    uEmail: "",
+    uAddress: "",
+    uFIO: "",
+    uDopPhone: "",
+    uComment: "",
+    deliveryIs: true,
+    cashIs: true,
   }),
   methods: {
     itemTotalPrice(price, count) {
@@ -88,11 +250,13 @@ export default {
     deleteItem(item) {
       this.$store.dispatch("delete_item", item);
     },
+    deleteAllItems() {
+      this.$store.dispatch("delete_all_items");
+    },
     backetTotalPrice() {
       let sum = 0;
 
       this.backet_items.forEach((e) => {
-        console.log(e);
         sum += e.price * e.count;
       });
 
@@ -136,7 +300,10 @@ export default {
       width: calc(100% - 350px);
     }
     .backet_total {
+      position: sticky;
+      top: 130px;
       width: 320px;
+      height: 420px;
 
       &-main {
         display: flex;
@@ -245,6 +412,108 @@ export default {
 
     .item-count-icon {
       cursor: pointer;
+      &::after {
+        display: none;
+      }
+    }
+  }
+  .backet_form {
+    margin-top: 50px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 30px;
+
+    .backet-form {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+
+      h4 {
+        margin-bottom: 15px;
+      }
+
+      .backet-form--label {
+        margin-bottom: 25px;
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+
+        input {
+          outline: none;
+          padding: 12px 15px;
+          background: #ffffff;
+          border: 1px solid #e4e4e4;
+          border-radius: 4px;
+
+          ::placeholder {
+            color: #a2a2a2;
+          }
+        }
+
+        textarea {
+          outline: none;
+          padding: 12px 15px;
+          background: #ffffff;
+          border: 1px solid #e4e4e4;
+          border-radius: 4px;
+          resize: none;
+
+          ::placeholder {
+            color: #a2a2a2;
+          }
+        }
+      }
+      .backet-form--radios {
+        display: flex;
+        justify-content: space-between;
+      }
+      .backet-form--radio {
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        width: 48%;
+        padding-top: 15px;
+        padding-right: 15px;
+        padding-bottom: 10px;
+        padding-left: 50px;
+        border: 2px solid transparent;
+        margin-bottom: 25px;
+
+        input {
+          display: none;
+
+          &:checked ~ label {
+            ::before {
+              background: url(../assets/img/radioChecked.svg);
+            }
+          }
+        }
+
+        &.active-border {
+          border: 2px solid var(--color);
+        }
+
+        label {
+          position: relative;
+          font-weight: bold;
+
+          ::before {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url(../assets/img/radio.svg) no-repeat;
+            background-size: contain;
+            left: -35px;
+            top: 3px;
+          }
+          p {
+            margin-top: 10px;
+            font-weight: normal;
+          }
+        }
+      }
     }
   }
 }

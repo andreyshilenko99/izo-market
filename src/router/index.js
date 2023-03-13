@@ -1,6 +1,7 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
 import Backet from "../components/Backet.vue";
+import Item from "../components/Item.vue";
 import Contacts from "../components/Contacts.vue";
 import Category from "../components/Category.vue";
 import Home from "../views/Home.vue";
@@ -33,6 +34,11 @@ const routes = [
     path: "/backet",
     name: "Backet",
     component: Backet,
+  },
+  {
+    path: "/item",
+    name: "Item",
+    component: Item,
   },
 ];
 
