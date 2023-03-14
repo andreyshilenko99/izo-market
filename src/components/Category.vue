@@ -397,8 +397,10 @@ export default {
     },
     itemInBacket(item) {
       let items = JSON.parse(localStorage.getItem("items"));
-      if (items.find((el) => el.id == item.id)) {
-        return true;
+      if(items){
+          if (items.find((el) => el.id == item.id)) {
+            return true;
+          }
       }
       return false;
     },
@@ -545,6 +547,7 @@ export default {
     justify-content: space-between;
     margin-bottom: 30px;
     height: 30px;
+    column-gap: 5px;
 
     &--wrapper {
       display: flex;
