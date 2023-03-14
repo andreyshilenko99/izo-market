@@ -114,4 +114,9 @@ footer.footer {
     color: #8a8a8a;
   }
 }
+@media screen and (max-width: 1000px) {
+    footer.footer .footer_links .footer__nav-item{
+        font-size: 14px;
+    }
+}
 </style>
