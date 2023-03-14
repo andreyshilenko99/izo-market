@@ -39,7 +39,7 @@
             </div>
           </div>
         </div>
-        <div class="backet_form">
+        <div class="backet_form" v-if="backet_count !== 0">
           <h2>Оформление заказа</h2>
           <form class="backet-form">
             <h4>Контактные данные получателя</h4>
