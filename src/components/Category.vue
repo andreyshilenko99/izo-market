@@ -43,7 +43,7 @@
             <span class="item-favorites"
               ><img
                 v-if="item.favorites"
-                src="../assets/img/heartFav.svg"
+                src="../assets/img/heartFavActive.svg"
                 alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
             /></span>
           </div>
@@ -397,10 +397,10 @@ export default {
     },
     itemInBacket(item) {
       let items = JSON.parse(localStorage.getItem("items"));
-      if(items){
-          if (items.find((el) => el.id == item.id)) {
-            return true;
-          }
+      if (items) {
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
       }
       return false;
     },

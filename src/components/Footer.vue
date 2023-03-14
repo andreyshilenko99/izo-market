@@ -115,8 +115,8 @@ footer.footer {
   }
 }
 @media screen and (max-width: 1000px) {
-    footer.footer .footer_links .footer__nav-item{
-        font-size: 14px;
-    }
+  footer.footer .footer_links .footer__nav-item {
+    font-size: 14px;
+  }
 }
 </style>

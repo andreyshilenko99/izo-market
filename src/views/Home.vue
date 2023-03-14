@@ -58,7 +58,7 @@
               <span class="item-favorites"
                 ><img
                   v-if="item.favorites"
-                  src="../assets/img/heartFav.svg"
+                  src="../assets/img/heartFavActive.svg"
                   alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
               /></span>
             </div>
@@ -339,10 +339,10 @@ export default {
     border-radius: 8px;
     height: auto !important;
     max-height: 400px;
-    
-    .v-carousel__item{
-        height: auto !important;
-        max-height: 400px;
+
+    .v-carousel__item {
+      height: auto !important;
+      max-height: 400px;
     }
   }
   .banner {
@@ -455,36 +455,35 @@ export default {
 }
 
 @media screen and (max-width: 1225px) {
-    .home_categories .home_categories-item .home_categories-list--item{
-        width: 32%;
-    }
+  .home_categories .home_categories-item .home_categories-list--item {
+    width: 32%;
+  }
 }
 @media screen and (max-width: 1100px) {
-    .product-item {
-        .item-buttons-wrapper{
-            flex-wrap: wrap;
-            
-            .btn{
-                width: 100%;
-                margin-bottom: 5px;
-            }
-        }
-        
-        .item-status--sale, .item-status--new {
-            font-size: 8px !important;
-            padding: 2px 5px;
-        }
-        
-        
-        .item-bottom{
-            .item-bottom-price .item-bottom-el{
-                font-size: 12px;
-            }
-        }
-    }
-    .home_hits .home_hits_list .home_hits-item{
-        width: calc(32% - 20px);
-    }
-}
+  .product-item {
+    .item-buttons-wrapper {
+      flex-wrap: wrap;
 
+      .btn {
+        width: 100%;
+        margin-bottom: 5px;
+      }
+    }
+
+    .item-status--sale,
+    .item-status--new {
+      font-size: 8px !important;
+      padding: 2px 5px;
+    }
+
+    .item-bottom {
+      .item-bottom-price .item-bottom-el {
+        font-size: 12px;
+      }
+    }
+  }
+  .home_hits .home_hits_list .home_hits-item {
+    width: calc(32% - 20px);
+  }
+}
 </style>
