@@ -63,19 +63,49 @@
               /></span>
             </div>
             <img :src="item.img" alt="" />
-            <h5 class="item-title">{{ item.title }}</h5>
+            <h5 class="item-title">
+              <router-link :to="'/item?id=' + item.id">{{
+                item.title
+              }}</router-link>
+            </h5>
             <p class="item-price">
-              {{ prettify(item.price) }} ₽
+              {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
               <span class="item-sale-price" v-if="item.sale_price"
-                >{{ item.sale_price }} ₽</span
+                >{{ item.price }} ₽</span
               >
             </p>
             <div class="item-buttons-wrapper">
-              <button class="btn">В корзину</button>
+              <button
+                v-if="itemInBacket(item)"
+                class="btn btn-invert"
+                @click="addItem(item)"
+              >
+                В корзине
+              </button>
+              <button
+                v-else
+                class="btn"
+                @click="
+                  addItem(item);
+                  changeBtn($event);
+                "
+              >
+                В корзину
+              </button>
               <div class="item-count--wrapper">
-                <v-icon class="item-count-icon">mdi-minus</v-icon>
-                <input type="text" class="item-count" value="1" />
-                <v-icon class="item-count-icon">mdi-plus</v-icon>
+                <v-icon class="item-count-icon" @click="itemMinusCount(item)"
+                  >mdi-minus</v-icon
+                >
+                <input
+                  @keypress="onlyNumber"
+                  type="text"
+                  class="item-count"
+                  v-model="item.count"
+                  @change="checkSale(item)"
+                />
+                <v-icon class="item-count-icon" @click="itemPlusCount(item)"
+                  >mdi-plus</v-icon
+                >
               </div>
             </div>
             <button class="btn">Купить в 1 клик</button>
@@ -127,37 +157,40 @@ export default {
     items: [
       {
         id: 1,
+        count: 1,
+        sale_price: "",
         title:
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 1870,
-        status: "new",
+        status: "",
         favorites: false,
         sales: [
           {
             id: 1,
-            count: 8,
+            count: 4,
             price: 395,
           },
           {
             id: 2,
-            count: 14,
+            count: 8,
             price: 370,
           },
           {
             id: 3,
-            count: 31,
+            count: 12,
             price: 320,
           },
           {
             id: 4,
-            count: 100,
+            count: 18,
             price: 300,
           },
         ],
       },
       {
         id: 2,
+        count: 1,
         title:
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -191,6 +224,7 @@ export default {
       },
       {
         id: 3,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -224,6 +258,7 @@ export default {
       },
       {
         id: 4,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -257,39 +292,7 @@ export default {
       },
       {
         id: 5,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: 3870,
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 6,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -325,10 +328,67 @@ export default {
   }),
   mounted() {},
   methods: {
+    checkSale(item) {
+      let breakFor = false;
+      item.sale_price = item.price;
+
+      if (item.sale_price == item.price) {
+        item.sale_price = "";
+      }
+
+      item.sales.forEach((s) => {
+        if (item.count >= s.count) {
+          if (breakFor) return;
+          item.sale_price = s.price;
+          breakFor = true;
+        }
+      });
+      this.totalPrice = this.count * this.price;
+    },
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
+        $event.preventDefault();
+      }
+    },
+    // функция для создания пробела между тысячами (1 000, 12 000)
     prettify(num) {
       var n = num.toString();
       var separator = " ";
       return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
+    },
+    addItem(item) {
+      this.$store.dispatch("add_item_in_backet", item);
+    },
+    itemInBacket(item) {
+      let items = JSON.parse(localStorage.getItem("items"));
+      if (items) {
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
+      }
+      return false;
+    },
+    itemPlusCount(item) {
+      if (item.count <= 1) {
+        item.count = 1;
+      }
+      item.count = item.count + 1;
+
+      this.checkSale(item);
+    },
+    itemMinusCount(item) {
+      if (item.count <= 1) {
+        item.count = 1;
+      } else {
+        item.count = item.count - 1;
+      }
+      this.checkSale(item);
+    },
+    changeBtn(e) {
+      let elem = e.srcElement;
+      elem.innerHTML = "В корзине";
+      elem.classList.add("btn-invert");
     },
   },
 };

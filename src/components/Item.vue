@@ -142,7 +142,10 @@
           <h5>Москва (в предалх МКАД)</h5>
           <h5>Санкт-Петербург (в предалх КАД)</h5>
           <h5>Екатеринбург</h5>
-          <p>Подробнее смотрите на странице <router-link to="/delivery"> доставки</router-link></p>
+          <p>
+            Подробнее смотрите на странице
+            <router-link to="/delivery"> доставки</router-link>
+          </p>
         </div>
       </div>
 
@@ -175,19 +178,53 @@
             /></span>
           </div>
           <img :src="item.img" alt="" />
-          <h5 class="item-title">{{ item.title }}</h5>
+          <h5 class="item-title">
+            <router-link :to="'/item?id=' + item.id">{{
+              item.title
+            }}</router-link>
+          </h5>
           <p class="item-price">
-            {{ prettify(item.price) }} ₽
+            {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
             <span class="item-sale-price" v-if="item.sale_price"
-              >{{ item.sale_price }} ₽</span
+              >{{ item.price }} ₽</span
             >
           </p>
           <div class="item-buttons-wrapper">
-            <button class="btn">В корзину</button>
+            <button
+              v-if="itemInBacket(item)"
+              class="btn btn-invert"
+              @click="addItem(item)"
+            >
+              В корзине
+            </button>
+            <button
+              v-else
+              class="btn"
+              @click="
+                addItem(item);
+                changeBtn($event);
+              "
+            >
+              В корзину
+            </button>
             <div class="item-count--wrapper">
-              <v-icon class="item-count-icon">mdi-minus</v-icon>
-              <input type="text" class="item-count" value="1" />
-              <v-icon class="item-count-icon">mdi-plus</v-icon>
+              <v-icon
+                class="item-count-icon"
+                @click="itemMinusCountForItems(item)"
+                >mdi-minus</v-icon
+              >
+              <input
+                @keypress="onlyNumber"
+                type="text"
+                class="item-count"
+                v-model="item.count"
+                @change="checkSaleForItems(item)"
+              />
+              <v-icon
+                class="item-count-icon"
+                @click="itemPlusCountForItems(item)"
+                >mdi-plus</v-icon
+              >
             </div>
           </div>
           <button class="btn">Купить в 1 клик</button>
@@ -204,13 +241,14 @@ export default {
   name: "Item",
   watch: {
     count() {
-      this.totalPrice = this.count * this.price;
+      this.checkSale();
     },
   },
   data: () => ({
     count: 10,
     hasIs: true,
     haveClue: false,
+    initPrice: 5900,
     price: 5900,
     totalPrice: 59000,
     sales: [
@@ -281,15 +319,40 @@ export default {
     dopItems: [
       {
         id: 1,
+        count: 1,
+        sale_price: "",
         title:
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 1870,
-        status: "new",
+        status: "",
         favorites: false,
+        sales: [
+          {
+            id: 1,
+            count: 4,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 8,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 12,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 18,
+            price: 300,
+          },
+        ],
       },
       {
         id: 2,
+        count: 1,
         title:
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -298,9 +361,32 @@ export default {
         status: "new",
         status1: "sale",
         favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
       },
       {
         id: 3,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -309,9 +395,32 @@ export default {
         status: "new",
         status1: "sale",
         favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
       },
       {
         id: 4,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -320,9 +429,32 @@ export default {
         status: "new",
         status1: "sale",
         favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
       },
       {
         id: 5,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -331,6 +463,28 @@ export default {
         status: "new",
         status1: "sale",
         favorites: true,
+        sales: [
+          {
+            id: 1,
+            count: 8,
+            price: 395,
+          },
+          {
+            id: 2,
+            count: 14,
+            price: 370,
+          },
+          {
+            id: 3,
+            count: 31,
+            price: 320,
+          },
+          {
+            id: 4,
+            count: 100,
+            price: 300,
+          },
+        ],
       },
     ],
     dlina: [],
@@ -349,10 +503,47 @@ export default {
     ],
   }),
   methods: {
-    prettify(num) {
-      var n = num.toString();
-      var separator = " ";
-      return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
+    checkSale() {
+      let breakFor = false;
+      this.price = this.initPrice;
+      this.sales.forEach((s) => {
+        if (this.count >= s.count) {
+          if (breakFor) return;
+          this.price = s.price;
+          breakFor = true;
+        }
+      });
+      this.totalPrice = this.count * this.price;
+    },
+    itemPlusCount() {
+      if (this.count <= 1) {
+        this.count = 1;
+      }
+      this.count = this.count + 1;
+    },
+    itemMinusCount() {
+      if (this.count <= 1) {
+        this.count = 1;
+      } else {
+        this.count = this.count - 1;
+      }
+    },
+    checkSaleForItems(item) {
+      let breakFor = false;
+      item.sale_price = item.price;
+
+      if (item.sale_price == item.price) {
+        item.sale_price = "";
+      }
+
+      item.sales.forEach((s) => {
+        if (item.count >= s.count) {
+          if (breakFor) return;
+          item.sale_price = s.price;
+          breakFor = true;
+        }
+      });
+      this.totalPrice = this.count * this.price;
     },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
@@ -360,28 +551,44 @@ export default {
         $event.preventDefault();
       }
     },
-    itemPlusCount(elem) {
-      let parentBtn = elem.srcElement;
-      parentBtn = parentBtn.parentElement;
-
-      let valueItem = parentBtn.querySelector(".item-count");
-      if (Number(valueItem.value) <= 1) {
-        valueItem.value = 1;
-      }
-      valueItem.value = Number(valueItem.value) + 1;
-      this.count = valueItem.value;
+    // функция для создания пробела между тысячами (1 000, 12 000)
+    prettify(num) {
+      var n = num.toString();
+      var separator = " ";
+      return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
     },
-    itemMinusCount(elem) {
-      let parentBtn = elem.srcElement;
-      parentBtn = parentBtn.parentElement;
-
-      let valueItem = parentBtn.querySelector(".item-count");
-      if (Number(valueItem.value) <= 1) {
-        valueItem.value = 1;
-      } else {
-        valueItem.value = Number(valueItem.value) - 1;
+    addItem(item) {
+      this.$store.dispatch("add_item_in_backet", item);
+    },
+    itemInBacket(item) {
+      let items = JSON.parse(localStorage.getItem("items"));
+      if (items) {
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
       }
-      this.count = valueItem.value;
+      return false;
+    },
+    itemPlusCountForItems(item) {
+      if (item.count <= 1) {
+        item.count = 1;
+      }
+      item.count = item.count + 1;
+
+      this.checkSale(item);
+    },
+    itemMinusCountForItems(item) {
+      if (item.count <= 1) {
+        item.count = 1;
+      } else {
+        item.count = item.count - 1;
+      }
+      this.checkSale(item);
+    },
+    changeBtn(e) {
+      let elem = e.srcElement;
+      elem.innerHTML = "В корзине";
+      elem.classList.add("btn-invert");
     },
     initBreadCrumbs() {
       if (this.category_id) {
@@ -417,6 +624,8 @@ export default {
   },
   mounted() {
     this.initBreadCrumbs();
+    this.sales.reverse();
+    this.checkSale();
   },
   components: {},
 };
@@ -667,25 +876,25 @@ export default {
         display: flex;
         flex-direction: column;
 
-        h5{
-            color: rgba(34, 38, 45, 0.8);
+        h5 {
+          color: rgba(34, 38, 45, 0.8);
         }
       }
     }
 
-    .pageItem-items{
+    .pageItem-items {
       margin-top: 55px;
       width: 100%;
       display: flex;
       column-gap: 15px;
       flex-wrap: wrap;
-      
-      h2{
+
+      h2 {
         width: 100%;
         margin-bottom: 25px;
       }
 
-      .pageItem-items-item{
+      .pageItem-items-item {
         width: 19%;
       }
     }

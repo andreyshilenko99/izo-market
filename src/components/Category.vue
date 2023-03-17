@@ -54,9 +54,9 @@
             }}</router-link>
           </h5>
           <p class="item-price">
-            {{ prettify(item.price) }} ₽
+            {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
             <span class="item-sale-price" v-if="item.sale_price"
-              >{{ item.sale_price }} ₽</span
+              >{{ item.price }} ₽</span
             >
           </p>
           <div class="item-buttons-wrapper">
@@ -78,16 +78,17 @@
               В корзину
             </button>
             <div class="item-count--wrapper">
-              <v-icon class="item-count-icon" @click="itemMinusCount"
+              <v-icon class="item-count-icon" @click="itemMinusCount(item)"
                 >mdi-minus</v-icon
               >
               <input
                 @keypress="onlyNumber"
                 type="text"
                 class="item-count"
-                value="1"
+                v-model="item.count"
+                @change="checkSale(item)"
               />
-              <v-icon class="item-count-icon" @click="itemPlusCount"
+              <v-icon class="item-count-icon" @click="itemPlusCount(item)"
                 >mdi-plus</v-icon
               >
             </div>
@@ -189,6 +190,8 @@ export default {
     items: [
       {
         id: 1,
+        count: 1,
+        sale_price: "",
         title:
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -220,6 +223,7 @@ export default {
       },
       {
         id: 2,
+        count: 1,
         title:
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -253,6 +257,7 @@ export default {
       },
       {
         id: 3,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -286,6 +291,7 @@ export default {
       },
       {
         id: 4,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -319,6 +325,7 @@ export default {
       },
       {
         id: 5,
+        count: 1,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -357,6 +364,23 @@ export default {
     Filters,
   },
   methods: {
+    checkSale(item) {
+      let breakFor = false;
+      item.sale_price = item.price;
+
+      if (item.sale_price == item.price) {
+        item.sale_price = "";
+      }
+
+      item.sales.forEach((s) => {
+        if (item.count >= s.count) {
+          if (breakFor) return;
+          item.sale_price = s.price;
+          breakFor = true;
+        }
+      });
+      this.totalPrice = this.count * this.price;
+    },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
@@ -368,6 +392,39 @@ export default {
       var n = num.toString();
       var separator = " ";
       return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
+    },
+    addItem(item) {
+      this.$store.dispatch("add_item_in_backet", item);
+    },
+    itemInBacket(item) {
+      let items = JSON.parse(localStorage.getItem("items"));
+      if (items) {
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
+      }
+      return false;
+    },
+    itemPlusCount(item) {
+      if (item.count <= 1) {
+        item.count = 1;
+      }
+      item.count = item.count + 1;
+
+      this.checkSale(item);
+    },
+    itemMinusCount(item) {
+      if (item.count <= 1) {
+        item.count = 1;
+      } else {
+        item.count = item.count - 1;
+      }
+      this.checkSale(item);
+    },
+    changeBtn(e) {
+      let elem = e.srcElement;
+      elem.innerHTML = "В корзине";
+      elem.classList.add("btn-invert");
     },
     initBreadCrumbs() {
       if (this.category_id) {
@@ -388,52 +445,13 @@ export default {
         router.push("/catalog");
       }
     },
-    addItem(item) {
-      let elem = document.querySelector("#item-" + item.id);
-      let count = elem.querySelector(".item-count").value;
-
-      item.count = Number(count);
-      this.$store.dispatch("add_item_in_backet", item);
-    },
-    itemInBacket(item) {
-      let items = JSON.parse(localStorage.getItem("items"));
-      if (items) {
-        if (items.find((el) => el.id == item.id)) {
-          return true;
-        }
-      }
-      return false;
-    },
-    itemPlusCount(elem) {
-      let parentBtn = elem.srcElement;
-      parentBtn = parentBtn.parentElement;
-
-      let valueItem = parentBtn.querySelector(".item-count");
-      if (Number(valueItem.value) <= 1) {
-        valueItem.value = 1;
-      }
-      valueItem.value = Number(valueItem.value) + 1;
-    },
-    itemMinusCount(elem) {
-      let parentBtn = elem.srcElement;
-      parentBtn = parentBtn.parentElement;
-
-      let valueItem = parentBtn.querySelector(".item-count");
-      if (Number(valueItem.value) <= 1) {
-        valueItem.value = 1;
-      } else {
-        valueItem.value = Number(valueItem.value) - 1;
-      }
-    },
-    changeBtn(e) {
-      let elem = e.srcElement;
-      elem.innerHTML = "В корзине";
-      elem.classList.add("btn-invert");
-    },
   },
   mounted() {
     this.$store.dispatch("set_title", "Магнитный винил");
     this.initBreadCrumbs();
+    this.items.forEach((i) => {
+      i.sales.reverse();
+    });
   },
 };
 </script>
