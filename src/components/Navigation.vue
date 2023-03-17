@@ -44,6 +44,18 @@
         </v-card-text>
       </v-card>
     </v-dialog>
+    <v-dialog persistent v-model="dialog_city" max-width="360">
+      <v-card class="d-flex call-dialog dialog_city">
+        <v-card-text>
+          <h3>Выберите город</h3>
+          <div class="thanks-text">
+            <h4 @click="setCity('Санкт-Петербург')">Санкт-Петербург</h4>
+            <h4 @click="setCity('Москва')">Москва</h4>
+            <h4 @click="setCity('Екатеринбург')">Екатеринбург</h4>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
     <div class="wrapper d-flex">
       <div class="nav__main">
         <div class="nav__main-left">
@@ -55,7 +67,7 @@
 
           <div class="nav-city">
             <img src="../assets/img/Location.svg" class="mr-2" alt="" />
-            Санкт-Петербург
+            {{ city }}
           </div>
         </div>
         <div class="nav__main-right">
@@ -128,13 +140,24 @@ import { mapGetters } from "vuex";
 export default {
   name: "Navigation",
   computed: {
-    ...mapGetters(["backet_count"]),
+    ...mapGetters(["backet_count", "city"]),
   },
-
   data: () => ({
     dialog: false,
+    dialog_city: false,
     dialog_thanks: false,
   }),
+  methods: {
+    setCity(value) {
+      this.$store.dispatch("set_city", value);
+      this.dialog_city = false;
+    },
+  },
+  mounted() {
+    if (this.city == "") {
+      this.dialog_city = true;
+    }
+  },
 };
 </script>
 <style lang="scss">
@@ -358,6 +381,25 @@ body .primary--text {
   color: var(--color);
   &:hover {
     color: #fff;
+  }
+}
+
+.dialog_city {
+  text-align: center;
+  .thanks-text {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    row-gap: 10px;
+
+    h4 {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 0 auto;
+      border-radius: 4px;
+      border: 2px solid var(--color);
+      cursor: pointer;
+    }
   }
 }
 </style>

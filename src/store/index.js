@@ -6,6 +6,7 @@ Vue.use(Vuex);
 export const store = new Vuex.Store({
   state: {
     page_title: "",
+    city: localStorage.getItem("city") ? localStorage.getItem("city") : "",
     categories: [],
     backet: {
       items: localStorage.getItem("items")
@@ -29,10 +30,16 @@ export const store = new Vuex.Store({
     backet_count: (state) => {
       return state.backet.count;
     },
+    city: (state) => {
+      return state.city;
+    },
   },
   mutations: {
     set_title: (state, payload) => {
       state.page_title = payload;
+    },
+    set_city: (state, payload) => {
+      state.city = payload;
     },
     set_categories: (state, payload) => {
       state.categories = payload;
@@ -83,6 +90,10 @@ export const store = new Vuex.Store({
   actions: {
     set_title: (context, payload) => {
       context.commit("set_title", payload);
+    },
+    set_city: (context, payload) => {
+      context.commit("set_city", payload);
+      localStorage.setItem("city", payload);
     },
     get_categories: async (context) => {
       let res = await fetch("")
