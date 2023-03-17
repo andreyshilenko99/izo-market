@@ -289,7 +289,7 @@ export default {
         ],
       },
       {
-        id: 5,
+        id: 6,
         title:
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
@@ -349,6 +349,8 @@ export default {
     img {
       border-radius: 8px;
       width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
   }
 
