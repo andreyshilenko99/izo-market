@@ -40,7 +40,7 @@
               >
             </div>
 
-            <span class="item-favorites"
+            <span class="item-favorites" @click="addFavoiteItem(item)"
               ><img
                 v-if="item.favorites"
                 src="../assets/img/heartFavActive.svg"
@@ -228,7 +228,7 @@ export default {
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -262,7 +262,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -296,7 +296,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -330,7 +330,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -445,12 +445,24 @@ export default {
         router.push("/catalog");
       }
     },
+    addFavoiteItem(item) {
+      this.$store.dispatch("toogle_favorites_item", item);
+      item.favorites = !item.favorites;
+    },
+    checkFavorites(item) {
+      let items = JSON.parse(localStorage.getItem("favorites-items"));
+      if (items.find((el) => el.id == item.id)) {
+        return true;
+      }
+      return false;
+    },
   },
   mounted() {
     this.$store.dispatch("set_title", "Магнитный винил");
     this.initBreadCrumbs();
     this.items.forEach((i) => {
       i.sales.reverse();
+      i.favorites = this.checkFavorites(i);
     });
   },
 };

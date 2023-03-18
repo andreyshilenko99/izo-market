@@ -55,7 +55,7 @@
                 >
               </div>
 
-              <span class="item-favorites"
+              <span class="item-favorites" @click="addFavoiteItem(item)"
                 ><img
                   v-if="item.favorites"
                   src="../assets/img/heartFavActive.svg"
@@ -326,7 +326,11 @@ export default {
       },
     ],
   }),
-  mounted() {},
+  mounted() {
+    this.items.forEach((i) => {
+      i.favorites = this.checkFavorites(i);
+    });
+  },
   methods: {
     checkSale(item) {
       let breakFor = false;
@@ -389,6 +393,17 @@ export default {
       let elem = e.srcElement;
       elem.innerHTML = "В корзине";
       elem.classList.add("btn-invert");
+    },
+    addFavoiteItem(item) {
+      this.$store.dispatch("toogle_favorites_item", item);
+      item.favorites = !item.favorites;
+    },
+    checkFavorites(item) {
+      let items = JSON.parse(localStorage.getItem("favorites-items"));
+      if (items.find((el) => el.id == item.id)) {
+        return true;
+      }
+      return false;
     },
   },
 };

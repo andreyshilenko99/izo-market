@@ -65,7 +65,7 @@
             /></router-link>
           </div>
 
-          <div class="nav-city">
+          <div class="nav-city" @click="dialog_city = true">
             <img src="../assets/img/Location.svg" class="mr-2" alt="" />
             {{ city }}
           </div>
@@ -85,7 +85,7 @@
           </div>
 
           <div class="nav-icon">
-            <router-link to="" class="nav-icon-link">
+            <router-link to="/favorites" class="nav-icon-link">
               <img src="../assets/img/Heart.svg" alt="" />
               <span>Избранное</span>
             </router-link>
@@ -198,6 +198,7 @@ body .primary--text {
         display: flex;
         align-items: center;
         height: 40px;
+        cursor: pointer;
       }
     }
 

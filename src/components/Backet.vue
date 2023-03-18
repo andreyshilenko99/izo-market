@@ -13,16 +13,32 @@
             <img class="backet-item--logo" :src="item.img" alt="" />
             <div class="backet-item--title">
               <h4>
-                {{ item.title }}
+                <router-link :to="'/item?id=' + item.id">{{
+                  item.title
+                }}</router-link>
               </h4>
-              <button><img src="../assets/img/heartFav.svg" alt="" /></button>
+              <button @click="addFavoiteItem(item)">
+                <img
+                  v-if="item.favorites"
+                  src="../assets/img/heartFavActive.svg"
+                  alt=""
+                /><img v-else src="../assets/img/heartFav.svg" alt="" />
+              </button>
               <button @click="deleteItem(item)">
                 <img src="../assets/img/Trash.svg" alt="" />
               </button>
             </div>
             <div class="backet-item--price">
               <span class="backet-price">
-                <b>{{ prettify(item.price) }} ₽</b> /шт</span
+                <b
+                  >{{
+                    item.sale_price
+                      ? prettify(item.sale_price)
+                      : prettify(item.price)
+                  }}
+                  ₽</b
+                >
+                /шт</span
               >
               <div class="item-count--wrapper">
                 <v-icon class="item-count-icon" @click="countItemMinus(item)"
@@ -34,7 +50,7 @@
                 >
               </div>
               <span class="backet-item--totalPrice"
-                >{{ itemTotalPrice(item.price, item.count) }} ₽
+                >{{ itemTotalPrice(item) }} ₽
               </span>
             </div>
           </div>
@@ -239,8 +255,11 @@ export default {
     cashIs: true,
   }),
   methods: {
-    itemTotalPrice(price, count) {
-      return this.prettify(price * count);
+    itemTotalPrice(item) {
+      if (item.sale_price) {
+        return this.prettify(item.sale_price * item.count);
+      }
+      return this.prettify(item.price * item.count);
     },
     prettify(num) {
       var n = num.toString();
@@ -255,11 +274,13 @@ export default {
     },
     backetTotalPrice() {
       let sum = 0;
-
       this.backet_items.forEach((e) => {
-        sum += e.price * e.count;
+        if (e.sale_price) {
+          sum += e.sale_price * e.count;
+        } else {
+          sum += e.price * e.count;
+        }
       });
-
       return this.prettify(sum);
     },
     countItemMinus(item) {
@@ -268,10 +289,25 @@ export default {
     countItemPlus(item) {
       this.$store.dispatch("item_plus_count", item);
     },
+    addFavoiteItem(item) {
+      this.$store.dispatch("toogle_favorites_item", item);
+      item.favorites = !item.favorites;
+    },
+    checkFavorites(item) {
+      let items = JSON.parse(localStorage.getItem("favorites-items"));
+      if (items.find((el) => el.id == item.id)) {
+        return true;
+      }
+      return false;
+    },
   },
   components: {},
   mounted() {
     console.log(this.backet_items);
+
+    this.backet_items.forEach((i) => {
+      i.favorites = this.checkFavorites(i);
+    });
   },
 };
 </script>
@@ -370,6 +406,10 @@ export default {
 
       h4 {
         width: 100%;
+
+        a {
+          color: #000;
+        }
       }
     }
 

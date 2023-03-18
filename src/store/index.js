@@ -11,9 +11,17 @@ export const store = new Vuex.Store({
     backet: {
       items: localStorage.getItem("items")
         ? JSON.parse(localStorage.getItem("items"))
-        : 0,
+        : [],
       count: localStorage.getItem("count")
         ? Number(localStorage.getItem("count"))
+        : 0,
+    },
+    favorites: {
+      items: localStorage.getItem("favorites-items")
+        ? JSON.parse(localStorage.getItem("favorites-items"))
+        : [],
+      count: localStorage.getItem("favorites-count")
+        ? Number(localStorage.getItem("favorites-count"))
         : 0,
     },
   },
@@ -29,6 +37,12 @@ export const store = new Vuex.Store({
     },
     backet_count: (state) => {
       return state.backet.count;
+    },
+    favorites_items: (state) => {
+      return state.favorites.items;
+    },
+    favorites_count: (state) => {
+      return state.favorites.count;
     },
     city: (state) => {
       return state.city;
@@ -54,9 +68,38 @@ export const store = new Vuex.Store({
     },
     item_minus_count: (state, payload) => {
       state.backet.items.find((el) => el.id == payload.id).count--;
+
+      let breakFor = false;
+      payload.sale_price = payload.price;
+
+      if (payload.sale_price == payload.price) {
+        payload.sale_price = "";
+      }
+
+      payload.sales.forEach((s) => {
+        if (payload.count >= s.count) {
+          if (breakFor) return;
+          payload.sale_price = s.price;
+          breakFor = true;
+        }
+      });
     },
     item_plus_count: (state, payload) => {
       state.backet.items.find((el) => el.id == payload.id).count++;
+      let breakFor = false;
+      payload.sale_price = payload.price;
+
+      if (payload.sale_price == payload.price) {
+        payload.sale_price = "";
+      }
+
+      payload.sales.forEach((s) => {
+        if (payload.count >= s.count) {
+          if (breakFor) return;
+          payload.sale_price = s.price;
+          breakFor = true;
+        }
+      });
     },
     delete_item: (state, payload) => {
       state.backet.count--;
@@ -85,6 +128,22 @@ export const store = new Vuex.Store({
     delete_all_items: (state) => {
       state.backet.items = [];
       state.backet.count = 0;
+    },
+    toogle_favorites_item: (state, payload) => {
+      let item = state.favorites.items.find((el) => el.id == payload.id);
+      if (item) {
+        state.favorites.items = state.favorites.items.filter(
+          (el) => el.id !== payload.id
+        );
+      } else {
+        state.favorites.items.push(payload);
+      }
+      localStorage.setItem(
+        "favorites-items",
+        JSON.stringify(state.favorites.items)
+      );
+      state.favorites.count = state.favorites.items.length;
+      localStorage.setItem("favorites-count", state.favorites.items.length);
     },
   },
   actions: {
@@ -234,6 +293,9 @@ export const store = new Vuex.Store({
     delete_all_items: (context) => {
       context.commit("delete_all_items");
       context.commit("updateLocalStorage");
+    },
+    toogle_favorites_item: (context, payload) => {
+      context.commit("toogle_favorites_item", payload);
     },
   },
   modules: {},

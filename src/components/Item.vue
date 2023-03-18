@@ -170,7 +170,7 @@
               >
             </div>
 
-            <span class="item-favorites"
+            <span class="item-favorites" @click="addFavoiteItem(item)"
               ><img
                 v-if="item.favorites"
                 src="../assets/img/heartFavActive.svg"
@@ -621,11 +621,26 @@ export default {
         router.push("/catalog");
       }
     },
+    addFavoiteItem(item) {
+      this.$store.dispatch("toogle_favorites_item", item);
+      item.favorites = !item.favorites;
+    },
+    checkFavorites(item) {
+      let items = JSON.parse(localStorage.getItem("favorites-items"));
+      if (items.find((el) => el.id == item.id)) {
+        return true;
+      }
+      return false;
+    },
   },
   mounted() {
     this.initBreadCrumbs();
     this.sales.reverse();
     this.checkSale();
+
+    this.dopItems.forEach((i) => {
+      i.favorites = this.checkFavorites(i);
+    });
   },
   components: {},
 };

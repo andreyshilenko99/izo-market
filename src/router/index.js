@@ -4,6 +4,8 @@ import Backet from "../components/Backet.vue";
 import Item from "../components/Item.vue";
 import Contacts from "../components/Contacts.vue";
 import Category from "../components/Category.vue";
+import Delivery from "../components/Delivery.vue";
+import Favorites from "../components/Favorites.vue";
 import Home from "../views/Home.vue";
 import Catalog from "../views/Catalog.vue";
 
@@ -39,6 +41,16 @@ const routes = [
     path: "/item",
     name: "Item",
     component: Item,
+  },
+  {
+    path: "/delivery",
+    name: "Delivery",
+    component: Delivery,
+  },
+  {
+    path: "/favorites",
+    name: "Favorites",
+    component: Favorites,
   },
 ];
 
