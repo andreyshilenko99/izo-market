@@ -60,11 +60,7 @@
             >
           </p>
           <div class="item-buttons-wrapper">
-            <button
-              v-if="itemInBacket(item)"
-              class="btn btn-invert"
-              @click="addItem(item)"
-            >
+            <button v-if="itemInBacket(item)" class="btn btn-invert disable">
               В корзине
             </button>
             <button
@@ -406,24 +402,40 @@ export default {
       return false;
     },
     itemPlusCount(item) {
-      if (item.count <= 1) {
-        item.count = 1;
+      if (this.itemInBacket(item)) {
+        this.$store.dispatch("item_plus_count", item);
+        let items = JSON.parse(localStorage.getItem("items"));
+        item.count = items.find((el) => el.id == item.id).count;
+      } else {
+        if (item.count <= 1) {
+          item.count = 1;
+        }
+        item.count = item.count + 1;
       }
-      item.count = item.count + 1;
-
       this.checkSale(item);
     },
     itemMinusCount(item) {
-      if (item.count <= 1) {
-        item.count = 1;
+      if (this.itemInBacket(item)) {
+        if (item.count <= 1) {
+          item.count = 1;
+        } else {
+          this.$store.dispatch("item_minus_count", item);
+          let items = JSON.parse(localStorage.getItem("items"));
+          item.count = items.find((el) => el.id == item.id).count;
+        }
       } else {
-        item.count = item.count - 1;
+        if (item.count <= 1) {
+          item.count = 1;
+        } else {
+          item.count = item.count - 1;
+        }
       }
       this.checkSale(item);
     },
     changeBtn(e) {
       let elem = e.srcElement;
       elem.innerHTML = "В корзине";
+      elem.style.pointerEvents = "none";
       elem.classList.add("btn-invert");
     },
     initBreadCrumbs() {
@@ -463,6 +475,11 @@ export default {
     this.items.forEach((i) => {
       i.sales.reverse();
       i.favorites = this.checkFavorites(i);
+      if (this.itemInBacket(i)) {
+        let items = JSON.parse(localStorage.getItem("items"));
+        i.count = items.find((el) => el.id == i.id).count;
+        this.checkSale(i);
+      }
     });
   },
 };
@@ -687,5 +704,8 @@ export default {
       }
     }
   }
+}
+.disable {
+  pointer-events: none;
 }
 </style>

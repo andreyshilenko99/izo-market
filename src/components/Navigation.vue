@@ -71,7 +71,7 @@
           </div>
         </div>
         <div class="nav__main-right">
-          <button class="btn" height="40px">
+          <button class="btn" height="40px" @click="openMenu = !openMenu">
             <img class="mr-2" src="../assets/img/catalog.svg" alt="" /> Каталог
             товаров
           </button>
@@ -85,9 +85,13 @@
           </div>
 
           <div class="nav-icon">
-            <router-link to="/favorites" class="nav-icon-link">
+            <router-link
+              to="/favorites"
+              class="nav-icon-link nav-icon-favotite"
+            >
               <img src="../assets/img/Heart.svg" alt="" />
               <span>Избранное</span>
+              <i>{{ favorites_count }}</i>
             </router-link>
           </div>
           <!-- <div class="nav-icon">
@@ -130,6 +134,29 @@
           </div>
         </div>
       </div>
+      <div class="nav__menu wrapper" v-if="openMenu">
+        <div class="nav__menu-left">
+          <div
+            class="nav__menu--category"
+            v-for="category in categoriesRes"
+            :key="category.id"
+          >
+            <h4 @click="targetCatId = category.id">{{ category.title }}</h4>
+          </div>
+        </div>
+        <div class="nav__menu-right">
+          <h4>{{ categoriesRes.find((el) => el.id == targetCatId).title }}</h4>
+          <div
+            class="nav__menu-item"
+            v-for="item in targetCategories"
+            :key="item.id"
+          >
+            <a :href="'/category?id=' + targetCatId + '&sub=' + item.id">
+              <h6>{{ item.title }}</h6>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </nav>
 </template>
@@ -140,23 +167,146 @@ import { mapGetters } from "vuex";
 export default {
   name: "Navigation",
   computed: {
-    ...mapGetters(["backet_count", "city"]),
+    ...mapGetters(["backet_count", "city", "favorites_count"]),
+  },
+  watch: {
+    targetCatId() {
+      this.targetCategories = this.categoriesRes.find(
+        (el) => el.id == this.targetCatId
+      ).subCat;
+    },
   },
   data: () => ({
     dialog: false,
     dialog_city: false,
     dialog_thanks: false,
+    openMenu: false,
+    targetCatId: 1,
+    targetCategories: [],
+    categoriesRes: [],
   }),
   methods: {
     setCity(value) {
       this.$store.dispatch("set_city", value);
       this.dialog_city = false;
     },
+    async initCAtegories() {
+      this.categoriesRes = await fetch("")
+        .then((res) => res.json())
+        .then((data) => {
+          return data;
+        })
+        .catch((err) => {
+          console.error(err);
+          return [
+            {
+              id: 1,
+              title: "Магнитные материалы",
+              subCat: [
+                {
+                  id: 1,
+                  title: "Магнитный винил с клеем",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+                {
+                  id: 2,
+                  title: "Магнитный винил без клея",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+                {
+                  id: 3,
+                  title: "Магнитный винил с ПВХ",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+                {
+                  id: 4,
+                  title: "Феропленка",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+                {
+                  id: 5,
+                  title: "Магнитное железо",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+                {
+                  id: 6,
+                  title: "Магнитная лента с клеем",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+                {
+                  id: 7,
+                  title: "Магнитная лента без клея",
+                  img: require("@/assets/img/gib_mag (1).png"),
+                },
+              ],
+              img: "./assets/img/magnit.png",
+            },
+            {
+              id: 2,
+              title: "Широкоформатные материалы",
+              subCat: [
+                {
+                  id: 1,
+                  title: "Ферропленка",
+                  img: require("@/assets/img/gib_mag (2).png"),
+                },
+                {
+                  id: 2,
+                  title: "Магнитный винил с ПВХ",
+                  img: require("@/assets/img/gib_mag (2).png"),
+                },
+                {
+                  id: 3,
+                  title: "Пленка самоклеящаяся",
+                  img: require("@/assets/img/gib_mag (2).png"),
+                },
+              ],
+              img: "./assets/img/magnit.png",
+            },
+            {
+              id: 3,
+              title: "Пленка для ламинации",
+              subCat: [
+                {
+                  id: 1,
+                  title: "Матовая",
+                  img: require("@/assets/img/gib_mag (3).png"),
+                },
+                {
+                  id: 2,
+                  title: "Глянцевая",
+                  img: require("@/assets/img/gib_mag (3).png"),
+                },
+                {
+                  id: 3,
+                  title: "Soft-Touch",
+                  img: require("@/assets/img/gib_mag (3).png"),
+                },
+                {
+                  id: 4,
+                  title: "Digi-Melt",
+                  img: require("@/assets/img/gib_mag (3).png"),
+                },
+                {
+                  id: 5,
+                  title: "Металлизированная",
+                  img: require("@/assets/img/gib_mag (3).png"),
+                },
+              ],
+              img: "./assets/img/magnit.png",
+            },
+          ];
+        });
+    },
   },
-  mounted() {
+  async mounted() {
     if (this.city == "") {
       this.dialog_city = true;
     }
+    await this.initCAtegories();
+    this.targetCategories = this.categoriesRes.find(
+      (el) => el.id == this.targetCatId
+    ).subCat;
   },
 };
 </script>
@@ -240,7 +390,8 @@ body .primary--text {
           width: 24px;
         }
       }
-      .nav-icon-backet {
+      .nav-icon-backet,
+      .nav-icon-favotite {
         position: relative;
 
         i {
@@ -258,6 +409,11 @@ body .primary--text {
 
           top: -3px;
           right: 12px;
+        }
+      }
+      .nav-icon-favotite {
+        i {
+          right: 18px;
         }
       }
 
@@ -289,6 +445,47 @@ body .primary--text {
             color: var(--color);
             font-weight: bold;
           }
+        }
+      }
+    }
+  }
+  .nav__menu {
+    position: absolute;
+    top: 100%;
+    background-color: #fff;
+    box-shadow: 0 3px 20px rgb(0 5 115 / 8%);
+    margin: 0;
+    display: flex;
+    padding: 20px;
+    column-gap: 20px;
+    max-height: 350px;
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      row-gap: 15px;
+      padding-right: 20px;
+      overflow: auto;
+
+      border-right: 2px solid #e2e2e2;
+
+      h4 {
+        cursor: pointer;
+      }
+    }
+
+    &-right {
+      display: flex;
+      flex-direction: column;
+      row-gap: 10px;
+      padding: 20px;
+      overflow: auto;
+
+      a {
+        color: #000;
+
+        h6 {
+          font-weight: normal;
         }
       }
     }

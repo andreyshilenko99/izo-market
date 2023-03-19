@@ -357,7 +357,7 @@ export default {
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -391,7 +391,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -425,7 +425,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -459,7 +459,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -543,7 +543,6 @@ export default {
           breakFor = true;
         }
       });
-      this.totalPrice = this.count * this.price;
     },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
@@ -570,24 +569,40 @@ export default {
       return false;
     },
     itemPlusCountForItems(item) {
-      if (item.count <= 1) {
-        item.count = 1;
+      if (this.itemInBacket(item)) {
+        this.$store.dispatch("item_plus_count", item);
+        let items = JSON.parse(localStorage.getItem("items"));
+        item.count = items.find((el) => el.id == item.id).count;
+      } else {
+        if (item.count <= 1) {
+          item.count = 1;
+        }
+        item.count = item.count + 1;
       }
-      item.count = item.count + 1;
-
-      this.checkSale(item);
+      this.checkSaleForItems(item);
     },
     itemMinusCountForItems(item) {
-      if (item.count <= 1) {
-        item.count = 1;
+      if (this.itemInBacket(item)) {
+        if (item.count <= 1) {
+          item.count = 1;
+        } else {
+          this.$store.dispatch("item_minus_count", item);
+          let items = JSON.parse(localStorage.getItem("items"));
+          item.count = items.find((el) => el.id == item.id).count;
+        }
       } else {
-        item.count = item.count - 1;
+        if (item.count <= 1) {
+          item.count = 1;
+        } else {
+          item.count = item.count - 1;
+        }
       }
-      this.checkSale(item);
+      this.checkSaleForItems(item);
     },
     changeBtn(e) {
       let elem = e.srcElement;
       elem.innerHTML = "В корзине";
+      elem.style.pointerEvents = "none";
       elem.classList.add("btn-invert");
     },
     initBreadCrumbs() {
@@ -639,7 +654,13 @@ export default {
     this.checkSale();
 
     this.dopItems.forEach((i) => {
+      i.sales.reverse();
       i.favorites = this.checkFavorites(i);
+      if (this.itemInBacket(i)) {
+        let items = JSON.parse(localStorage.getItem("items"));
+        i.count = items.find((el) => el.id == i.id).count;
+        this.checkSaleForItems(i);
+      }
     });
   },
   components: {},

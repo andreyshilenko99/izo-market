@@ -303,7 +303,7 @@ export default {
   },
   components: {},
   mounted() {
-    console.log(this.backet_items);
+    // console.log(this.backet_items);
 
     this.backet_items.forEach((i) => {
       i.favorites = this.checkFavorites(i);
