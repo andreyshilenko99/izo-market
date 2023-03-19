@@ -28,13 +28,13 @@
 
     <h1>Контакты</h1>
     <div class="contacts-item contacts_spb">
-      <h2>
+      <h3>
         Санкт-Петербург
         <span
           ><img src="../assets/img/phoneFooter.svg" alt="" /> +7 (812)
           327-60-60</span
         >
-      </h2>
+      </h3>
       <div class="contacts-item-main">
         <div class="contacts-item--left">
           <div class="contacts-item_main">
@@ -51,7 +51,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
                 18:00
               </h5>
-              <h5>
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />199397, г.
                 Санкт-Петербург, ул. Кораблестроителей, д. 32 кор. 1, лит. А,
                 пом. 39Н
@@ -85,7 +85,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 17:00
               </h5>
-              <h5>
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />199397, г.
                 Санкт-Петербург, ул. Салова, д. 35, лит. Б
               </h5>
@@ -106,13 +106,13 @@
       </div>
     </div>
     <div class="contacts-item contacts_msk">
-      <h2>
+      <h3>
         Москва
         <span
           ><img src="../assets/img/phoneFooter.svg" alt="" /> +7 (495)
           627-75-88</span
         >
-      </h2>
+      </h3>
       <div class="contacts-item-main">
         <div class="contacts-item--left">
           <div class="contacts-item_main">
@@ -130,7 +130,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
                 18:00
               </h5>
-              <h5>
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />141150, Московская
                 область, Щелковский район, г. Лосино-Петровский, ул. Дачная, дом
                 2, стр 1
@@ -165,7 +165,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 17:00
               </h5>
-              <h5>
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />107497, город Москва,
                 2-й Иртышский пр., д.4, с.1А
               </h5>
@@ -186,13 +186,13 @@
       </div>
     </div>
     <div class="contacts-item contacts_ecb">
-      <h2>
+      <h3>
         Екатеринбург
         <span
           ><img src="../assets/img/phoneFooter.svg" alt="" /> +7 (343)
           219-87-20</span
         >
-      </h2>
+      </h3>
       <div class="contacts-item-main">
         <div class="contacts-item--left">
           <div class="contacts-item_main">
@@ -210,7 +210,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
                 18:00
               </h5>
-              <h5>
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />620142, г.
                 Екатеринбург, ул.Фрунзе 35 "А", (территория ОАО "СИЗ")
               </h5>
@@ -241,7 +241,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 17:00
               </h5>
-              <h5>
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />620017 г.
                 Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон
                 Эльмаш
@@ -364,12 +364,11 @@ export default {
     border-bottom: 2px solid rgba(0, 0, 0, 0.12);
     padding-bottom: 60px;
 
-    h2 {
+    h3 {
       max-width: 606px;
       display: flex;
       justify-content: space-between;
       span {
-        font-size: 20px;
         img {
           width: 20px;
         }
@@ -404,7 +403,11 @@ export default {
         display: flex;
         align-items: center;
         column-gap: 5px;
-        margin-top: 10px;
+        margin-top: 25px;
+
+        &.address {
+          font-weight: normal;
+        }
 
         &:last-child {
           align-items: baseline;

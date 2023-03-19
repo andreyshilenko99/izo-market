@@ -215,7 +215,7 @@
           <h5 class="backet_total-headers">Товары</h5>
           <span class="backet_total-value">{{ backet_count }} шт</span>
           <h5 class="backet_total-headers">Доставка</h5>
-          <span class="backet_total-value">от 2 000 ₽</span>
+          <span class="backet_total-value">от 10 000* ₽</span>
           <h5 class="backet_total-headers">Дата</h5>
           <span class="backet_total-value">Согласовывается с менеджером</span>
 

@@ -125,8 +125,10 @@
               >
             </div>
             <div class="nav__main-phone">
-              <a href="tel:+7(812)327-60-60"> +7 (812) 327-60-60</a>
-              <button small class="btn ml-3" @click="dialog = true">
+              <a href="tel:+7(812)327-60-60" class="mr-3">
+                +7 (812) 327-60-60</a
+              >
+              <button small class="btn pl-5" @click="dialog = true">
                 <img src="../assets/img/phone.svg" class="mr-2" alt="" />
                 Заказать звонок
               </button>

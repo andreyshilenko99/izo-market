@@ -83,8 +83,20 @@
 
             <h6>Наличие клеевого слоя</h6>
             <div class="pageItem-variable-buttons">
-              <button class="btn btn-invert" :active="haveClue">Да</button>
-              <button class="btn btn-invert" :active="!haveClue">Нет</button>
+              <button
+                class="btn btn-invert"
+                @click="haveClue = true"
+                :active="haveClue"
+              >
+                Да
+              </button>
+              <button
+                class="btn btn-invert"
+                @click="haveClue = false"
+                :active="!haveClue"
+              >
+                Нет
+              </button>
             </div>
 
             <div class="pageItem-variable--count">
@@ -105,14 +117,14 @@
 
               <div class="pageItem-variable--price">
                 <h2>
-                  <span>Итого </span> <b>{{ totalPrice }}</b> ₽
+                  <span>Итого </span> <b>{{ prettify(totalPrice) }}</b> ₽
                 </h2>
-                <h3>цена за {{ count }} * {{ price }} руб.</h3>
+                <h3>цена за {{ count }} шт * {{ price }} руб.</h3>
               </div>
 
               <div class="pageItem-variable--backet">
                 <button class="btn flex-grow-1">
-                  <img src="../assets/img/cart.svg" alt="" class="mr-2" /> В
+                  <img src="../assets/img/cartW.svg" alt="" class="mr-2" /> В
                   корзину
                 </button>
                 <button class="btn btn-invert">Купить в 1 клик</button>
@@ -125,9 +137,7 @@
                       :key="sale.id"
                     >
                       <span>от {{ sale.count }} шт. </span>
-                      <span
-                        ><b>{{ sale.price }}</b> ₽ / шт.</span
-                      >
+                      <span>{{ sale.price }} ₽ / шт.</span>
                     </li>
                   </ul>
                 </div>
@@ -727,6 +737,8 @@ export default {
         .v-slide-group__content {
           .v-tab {
             margin-left: 0 !important;
+            color: #000;
+            text-transform: none;
           }
         }
       }
@@ -830,7 +842,7 @@ export default {
             flex-wrap: wrap;
 
             .item-count--wrapper {
-              width: 160px;
+              width: 180px;
               display: flex;
               justify-content: center;
               column-gap: 5px;

@@ -73,9 +73,7 @@
         <ul class="item-bottom-price">
           <li class="item-bottom-el" v-for="sale in item.sales" :key="sale.id">
             <span>от {{ sale.count }} шт. </span>
-            <span
-              ><b>{{ sale.price }}</b> ₽ / шт.</span
-            >
+            <span>{{ sale.price }} ₽ / шт.</span>
           </li>
         </ul>
       </div>

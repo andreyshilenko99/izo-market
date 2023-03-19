@@ -99,9 +99,7 @@
                 :key="sale.id"
               >
                 <span>от {{ sale.count }} шт. </span>
-                <span
-                  ><b>{{ sale.price }}</b> ₽ / шт.</span
-                >
+                <span>{{ sale.price }} ₽ / шт.</span>
               </li>
             </ul>
           </div>
@@ -679,6 +677,10 @@ export default {
     align-items: center;
     justify-content: space-between;
     column-gap: 5px;
+
+    .btn {
+      flex-grow: 1;
+    }
 
     .item-count--wrapper {
       display: flex;
