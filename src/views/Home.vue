@@ -193,7 +193,7 @@ export default {
           "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -227,7 +227,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -261,7 +261,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -295,7 +295,7 @@ export default {
           "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
         img: require("@/assets/img/magnit.png"),
         price: 2870,
-        sale_price: 3870,
+        sale_price: "",
         status: "new",
         status1: "sale",
         favorites: true,
@@ -550,6 +550,9 @@ export default {
   .home_categories .home_categories-item .home_categories-list--item {
     width: 32%;
   }
+  .btn {
+    line-height: 16px;
+  }
 }
 @media screen and (max-width: 1100px) {
   .product-item {
@@ -570,12 +573,23 @@ export default {
 
     .item-bottom {
       .item-bottom-price .item-bottom-el {
-        font-size: 12px;
       }
     }
   }
   .home_hits .home_hits_list .home_hits-item {
-    width: calc(32% - 20px);
+    width: calc(33% - 20px);
+  }
+}
+@media screen and (max-width: 900px) {
+  .home_categories .home_categories-item .home_categories-list--item {
+    width: 48%;
+  }
+  .home_hits .home_hits_list .home_hits-item {
+    width: calc(48% - 20px);
+  }
+  .product-item .item-status--sale,
+  .product-item .item-status--new {
+    font-size: 10px !important;
   }
 }
 </style>

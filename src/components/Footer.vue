@@ -64,6 +64,39 @@
         </p>
       </v-row>
     </div>
+
+    <div class="footer__main-mobile" v-if="mobile">
+      <div class="footer__main-mobile--bottom">
+        <div class="footer-icon">
+          <a
+            class="footer-icon-link footer-icon-backet"
+            @click="openMenu = !openMenu"
+          >
+            <img src="../assets/img/List.svg" alt="" />
+            <span>Каталог</span>
+            <i>{{ backet_count }}</i>
+          </a>
+        </div>
+
+        <div class="footer-icon">
+          <router-link
+            to="/favorites"
+            class="footer-icon-link footer-icon-favotite"
+          >
+            <img src="../assets/img/Heart.svg" alt="" />
+            <span>Избранное</span>
+            <i>{{ favorites_count }}</i>
+          </router-link>
+        </div>
+        <div class="footer-icon">
+          <router-link to="/backet" class="footer-icon-link footer-icon-backet">
+            <img src="../assets/img/cart.svg" alt="" />
+            <span>Корзина</span>
+            <i>{{ backet_count }}</i>
+          </router-link>
+        </div>
+      </div>
+    </div>
   </footer>
 </template>
 
@@ -74,7 +107,14 @@ export default {
   data: () => ({
     dialog: false,
     dialog_thanks: false,
+    mobile: false,
   }),
+  mounted() {
+    this.mobile =
+      /Mobile|webOS|BlackBerry|IEMobile|MeeGo|mini|Fennec|Windows Phone|Android|iP(ad|od|hone)/i.test(
+        navigator.userAgent
+      );
+  },
 };
 </script>
 <style lang="scss">
@@ -117,6 +157,31 @@ footer.footer {
 @media screen and (max-width: 1000px) {
   footer.footer .footer_links .footer__nav-item {
     font-size: 14px;
+  }
+}
+.footer__main-mobile {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 3px 20px rgb(0 5 115 / 8%);
+
+  .footer__main-mobile--bottom {
+    padding: 5px 0;
+    display: flex;
+    justify-content: space-evenly;
+
+    .footer-icon a {
+      img {
+        width: 22px;
+      }
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      span {
+        color: #696969;
+      }
+    }
   }
 }
 </style>

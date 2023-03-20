@@ -72,8 +72,8 @@
         </div>
         <div class="nav__main-right">
           <button class="btn" height="40px" @click="openMenu = !openMenu">
-            <img class="mr-2" src="../assets/img/catalog.svg" alt="" /> Каталог
-            товаров
+            <img class="mr-2" src="../assets/img/catalog.svg" alt="" />
+            <span> Каталог товаров </span>
           </button>
           <div class="nav__main-right--input">
             <input
@@ -109,10 +109,10 @@
           </div>
           <div class="nav__main-right--bottom">
             <div class="nav__main-menu">
-              <router-link to="/sale" class="nav__main-menu--items text">
+              <!-- <router-link to="/sale" class="nav__main-menu--items text">
                 <img src="../assets/img/fire.svg" class="mr-1" alt="" />
                 Акции</router-link
-              >
+              > -->
               <router-link to="/delivery" class="nav__main-menu--items text"
                 >Доставка</router-link
               >
@@ -130,9 +130,24 @@
               >
               <button small class="btn pl-5" @click="dialog = true">
                 <img src="../assets/img/phone.svg" class="mr-2" alt="" />
-                Заказать звонок
+                <span> Заказать звонок</span>
               </button>
             </div>
+          </div>
+        </div>
+
+        <div class="nav__main-mobile" v-if="mobile">
+          <!-- TODO: При клике на кнопку с катеогриями открывать меню для мобилки -->
+          <div class="nav__main-mobile--top">
+            <button class="btn" height="40px" @click="openMenu = !openMenu">
+              <img src="../assets/img/catalog.svg" alt="" />
+            </button>
+
+            <img src="../assets/img/logo.png" alt="" />
+
+            <button small class="btn pl-5" @click="dialog = true">
+              <img src="../assets/img/phone.svg" alt="" />
+            </button>
           </div>
         </div>
       </div>
@@ -186,6 +201,7 @@ export default {
     targetCatId: 1,
     targetCategories: [],
     categoriesRes: [],
+    mobile: false,
   }),
   methods: {
     setCity(value) {
@@ -309,6 +325,11 @@ export default {
     this.targetCategories = this.categoriesRes.find(
       (el) => el.id == this.targetCatId
     ).subCat;
+
+    this.mobile =
+      /Mobile|webOS|BlackBerry|IEMobile|MeeGo|mini|Fennec|Windows Phone|Android|iP(ad|od|hone)/i.test(
+        navigator.userAgent
+      );
   },
 };
 </script>
@@ -460,7 +481,7 @@ body .primary--text {
     display: flex;
     padding: 20px;
     column-gap: 20px;
-    max-height: 350px;
+    height: 350px;
 
     &-left {
       display: flex;
@@ -468,6 +489,18 @@ body .primary--text {
       row-gap: 15px;
       padding-right: 20px;
       overflow: auto;
+
+      &::-webkit-scrollbar {
+        width: 7px; /* ширина всей полосы прокрутки */
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent; /* цвет зоны отслеживания */
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #e4e4e4; /* цвет бегунка */
+        border-radius: 8px; /* округлось бегунка */
+      }
 
       border-right: 2px solid #e2e2e2;
 
@@ -482,6 +515,18 @@ body .primary--text {
       row-gap: 10px;
       padding: 20px;
       overflow: auto;
+
+      &::-webkit-scrollbar {
+        width: 7px; /* ширина всей полосы прокрутки */
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent; /* цвет зоны отслеживания */
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #e4e4e4; /* цвет бегунка */
+        border-radius: 8px; /* округлось бегунка */
+      }
 
       a {
         color: #000;
@@ -599,6 +644,41 @@ body .primary--text {
       border-radius: 4px;
       border: 2px solid var(--color);
       cursor: pointer;
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .nav__main-right > .btn span {
+    display: none;
+  }
+  .nav__main-right > .btn {
+    padding-left: 10px;
+    padding-right: 10px;
+
+    img {
+      margin-right: 0 !important;
+    }
+  }
+  .nav__main-right,
+  .nav__main-left {
+    display: none;
+  }
+  .nav__main-mobile {
+    width: 100%;
+  }
+  .nav__main-mobile--top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    > img {
+      height: 40px;
+    }
+
+    .btn,
+    .btn[small] {
+      padding: 0 10px !important;
     }
   }
 }
