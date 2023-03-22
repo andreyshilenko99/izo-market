@@ -58,7 +58,7 @@
     </v-dialog>
     <div class="wrapper d-flex">
       <div class="nav__main">
-        <div class="nav__main-left">
+        <div class="nav__main-left d-none d-md-flex">
           <div class="nav__logo">
             <router-link to="/">
               <img src="../assets/img/logo.png" alt="izoprint" height="45px"
@@ -70,7 +70,7 @@
             {{ city }}
           </div>
         </div>
-        <div class="nav__main-right">
+        <div class="nav__main-right d-none d-md-flex">
           <button class="btn" height="40px" @click="openMenu = !openMenu">
             <img class="mr-2" src="../assets/img/catalog.svg" alt="" />
             <span> Каталог товаров </span>
@@ -136,14 +136,16 @@
           </div>
         </div>
 
-        <div class="nav__main-mobile" v-if="mobile">
+        <div class="nav__main-mobile d-flex d-md-none">
           <!-- TODO: При клике на кнопку с катеогриями открывать меню для мобилки -->
           <div class="nav__main-mobile--top">
             <button class="btn" height="40px" @click="openMenu = !openMenu">
               <img src="../assets/img/catalog.svg" alt="" />
             </button>
 
-            <img src="../assets/img/logo.png" alt="" />
+            <router-link to="/"
+              ><img src="../assets/img/logo.png" alt=""
+            /></router-link>
 
             <button small class="btn pl-5" @click="dialog = true">
               <img src="../assets/img/phone.svg" alt="" />
@@ -158,10 +160,19 @@
             v-for="category in categoriesRes"
             :key="category.id"
           >
-            <h4 @click="targetCatId = category.id">{{ category.title }}</h4>
+            <h4 class="d-none d-md-block" @click="targetCatId = category.id">
+              {{ category.title }}
+            </h4>
+            <a
+              class="d-block d-md-none"
+              :href="'/category?id=' + targetCatId"
+              style="color: #000"
+            >
+              <h4 @click="targetCatId = category.id">{{ category.title }}</h4>
+            </a>
           </div>
         </div>
-        <div class="nav__menu-right">
+        <div class="nav__menu-right d-none d-md-block">
           <h4>{{ categoriesRes.find((el) => el.id == targetCatId).title }}</h4>
           <div
             class="nav__menu-item"
@@ -201,7 +212,6 @@ export default {
     targetCatId: 1,
     targetCategories: [],
     categoriesRes: [],
-    mobile: false,
   }),
   methods: {
     setCity(value) {
@@ -325,11 +335,6 @@ export default {
     this.targetCategories = this.categoriesRes.find(
       (el) => el.id == this.targetCatId
     ).subCat;
-
-    this.mobile =
-      /Mobile|webOS|BlackBerry|IEMobile|MeeGo|mini|Fennec|Windows Phone|Android|iP(ad|od|hone)/i.test(
-        navigator.userAgent
-      );
   },
 };
 </script>
@@ -347,7 +352,7 @@ body .primary--text {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 999;
+  z-index: 9;
 
   .wrapper {
     width: 95%;
@@ -473,8 +478,8 @@ body .primary--text {
     }
   }
   .nav__menu {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 118px;
     background-color: #fff;
     box-shadow: 0 3px 20px rgb(0 5 115 / 8%);
     margin: 0;
@@ -647,8 +652,25 @@ body .primary--text {
     }
   }
 }
+.nav__main-mobile {
+  width: 100%;
+}
+.nav__main-mobile--top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 
-@media screen and (max-width: 900px) {
+  > a img {
+    height: 40px;
+  }
+
+  .btn,
+  .btn[small] {
+    padding: 0 10px !important;
+  }
+}
+@media screen and (max-width: 960px) {
   .nav__main-right > .btn span {
     display: none;
   }
@@ -660,26 +682,15 @@ body .primary--text {
       margin-right: 0 !important;
     }
   }
-  .nav__main-right,
-  .nav__main-left {
-    display: none;
-  }
-  .nav__main-mobile {
+  .nav .nav__menu {
     width: 100%;
+    height: 100%;
+    left: 0;
+    top: 65px;
   }
-  .nav__main-mobile--top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 
-    > img {
-      height: 40px;
-    }
-
-    .btn,
-    .btn[small] {
-      padding: 0 10px !important;
-    }
+  .nav .nav__menu-left {
+    border-right: 0px;
   }
 }
 </style>

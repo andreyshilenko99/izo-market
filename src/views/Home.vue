@@ -580,7 +580,7 @@ export default {
     width: calc(33% - 20px);
   }
 }
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 960px) {
   .home_categories .home_categories-item .home_categories-list--item {
     width: 48%;
   }
@@ -590,6 +590,23 @@ export default {
   .product-item .item-status--sale,
   .product-item .item-status--new {
     font-size: 10px !important;
+  }
+}
+@media screen and (max-width: 600px) {
+  .home_categories .home_categories-item .home_categories-list--item {
+    width: 100%;
+  }
+  .home_hits .home_hits_list .home_hits-item {
+    width: 100%;
+  }
+
+  .banner {
+    height: 190px !important;
+    a {
+      display: block;
+      position: relative;
+      height: 100%;
+    }
   }
 }
 </style>

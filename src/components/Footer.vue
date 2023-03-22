@@ -2,9 +2,9 @@
   <footer class="footer">
     <div class="wrapper">
       <v-row>
-        <v-col class="col-3">
+        <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Контакты</h3>
-          <ul class="footer__nav footer_links">
+          <ul class="footer__footer footer_links">
             <li class="footer__nav-item">
               <img src="../assets/img/phoneFooter.svg" alt="" />
               <a style="font-weight: bold" href="tel:+7(812)327-60-60">
@@ -27,7 +27,7 @@
             <li class="footer__nav-item"></li>
           </ul>
         </v-col>
-        <v-col class="col-3">
+        <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Каталог</h3>
           <ul class="footer__nav">
             <li class="footer__nav-item"><a>Магнитный винил</a></li>
@@ -38,7 +38,7 @@
             <li class="footer__nav-item"><a>Soft-Touch пленка</a></li>
           </ul>
         </v-col>
-        <v-col class="col-3">
+        <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Покупателям</h3>
           <ul class="footer__nav">
             <li class="footer__nav-item"><a>Акции</a></li>
@@ -48,7 +48,7 @@
             <li class="footer__nav-item"><a>Статьи</a></li>
           </ul>
         </v-col>
-        <v-col class="col-3">
+        <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Компания</h3>
           <ul class="footer__nav">
             <li class="footer__nav-item"><a>О нас</a></li>
@@ -58,14 +58,14 @@
             <li class="footer__nav-item"><a>Контакты</a></li>
           </ul>
         </v-col>
-        <p class="footer_bottom">
+        <p class="footer_bottom mb-10 mb-md-0">
           2023 © Все права защищены. IZOPRINT 1999-2023 г. | Сайт не является
           публичной офертой и носит информационный характер.
         </p>
       </v-row>
     </div>
 
-    <div class="footer__main-mobile" v-if="mobile">
+    <div class="footer__main-mobile d-block d-md-none">
       <div class="footer__main-mobile--bottom">
         <div class="footer-icon">
           <a
@@ -73,8 +73,7 @@
             @click="openMenu = !openMenu"
           >
             <img src="../assets/img/List.svg" alt="" />
-            <span>Каталог</span>
-            <i>{{ backet_count }}</i>
+            <span>Меню</span>
           </a>
         </div>
 
@@ -97,24 +96,57 @@
         </div>
       </div>
     </div>
+
+    <div class="mobile_menu" v-if="openMenu">
+      <div class="mobile_menu-wrapper">
+        <!-- <a @click="openMenu = false" href="/sale" class="mobile_menu--items text">
+                <img src="../assets/img/fire.svg" class="mr-1" alt="" />
+                Акции</a
+              > -->
+        <a
+          @click="openMenu = false"
+          href="/delivery"
+          class="mobile_menu--items text"
+          >Доставка</a
+        >
+
+        <a
+          @click="openMenu = false"
+          href="/contacts"
+          class="mobile_menu--items text"
+          >Контакты</a
+        >
+        <a
+          @click="openMenu = false"
+          href="/catalog"
+          class="mobile_menu--items text"
+          >Каталог</a
+        >
+        <div class="mobile_menu-phone">
+          <a href="tel:+7(812)327-60-60" class="mr-3"> +7 (812) 327-60-60</a>
+          <button small class="btn" @click="dialog = true">
+            <img src="../assets/img/phone.svg" class="mr-2" alt="" />
+            <span> Заказать звонок</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </footer>
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 export default {
   name: "Footer",
-
+  computed: {
+    ...mapGetters(["backet_count", "favorites_count"]),
+  },
   data: () => ({
     dialog: false,
     dialog_thanks: false,
-    mobile: false,
+    openMenu: false,
   }),
-  mounted() {
-    this.mobile =
-      /Mobile|webOS|BlackBerry|IEMobile|MeeGo|mini|Fennec|Windows Phone|Android|iP(ad|od|hone)/i.test(
-        navigator.userAgent
-      );
-  },
+  mounted() {},
 };
 </script>
 <style lang="scss">
@@ -159,12 +191,45 @@ footer.footer {
     font-size: 14px;
   }
 }
+.mobile_menu {
+  position: fixed;
+  top: 66px;
+  bottom: 56px;
+  background-color: #fff;
+  z-index: 8;
+  width: 100%;
+  padding: 20px;
+
+  &-wrapper {
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+
+    .mobile_menu--items {
+      color: #000;
+    }
+
+    .mobile_menu-phone {
+      display: flex;
+      flex-direction: column;
+      row-gap: 25px;
+
+      a {
+        color: #000;
+      }
+      .btn {
+        margin-right: auto;
+      }
+    }
+  }
+}
 .footer__main-mobile {
   position: fixed;
   bottom: 0;
   width: 100%;
   background-color: #fff;
   box-shadow: 0 3px 20px rgb(0 5 115 / 8%);
+  z-index: 10;
 
   .footer__main-mobile--bottom {
     padding: 5px 0;
@@ -181,6 +246,32 @@ footer.footer {
       span {
         color: #696969;
       }
+    }
+  }
+  .footer-icon-backet,
+  .footer-icon-favotite {
+    position: relative;
+
+    i {
+      position: absolute;
+      min-width: 18px;
+      min-height: 18px;
+      font-size: 11px;
+      line-height: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color);
+      border-radius: 50%;
+      color: #ffffff;
+
+      top: -3px;
+      right: 12px;
+    }
+  }
+  .footer-icon-favotite {
+    i {
+      right: 18px;
     }
   }
 }

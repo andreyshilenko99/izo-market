@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <Navigation />
-    <v-main style="margin-top: 150px" class="wrapper">
+    <v-main class="wrapper main">
       <router-view />
     </v-main>
     <Footer />
@@ -99,5 +99,13 @@ i {
 .wrapper {
   width: 80%;
   margin: 00px auto;
+}
+.main {
+  margin-top: 150px;
+}
+@media screen and (max-width: 960px) {
+  .main {
+    margin-top: 90px;
+  }
 }
 </style>

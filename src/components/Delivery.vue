@@ -163,4 +163,42 @@ export default {
     }
   }
 }
+
+@media screen and (max-width: 960px) {
+  .delivery {
+    .delivery_map {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      iframe {
+        width: 100% !important;
+        margin-bottom: 20px;
+      }
+      .delivery_city {
+        margin: 0;
+      }
+      .delivery_car {
+        margin: 0;
+        height: auto;
+        width: 50%;
+      }
+    }
+  }
+}
+@media screen and (max-width: 600px) {
+  .delivery {
+    .delivery_map {
+      .delivery_car {
+        margin: 0;
+        margin-top: 20px;
+        height: auto;
+        width: 100%;
+
+        img {
+          width: 48px;
+          height: 48px;
+        }
+      }
+    }
+  }
+}
 </style>

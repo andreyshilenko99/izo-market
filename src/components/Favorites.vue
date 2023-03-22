@@ -184,6 +184,7 @@ export default {
   },
   mounted() {
     this.favorites_items.forEach((i) => {
+      console.log(i);
       if (this.itemInBacket(i)) {
         let items = JSON.parse(localStorage.getItem("items"));
         i.count = items.find((el) => el.id == i.id).count;
@@ -202,6 +203,20 @@ export default {
 
   h1 {
     width: 100%;
+  }
+}
+@media screen and (max-width: 960px) {
+  .favorites {
+    .product-item {
+      width: 45%;
+    }
+  }
+}
+@media screen and (max-width: 600px) {
+  .favorites {
+    .product-item {
+      width: 100%;
+    }
   }
 }
 </style>

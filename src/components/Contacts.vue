@@ -514,4 +514,26 @@ export default {
     }
   }
 }
+
+@media screen and (max-width: 1265px) {
+  .contacts .contacts-item-main{
+    flex-wrap: wrap;
+    row-gap: 40px;
+    .contacts-item--left, .contacts-item--right{
+      width: 100%;
+      justify-content: space-between;
+
+      .contacts-item_main{
+        width: 50%;
+      }
+      .contacts-item_map{
+        width: 50%;
+
+        iframe{
+          width: 100% !important;
+        }
+      }
+    }
+  }
+}
 </style>
