@@ -63,6 +63,7 @@ export default {
 .catalog__main-categories {
   margin-top: 20px;
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 .catalog__main-card {
@@ -88,6 +89,16 @@ export default {
         color: var(--color);
       }
     }
+  }
+}
+@media screen and (max-width: 960px) {
+  .catalog__main-card {
+    width: 48%;
+  }
+}
+@media screen and (max-width: 600px) {
+  .catalog__main-card {
+    width: 100%;
   }
 }
 </style>

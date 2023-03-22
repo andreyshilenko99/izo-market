@@ -1,5 +1,49 @@
 <template>
   <footer class="footer">
+    <v-dialog v-model="dialog" max-width="560">
+      <v-card class="d-flex call-dialog">
+        <a @click="dialog = false" class="dialog-close"
+          ><img src="../assets/img/close.svg" alt=""
+        /></a>
+        <v-card-text>
+          <h3>Обратный звонок</h3>
+          <div class="form">
+            <label for="call-name">Ваше имя <b color="red ">*</b></label>
+            <input id="call-name" type="text" placeholder="Введите имя" />
+            <label for="call-phone">Телефон <b color="red ">*</b></label>
+            <input id="call-phone" type="text" placeholder="Введите имя" />
+            <button
+              @click="
+                dialog = false;
+                dialog_thanks = true;
+              "
+              class="btn"
+            >
+              Отправить
+            </button>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialog_thanks" max-width="560">
+      <v-card class="d-flex call-dialog thanks-dialog">
+        <a @click="dialog_thanks = false" class="dialog-close"
+          ><img src="../assets/img/close.svg" alt=""
+        /></a>
+        <v-card-text>
+          <h3>Спасибо!</h3>
+          <div class="thanks-text">
+            <p>
+              Мы свяжемся с вами в ближайшее время <br />
+              График работы: пн-пт, 9:00 - 20:00
+            </p>
+            <button @click="dialog_thanks = false" class="btn btn-invert">
+              Вернуться к покупкам
+            </button>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
     <div class="wrapper">
       <v-row>
         <v-col class="col-12 col-md-3">

@@ -557,4 +557,42 @@ export default {
     }
   }
 }
+
+@media screen and (max-width: 1265px) {
+  .backet .backet-item {
+    flex-wrap: wrap;
+  }
+  .backet .backet-item .backet-item--price {
+    flex-grow: 0;
+  }
+  .backet .backet-item .backet-item--logo {
+    width: auto;
+  }
+}
+@media screen and (max-width: 960px) {
+  .backet .backet_wrapper {
+    flex-wrap: wrap;
+
+    .backet_main {
+      width: 100%;
+    }
+  }
+  .backet .backet_wrapper .backet_total {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .backet .backet_wrapper .backet_total-main {
+    margin-top: 40px;
+    width: 100%;
+  }
+}
+@media screen and (max-width: 600px) {
+  .backet .backet_form .backet-form .backet-form--radios {
+    flex-wrap: wrap;
+  }
+  .backet .backet_form .backet-form .backet-form--radio {
+    width: 100%;
+  }
+}
 </style>

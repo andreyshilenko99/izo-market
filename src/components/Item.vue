@@ -948,4 +948,31 @@ export default {
     }
   }
 }
+
+@media screen and (max-width: 1500px) {
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
+    width: 24%;
+  }
+}
+@media screen and (max-width: 1265px) {
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
+    width: 30%;
+  }
+}
+@media screen and (max-width: 960px) {
+  .pageItem .pageItem-wrapper .pageItem-right .pageItem-actions .pageItem-variable .pageItem-variable--count .pageItem-variable--backet{
+    row-gap: 20px;
+  }
+  .pageItem .pageItem-wrapper .pageItem-right .pageItem-actions .pageItem-variable .pageItem-variable--count .pageItem-variable--backet .btn{
+    width: 100%;
+  }
+  .pageItem-info {
+    .v-slide-group.v-item-group > .v-slide-group__prev{
+      display: none !important;
+    }
+  }
+  .pageItem .pageItem-wrapper .pageItem-left .pageItem-tabs .v-slide-group__content .v-tab{
+    font-size: 12px;
+  }
+}
 </style>

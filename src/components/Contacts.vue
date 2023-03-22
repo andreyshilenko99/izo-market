@@ -516,23 +516,52 @@ export default {
 }
 
 @media screen and (max-width: 1265px) {
-  .contacts .contacts-item-main{
+  .contacts .contacts-item-main {
     flex-wrap: wrap;
     row-gap: 40px;
-    .contacts-item--left, .contacts-item--right{
+    .contacts-item--left,
+    .contacts-item--right {
       width: 100%;
       justify-content: space-between;
 
-      .contacts-item_main{
+      .contacts-item_main {
         width: 50%;
       }
-      .contacts-item_map{
+      .contacts-item_map {
         width: 50%;
 
-        iframe{
+        iframe {
           width: 100% !important;
         }
       }
+    }
+  }
+}
+@media screen and (max-width: 960px) {
+  .contacts .callback .callback_buttons {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
+@media screen and (max-width: 625px) {
+  .contacts .about .about_main .about_main-right {
+    display: none;
+  }
+  .contacts .objects .objects_cards .object_card {
+    width: 45%;
+  }
+  .contacts .contacts-item h3 {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .contacts .contacts-item-main .contacts-item--left,
+  .contacts .contacts-item-main .contacts-item--right {
+    flex-wrap: wrap;
+    row-gap: 20px;
+
+    .contacts-item_main,
+    .contacts-item_map {
+      width: 100%;
     }
   }
 }

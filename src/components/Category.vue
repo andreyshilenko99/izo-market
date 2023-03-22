@@ -710,4 +710,49 @@ export default {
 .disable {
   pointer-events: none;
 }
+
+@media screen and (max-width: 1265px) {
+  .wrapper {
+    width: 90%;
+  }
+}
+@media screen and (max-width: 960px) {
+  .category__wrapper .filters {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    background-color: #fff;
+    width: 100%;
+
+    &.active {
+      display: flex;
+    }
+  }
+  .product-item .item-title {
+    height: 130px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .product-item {
+    width: 46%;
+  }
+  .product-item .item-title {
+    height: 150px;
+    font-size: 16px;
+  }
+  .product-item .item-bottom .item-bottom-price .item-bottom-el {
+    font-size: 12px;
+  }
+  .btn {
+    font-size: 14px;
+  }
+  .product-item .item-panel {
+    height: 60px;
+    align-items: start;
+  }
+  .product-item .item-panel--wrapper {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
 </style>
