@@ -18,7 +18,14 @@
     <div class="category__wrapper">
       <Filters />
       <div class="category__items">
-        <div class="category__items-panel"></div>
+        <div class="category__items-panel">
+          <button
+            class="btn btn-invert btn-filters d-block d-md-none"
+            @click="openFilters"
+          >
+            <img src="../assets/img/filter.svg" alt="" />
+          </button>
+        </div>
 
         <div
           class="category__item product-item"
@@ -352,12 +359,20 @@ export default {
         ],
       },
     ],
+    activeFilter: false,
   }),
   components: {
     VueHorizontal,
     Filters,
   },
   methods: {
+    openFilters() {
+      let filters = document.querySelector(".filters");
+
+      if (!filters.classList.contains("active")) {
+        filters.classList.add("active");
+      }
+    },
     checkSale(item) {
       let breakFor = false;
       item.sale_price = item.price;
@@ -536,6 +551,12 @@ export default {
 
     .category__items-panel {
       width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      .btn-filters {
+        margin: 0;
+      }
     }
   }
 }
@@ -717,15 +738,21 @@ export default {
   }
 }
 @media screen and (max-width: 960px) {
+  // TODO По клику на кнопку фильтры открывать их на мобилке
   .category__wrapper .filters {
     display: none;
-    position: absolute;
+    position: fixed;
+    overflow: auto;
     z-index: 2;
     background-color: #fff;
     width: 100%;
+    top: 76px;
+    left: 0;
+    height: calc(100% - 122px);
+    padding: 20px;
 
     &.active {
-      display: flex;
+      display: block;
     }
   }
   .product-item .item-title {

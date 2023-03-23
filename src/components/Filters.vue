@@ -5,6 +5,13 @@
       <a class="filters-clear" v-if="active">
         <img src="../assets/img/refresh.svg" alt="" /> Очистить</a
       >
+
+      <button
+        class="btn btn-invert btn-filters d-block d-md-none"
+        @click="closeFilters"
+      >
+        <img src="../assets/img/close.svg" alt="" />
+      </button>
     </div>
     <div class="filters_availability">
       <v-checkbox label="В наличии"></v-checkbox>
@@ -125,6 +132,13 @@ export default {
       this.barMinValue = e.minValue;
       this.barMaxValue = e.maxValue;
     },
+    closeFilters() {
+      let filters = document.querySelector(".filters");
+
+      if (filters.classList.contains("active")) {
+        filters.classList.remove("active");
+      }
+    },
   },
 };
 </script>
@@ -154,10 +168,10 @@ export default {
       }
 
       &-left {
-        transform: translateX(-2px);
+        transform: translateX(-8px);
       }
       &-right {
-        transform: translateX(-2px);
+        transform: translateX(-8px);
       }
       &::before {
         width: 16px;
@@ -182,6 +196,10 @@ export default {
       align-items: center;
       column-gap: 5px;
       color: #afafaf;
+    }
+    .btn-filters {
+      margin-right: 0;
+      margin-left: auto;
     }
   }
 
@@ -236,5 +254,10 @@ export default {
       }
     }
   }
+}
+
+.multi-range-slider-bar-only {
+  width: 90%;
+  margin: 0 auto;
 }
 </style>
