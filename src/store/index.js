@@ -77,13 +77,14 @@ export const store = new Vuex.Store({
         payload.sale_price = "";
       }
 
-      payload.sales.forEach((s) => {
-        if (payload.count >= s.count) {
-          if (breakFor) return;
-          payload.sale_price = s.price;
-          breakFor = true;
-        }
-      });
+      if (payload.sales)
+        payload.sales.forEach((s) => {
+          if (payload.count >= s.count) {
+            if (breakFor) return;
+            payload.sale_price = s.price;
+            breakFor = true;
+          }
+        });
     },
     item_plus_count: (state, payload) => {
       state.backet.items.find((el) => el.id == payload.id).count++;
@@ -93,14 +94,14 @@ export const store = new Vuex.Store({
       if (payload.sale_price == payload.price) {
         payload.sale_price = "";
       }
-
-      payload.sales.forEach((s) => {
-        if (payload.count >= s.count) {
-          if (breakFor) return;
-          payload.sale_price = s.price;
-          breakFor = true;
-        }
-      });
+      if (payload.sales)
+        payload.sales.forEach((s) => {
+          if (payload.count >= s.count) {
+            if (breakFor) return;
+            payload.sale_price = s.price;
+            breakFor = true;
+          }
+        });
     },
     delete_item: (state, payload) => {
       state.backet.count--;

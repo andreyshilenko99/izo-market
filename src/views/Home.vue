@@ -157,15 +157,6 @@ export default {
   }),
   mounted() {
     this.initItems();
-
-    this.items.forEach((i) => {
-      i.favorites = this.checkFavorites(i);
-      if (this.itemInBacket(i)) {
-        let items = JSON.parse(localStorage.getItem("items"));
-        i.count = items.find((el) => el.id == i.id).count;
-        this.checkSale(i);
-      }
-    });
   },
   methods: {
     async initItems() {
@@ -173,6 +164,15 @@ export default {
 
       res.forEach((el) => {
         el.count = 1;
+      });
+
+      res.forEach((i) => {
+        i.favorites = this.checkFavorites(i);
+        if (this.itemInBacket(i)) {
+          let items = JSON.parse(localStorage.getItem("items"));
+          i.count = items.find((el) => el.id == i.id).count;
+          this.checkSale(i);
+        }
       });
 
       this.items = res;
@@ -261,9 +261,10 @@ export default {
     },
     checkFavorites(item) {
       let items = JSON.parse(localStorage.getItem("favorites-items"));
-      if (items.find((el) => el.id == item.id)) {
-        return true;
-      }
+      if (items)
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
       return false;
     },
   },

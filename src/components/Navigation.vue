@@ -161,14 +161,14 @@
             :key="category.id"
           >
             <h4 class="d-none d-md-block" @click="targetCatId = category.id">
-              {{ category.title }}
+              {{ category.name }}
             </h4>
             <a
               class="d-block d-md-none"
               :href="'/category?id=' + targetCatId"
               style="color: #000"
             >
-              <h4 @click="targetCatId = category.id">{{ category.title }}</h4>
+              <h4 @click="targetCatId = category.id">{{ category.name }}</h4>
             </a>
           </div>
         </div>
@@ -191,6 +191,7 @@
 
 <script>
 import { mapGetters } from "vuex";
+import api from "../api";
 
 export default {
   name: "Navigation",
@@ -218,120 +219,15 @@ export default {
       this.$store.dispatch("set_city", value);
       this.dialog_city = false;
     },
-    async initCAtegories() {
-      this.categoriesRes = await fetch("")
-        .then((res) => res.json())
-        .then((data) => {
-          return data;
-        })
-        .catch((err) => {
-          console.error(err);
-          return [
-            {
-              id: 1,
-              title: "Магнитные материалы",
-              subcategories: [
-                {
-                  id: 1,
-                  title: "Магнитный винил с клеем",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-                {
-                  id: 2,
-                  title: "Магнитный винил без клея",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-                {
-                  id: 3,
-                  title: "Магнитный винил с ПВХ",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-                {
-                  id: 4,
-                  title: "Феропленка",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-                {
-                  id: 5,
-                  title: "Магнитное железо",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-                {
-                  id: 6,
-                  title: "Магнитная лента с клеем",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-                {
-                  id: 7,
-                  title: "Магнитная лента без клея",
-                  img: require("@/assets/img/gib_mag (1).png"),
-                },
-              ],
-              img: "./assets/img/magnit.png",
-            },
-            {
-              id: 2,
-              title: "Широкоформатные материалы",
-              subcategories: [
-                {
-                  id: 1,
-                  title: "Ферропленка",
-                  img: require("@/assets/img/gib_mag (2).png"),
-                },
-                {
-                  id: 2,
-                  title: "Магнитный винил с ПВХ",
-                  img: require("@/assets/img/gib_mag (2).png"),
-                },
-                {
-                  id: 3,
-                  title: "Пленка самоклеящаяся",
-                  img: require("@/assets/img/gib_mag (2).png"),
-                },
-              ],
-              img: "./assets/img/magnit.png",
-            },
-            {
-              id: 3,
-              title: "Пленка для ламинации",
-              subcategories: [
-                {
-                  id: 1,
-                  title: "Матовая",
-                  img: require("@/assets/img/gib_mag (3).png"),
-                },
-                {
-                  id: 2,
-                  title: "Глянцевая",
-                  img: require("@/assets/img/gib_mag (3).png"),
-                },
-                {
-                  id: 3,
-                  title: "Soft-Touch",
-                  img: require("@/assets/img/gib_mag (3).png"),
-                },
-                {
-                  id: 4,
-                  title: "Digi-Melt",
-                  img: require("@/assets/img/gib_mag (3).png"),
-                },
-                {
-                  id: 5,
-                  title: "Металлизированная",
-                  img: require("@/assets/img/gib_mag (3).png"),
-                },
-              ],
-              img: "./assets/img/magnit.png",
-            },
-          ];
-        });
+    async initCategories() {
+      this.categoriesRes = await api.getAllCategories();
     },
   },
   async mounted() {
     if (this.city == "") {
       this.dialog_city = true;
     }
-    await this.initCAtegories();
+    await this.initCategories();
     this.targetCategories = this.categoriesRes.find(
       (el) => el.id == this.targetCatId
     ).subcategories;
