@@ -10,7 +10,11 @@
       <div class="backet_main">
         <div class="backet_items">
           <div class="backet-item" v-for="item in backet_items" :key="item.id">
-            <img class="backet-item--logo" :src="item.img" alt="" />
+            <img
+              class="backet-item--logo"
+              :src="require('@/assets/img/' + item.image)"
+              alt=""
+            />
             <div class="backet-item--title">
               <h4>
                 <router-link :to="'/item?id=' + item.id">{{
@@ -295,9 +299,10 @@ export default {
     },
     checkFavorites(item) {
       let items = JSON.parse(localStorage.getItem("favorites-items"));
-      if (items.find((el) => el.id == item.id)) {
-        return true;
-      }
+      if (items)
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
       return false;
     },
   },
@@ -442,7 +447,6 @@ export default {
     border: 2px solid #e4e4e4;
     border-radius: 4px;
     height: 40px;
-    flex-grow: 1;
 
     input {
       text-align: center;

@@ -8,12 +8,12 @@
       <div class="catalog__main-card" v-for="cat in categories" :key="cat.id">
         <h4>
           <router-link :to="'/category?id=' + cat.id">{{
-            cat.title
+            cat.name
           }}</router-link>
         </h4>
-        <p v-for="item in cat.subCat" :key="item.id">
+        <p v-for="item in cat.subcategories" :key="item.id">
           <router-link :to="'/category?id=' + cat.id + '&sub=' + item.id">{{
-            item.title
+            item.name
           }}</router-link>
         </p>
       </div>

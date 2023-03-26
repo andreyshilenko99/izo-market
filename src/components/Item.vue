@@ -29,9 +29,17 @@
               class="pageItem-galery--item"
               v-for="item in images"
               :key="item.id"
-              :class="item.img == targetImage ? 'galery-active' : ''"
+              :class="
+                require('@/assets/img/' + item.image) == targetImage
+                  ? 'galery-active'
+                  : ''
+              "
             >
-              <img @click="targetImage = item.img" :src="item.img" alt="" />
+              <img
+                @click="targetImage = require('@/assets/img/' + item.image)"
+                :src="require('@/assets/img/' + item.image)"
+                alt=""
+              />
             </div>
           </div>
         </div>
@@ -187,10 +195,10 @@
                 alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
             /></span>
           </div>
-          <img :src="item.img" alt="" />
+          <img :src="require('@/assets/img/' + item.image)" alt="" />
           <h5 class="item-title">
             <router-link :to="'/item?id=' + item.id">{{
-              item.title
+              item.name
             }}</router-link>
           </h5>
           <p class="item-price">
@@ -994,30 +1002,36 @@ export default {
   }
 }
 @media screen and (max-width: 760px) {
-  .pageItem .pageItem-wrapper .pageItem-left{
+  .pageItem .pageItem-wrapper .pageItem-left {
     width: 100%;
   }
-  .pageItem .pageItem-wrapper .pageItem-right{
+  .pageItem .pageItem-wrapper .pageItem-right {
     width: 100%;
     margin-top: 30px;
   }
-  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item{
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
     width: 48%;
   }
-  .pageItem-variable--price{
+  .pageItem-variable--price {
     margin-top: 20px;
   }
-  .pageItem-variable-buttons{
-    .btn{
+  .pageItem-variable-buttons {
+    .btn {
       flex-grow: 1;
     }
   }
-  .pageItem .pageItem-wrapper .pageItem-right .pageItem-actions .pageItem-variable .pageItem-variable--count .item-count--wrapper{
+  .pageItem
+    .pageItem-wrapper
+    .pageItem-right
+    .pageItem-actions
+    .pageItem-variable
+    .pageItem-variable--count
+    .item-count--wrapper {
     width: 100%;
   }
 }
 @media screen and (max-width: 420px) {
-  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item{
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
     width: 100%;
   }
 }

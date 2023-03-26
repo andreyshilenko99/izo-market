@@ -17,16 +17,16 @@
         v-for="category in categories"
         :key="category.id"
       >
-        <h2>{{ category.title }}</h2>
+        <h2>{{ category.name }}</h2>
         <div class="home_categories-list">
           <div
             class="home_categories-list--item"
-            v-for="item in category.subCat"
+            v-for="item in category.subcategories"
             :key="item.id"
           >
             <a :href="'/category?id=' + category.id + '&sub=' + item.id">
-              <h5>{{ item.title }}</h5>
-              <img :src="item.img" alt="" />
+              <h5>{{ item.name }}</h5>
+              <img :src="require('@/assets/img/' + item.image)" alt="" />
             </a>
           </div>
         </div>
@@ -62,7 +62,7 @@
                   alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
               /></span>
             </div>
-            <img :src="item.img" alt="" />
+            <img :src="require('@/assets/img/' + item.image)" alt="" />
             <h5 class="item-title">
               <router-link :to="'/item?id=' + item.id">{{
                 item.title
@@ -132,6 +132,7 @@
 
 <script>
 import { mapGetters } from "vuex";
+import api from "../api";
 
 export default {
   name: "Home",
@@ -152,179 +153,11 @@ export default {
         link: "/",
       },
     ],
-    items: [
-      {
-        id: 1,
-        count: 1,
-        sale_price: "",
-        title:
-          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 1870,
-        status: "",
-        favorites: false,
-        sales: [
-          {
-            id: 1,
-            count: 4,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 8,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 12,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 18,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 2,
-        count: 1,
-        title:
-          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 3,
-        count: 1,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 4,
-        count: 1,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 5,
-        count: 1,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-    ],
+    items: [],
   }),
   mounted() {
+    this.initItems();
+
     this.items.forEach((i) => {
       i.favorites = this.checkFavorites(i);
       if (this.itemInBacket(i)) {
@@ -335,6 +168,15 @@ export default {
     });
   },
   methods: {
+    async initItems() {
+      let res = await api.getAllItems();
+
+      res.forEach((el) => {
+        el.count = 1;
+      });
+
+      this.items = res;
+    },
     checkSale(item) {
       let breakFor = false;
       item.sale_price = item.price;

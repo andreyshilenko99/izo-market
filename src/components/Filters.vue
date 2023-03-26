@@ -46,7 +46,7 @@
         v-for="item in filters"
         :key="item.id"
       >
-        <h6>{{ item.title }}</h6>
+        <h6>{{ item.name }}</h6>
         <div class="filters_categories-item--list">
           <v-checkbox
             v-model="item.values"

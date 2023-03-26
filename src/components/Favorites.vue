@@ -27,7 +27,7 @@
             alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
         /></span>
       </div>
-      <img :src="item.img" alt="" />
+      <img :src="require('@/assets/img/' + item.image)" alt="" />
       <h5 class="item-title">
         <router-link :to="'/item?id=' + item.id">{{ item.title }}</router-link>
       </h5>

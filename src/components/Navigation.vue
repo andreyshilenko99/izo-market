@@ -180,7 +180,7 @@
             :key="item.id"
           >
             <a :href="'/category?id=' + targetCatId + '&sub=' + item.id">
-              <h6>{{ item.title }}</h6>
+              <h6>{{ item.name }}</h6>
             </a>
           </div>
         </div>
@@ -201,7 +201,7 @@ export default {
     targetCatId() {
       this.targetCategories = this.categoriesRes.find(
         (el) => el.id == this.targetCatId
-      ).subCat;
+      ).subcategories;
     },
   },
   data: () => ({
@@ -230,7 +230,7 @@ export default {
             {
               id: 1,
               title: "Магнитные материалы",
-              subCat: [
+              subcategories: [
                 {
                   id: 1,
                   title: "Магнитный винил с клеем",
@@ -272,7 +272,7 @@ export default {
             {
               id: 2,
               title: "Широкоформатные материалы",
-              subCat: [
+              subcategories: [
                 {
                   id: 1,
                   title: "Ферропленка",
@@ -294,7 +294,7 @@ export default {
             {
               id: 3,
               title: "Пленка для ламинации",
-              subCat: [
+              subcategories: [
                 {
                   id: 1,
                   title: "Матовая",
@@ -334,7 +334,7 @@ export default {
     await this.initCAtegories();
     this.targetCategories = this.categoriesRes.find(
       (el) => el.id == this.targetCatId
-    ).subCat;
+    ).subcategories;
   },
 };
 </script>

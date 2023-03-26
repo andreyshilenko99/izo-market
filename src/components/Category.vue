@@ -7,10 +7,14 @@
 
     <div class="category__panels">
       <vue-horizontal responsive>
-        <a href="" v-for="item in sub_cateogrys" :key="item.id">
+        <a
+          :href="'/category?id=' + category_id + '&sub=' + item.id"
+          v-for="item in sub_cateogrys"
+          :key="item.id"
+        >
           <div class="category__panels-item">
-            <img :src="item.img" alt="" />
-            <h2>{{ item.title }}</h2>
+            <img :src="require('@/assets/img/' + item.image)" alt="" />
+            <h2>{{ item.name }}</h2>
           </div>
         </a>
       </vue-horizontal>
@@ -54,7 +58,7 @@
                 alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
             /></span>
           </div>
-          <img :src="item.img" alt="" />
+          <img :src="require('@/assets/img/' + item.image)" alt="" />
           <h5 class="item-title">
             <router-link :to="'/item?id=' + item.id">{{
               item.title
@@ -121,6 +125,7 @@ import { mapGetters } from "vuex";
 import VueHorizontal from "vue-horizontal";
 import Filters from "./Filters.vue";
 import router from "../router";
+import api from "../api";
 
 export default {
   name: "Category",
@@ -131,23 +136,6 @@ export default {
     category_id: router.history.current.query.id,
     subcategory_id: router.history.current.query.sub,
     breadcrumbs: [
-      // по дефолту главная и каталог, получая от бэка товары для катеогрии получаю json формата:
-      /*
-      {
-        id: id категории,
-        title: название категории,
-        items: [] - Все элементы категории, если открыта страница только категории, либо элементы с выбранной подкатеогрией 
-        subcategories: [{
-          id: 1,
-          title: Магинт1,
-          img: 'magnit.png'
-        }] 
-        subcategory_id:  если открыта страницы с id подкатегории
-        subcategory_title: название подкатегории если есть id подкатегории
-      }
-      */
-
-      // Получаю название катоегрии и подкатеогрии
       {
         text: "Главная",
         disabled: false,
@@ -159,206 +147,8 @@ export default {
         href: "/catalog",
       },
     ],
-    sub_cateogrys: [
-      // Сейчас тут фильтры, но нужно подкатеогрии на равне с выбранной подкатеогрией
-      // Получаю все подкатеогрии общей катеогрии
-      {
-        id: 1,
-        title: "С ПВХ слоем",
-        img: require("@/assets/img/catalog1.png"),
-      },
-      {
-        id: 2,
-        title: "Винил с клеевым слоем",
-        img: require("@/assets/img/catalog2.png"),
-      },
-      {
-        id: 3,
-        title: "Винил без клеевого слоя",
-        img: require("@/assets/img/catalog3.png"),
-      },
-      {
-        id: 4,
-        title: "Винил толщиной 0.25 мм.",
-        img: "",
-      },
-      {
-        id: 5,
-        title: "Винил толщиной 1.5 мм.",
-        img: "",
-      },
-    ],
-    items: [
-      {
-        id: 1,
-        count: 1,
-        sale_price: "",
-        title:
-          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 1870,
-        status: "",
-        favorites: false,
-        sales: [
-          {
-            id: 1,
-            count: 4,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 8,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 12,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 18,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 2,
-        count: 1,
-        title:
-          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 3,
-        count: 1,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 4,
-        count: 1,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-      {
-        id: 5,
-        count: 1,
-        title:
-          "Магнитный asd asdas dasвинил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: require("@/assets/img/magnit.png"),
-        price: 2870,
-        sale_price: "",
-        status: "new",
-        status1: "sale",
-        favorites: true,
-        sales: [
-          {
-            id: 1,
-            count: 8,
-            price: 395,
-          },
-          {
-            id: 2,
-            count: 14,
-            price: 370,
-          },
-          {
-            id: 3,
-            count: 31,
-            price: 320,
-          },
-          {
-            id: 4,
-            count: 100,
-            price: 300,
-          },
-        ],
-      },
-    ],
+    sub_cateogrys: [],
+    items: [],
     activeFilter: false,
   }),
   components: {
@@ -366,6 +156,31 @@ export default {
     Filters,
   },
   methods: {
+    async initItems() {
+      let res;
+      // TODO: исправить добавление в корзину, +- товар, избранное
+      // TODO: фильтры, отправка форм
+      if (this.subcategory_id) {
+        res = await api.getItemsByCategory(this.subcategory_id);
+      } else if (this.category_id) {
+        res = await api.getItemsByCategory(this.category_id);
+      }
+
+      res.forEach((i) => {
+        if (!i.count) {
+          i.count = 1;
+        }
+        if (i.sales) i.sales.reverse();
+        i.favorites = this.checkFavorites(i);
+        if (this.itemInBacket(i)) {
+          let items = JSON.parse(localStorage.getItem("items"));
+          i.count = items.find((el) => el.id == i.id).count;
+          this.checkSale(i);
+        }
+      });
+
+      this.items = res;
+    },
     openFilters() {
       let filters = document.querySelector(".filters");
 
@@ -380,14 +195,14 @@ export default {
       if (item.sale_price == item.price) {
         item.sale_price = "";
       }
-
-      item.sales.forEach((s) => {
-        if (item.count >= s.count) {
-          if (breakFor) return;
-          item.sale_price = s.price;
-          breakFor = true;
-        }
-      });
+      if (item.sales)
+        item.sales.forEach((s) => {
+          if (item.count >= s.count) {
+            if (breakFor) return;
+            item.sale_price = s.price;
+            breakFor = true;
+          }
+        });
       this.totalPrice = this.count * this.price;
     },
     onlyNumber($event) {
@@ -451,20 +266,33 @@ export default {
       elem.style.pointerEvents = "none";
       elem.classList.add("btn-invert");
     },
-    initBreadCrumbs() {
+    async initBreadCrumbs() {
       if (this.category_id) {
-        this.breadcrumbs.push({
-          text: "Гибкие магниты", // получать название катеогрии
-          disabled: false,
-          href: "/category?id=" + this.category_id,
-        });
+        let res = await api.getCategory(router.history.current.query.id);
 
-        if (this.subcategory_id) {
+        if (res) {
+          this.sub_cateogrys = res.subcategories;
+          this.$store.dispatch("set_title", res.name);
+
           this.breadcrumbs.push({
-            text: "Магнитный винил", // получать название подкатегории
+            text: res.name, // получать название катеогрии
             disabled: false,
-            href: "",
+            href: "/category?id=" + res.id,
           });
+
+          if (this.subcategory_id) {
+            let sub = res.subcategories.find(
+              (i) => i.id == this.subcategory_id
+            );
+
+            this.$store.dispatch("set_title", sub.name);
+
+            this.breadcrumbs.push({
+              text: sub.name, // получать название подкатегории
+              disabled: false,
+              href: "",
+            });
+          }
         }
       } else {
         router.push("/catalog");
@@ -476,24 +304,16 @@ export default {
     },
     checkFavorites(item) {
       let items = JSON.parse(localStorage.getItem("favorites-items"));
-      if (items.find((el) => el.id == item.id)) {
-        return true;
-      }
+      if (items)
+        if (items.find((el) => el.id == item.id)) {
+          return true;
+        }
       return false;
     },
   },
   mounted() {
-    this.$store.dispatch("set_title", "Магнитный винил");
     this.initBreadCrumbs();
-    this.items.forEach((i) => {
-      i.sales.reverse();
-      i.favorites = this.checkFavorites(i);
-      if (this.itemInBacket(i)) {
-        let items = JSON.parse(localStorage.getItem("items"));
-        i.count = items.find((el) => el.id == i.id).count;
-        this.checkSale(i);
-      }
-    });
+    this.initItems();
   },
 };
 </script>
@@ -539,6 +359,7 @@ export default {
     img {
       width: 70px;
       height: 70px;
+      object-fit: contain;
     }
   }
 
