@@ -590,6 +590,11 @@ export default {
     }
   }
 
+  > img {
+    width: 100%;
+    object-fit: contain;
+  }
+
   .item-status--new {
     display: flex;
     align-items: center;

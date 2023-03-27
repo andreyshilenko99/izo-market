@@ -174,6 +174,17 @@ export default {
   },
   methods: {
     async initItems() {
+      this.categories.forEach(async (cat) => {
+        let loadImg = await api.getCategory(cat.id);
+
+        if (loadImg) {
+          cat.subcategories.forEach((el) => {
+            let item = loadImg.subcategories.find((i) => i.id == el.id);
+            el.image = item.image;
+          });
+        }
+      });
+
       let res = await api.getLimitsItems(0, 6);
 
       res.forEach((el) => {
