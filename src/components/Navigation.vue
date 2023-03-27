@@ -9,11 +9,28 @@
           <h3>Обратный звонок</h3>
           <div class="form">
             <label for="call-name">Ваше имя <b color="red ">*</b></label>
-            <input id="call-name" type="text" placeholder="Введите имя" />
+            <input
+              required
+              id="call-name"
+              type="text"
+              placeholder="Введите имя"
+              v-model="name"
+            />
             <label for="call-phone">Телефон <b color="red ">*</b></label>
-            <input id="call-phone" type="text" placeholder="Введите имя" />
+            <input
+              required
+              id="call-phone"
+              type="tel"
+              placeholder="Введите телефон"
+              maxlength="11"
+              @keydown="onlyNumber"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              v-model="phone"
+            />
             <button
+              :disabled="name == '' || phone == ''"
               @click="
+                sendForm();
                 dialog = false;
                 dialog_thanks = true;
               "
@@ -213,8 +230,25 @@ export default {
     targetCatId: 1,
     targetCategories: [],
     categoriesRes: [],
+    name: "",
+    phone: "",
   }),
   methods: {
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
+        $event.preventDefault();
+      }
+    },
+    async sendForm() {
+      console.log(this.name, this.phone);
+      let data = {
+        name: this.name,
+        phone: this.phone,
+      };
+      let res = await api.sendForm(data);
+      console.log(res);
+    },
     setCity(value) {
       this.$store.dispatch("set_city", value);
       this.dialog_city = false;
@@ -514,6 +548,12 @@ body .primary--text {
   }
   &[small] {
     padding: 0 12px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    background: var(--color-hover);
+    color: #ccc;
   }
 
   .mdi {

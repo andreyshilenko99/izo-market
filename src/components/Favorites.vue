@@ -27,9 +27,22 @@
             alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
         /></span>
       </div>
-      <img :src="require('@/assets/img/' + item.image)" alt="" />
+      <img
+        :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+        alt=""
+      />
       <h5 class="item-title">
-        <router-link :to="'/item?id=' + item.id">{{ item.title }}</router-link>
+        <router-link :to="'/item?id=' + item.id">{{
+          item.title +
+          " " +
+          item.wide +
+          " мм" +
+          " х " +
+          item.length +
+          " м, толщина " +
+          item.thickness +
+          " мм"
+        }}</router-link>
       </h5>
       <p class="item-price">
         {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
@@ -67,7 +80,7 @@
           >
         </div>
       </div>
-      <button class="btn">Купить в 1 клик</button>
+      <!-- <button class="btn">Купить в 1 клик</button> -->
 
       <div class="item-bottom">
         <ul class="item-bottom-price">

@@ -162,6 +162,7 @@ export const store = new Vuex.Store({
       context.commit("set_categories", res);
     },
     add_item_in_backet: (context, payload) => {
+      console.log(1);
       let item = context.state.backet.items.find((el) => el.id == payload.id);
       if (item) {
         context.commit("changeCount", payload);

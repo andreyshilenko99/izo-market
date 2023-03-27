@@ -12,23 +12,31 @@
           <div class="backet-item" v-for="item in backet_items" :key="item.id">
             <img
               class="backet-item--logo"
-              :src="require('@/assets/img/' + item.image)"
+              :src="'data:' + item.image.mime + ';base64,' + item.image.image"
               alt=""
             />
             <div class="backet-item--title">
               <h4>
                 <router-link :to="'/item?id=' + item.id">{{
-                  item.title
+                  item.title +
+                  " " +
+                  item.wide +
+                  " мм" +
+                  " х " +
+                  item.length +
+                  " м, толщина " +
+                  item.thickness +
+                  " мм"
                 }}</router-link>
               </h4>
-              <button @click="addFavoiteItem(item)">
+              <button @click="addFavoiteItem(item)" title="Избранное">
                 <img
                   v-if="item.favorites"
                   src="../assets/img/heartFavActive.svg"
                   alt=""
                 /><img v-else src="../assets/img/heartFav.svg" alt="" />
               </button>
-              <button @click="deleteItem(item)">
+              <button @click="deleteItem(item)" title="Удалить">
                 <img src="../assets/img/Trash.svg" alt="" />
               </button>
             </div>
@@ -65,19 +73,22 @@
             <h4>Контактные данные получателя</h4>
 
             <label class="backet-form--label">
-              Имя *
+              Имя/Компания *
               <input
                 type="text"
                 name="name"
                 v-model="uName"
-                placeholder="Введите имя"
+                placeholder="Введите имя или название компании"
               />
             </label>
             <label class="backet-form--label">
               Телефон *
               <input
-                type="text"
+                type="tel"
+                maxlength="11"
                 name="phone"
+                @keydown="onlyNumber"
+                pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
                 v-model="uPhone"
                 placeholder="Введите телефон"
               />
@@ -225,9 +236,11 @@
 
           <h3>Итого</h3>
           <b class="backet_total-value backet_total-price"
-            >{{ backetTotalPrice() }} ₽</b
+            >{{ prettify(backetTotalPrice()) }} ₽</b
           >
-          <button class="btn">Оформить заказ</button>
+          <button class="btn" @click="sendForm" :disabled="!dataIsFull">
+            Оформить заказ
+          </button>
           <span class="backet_total-main--hint">
             Нажимая на кнопку, вы даёте согласие на обработку персональных
             данных и соглашаетесь с <a href=""> политикой конфиденциальности</a>
@@ -240,11 +253,23 @@
 
 <script>
 import { mapGetters } from "vuex";
+import api from "../api";
 
 export default {
   name: "Backet",
   computed: {
     ...mapGetters(["backet_items", "backet_count"]),
+    dataIsFull() {
+      if (this.uName !== "" && this.uPhone !== "" && this.uEmail !== "") {
+        if (this.deliveryIs) {
+          if (this.uAddress !== "" && this.uFIO !== "" && this.uDopPhone !== "")
+            return true;
+          else return false;
+        }
+        return true;
+      }
+      return false;
+    },
   },
   data: () => ({
     active: true,
@@ -259,6 +284,34 @@ export default {
     cashIs: true,
   }),
   methods: {
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
+        $event.preventDefault();
+      }
+    },
+    async sendForm() {
+      let data = {
+        name: this.uName,
+        phone: this.uPhone,
+        email: this.uEmail,
+        address: this.uAddress,
+        fio: this.uFIO,
+        dopphone: this.uDopPhone,
+        comment: this.uComment,
+        delivery: this.deliveryIs,
+        cashis: this.cashIs,
+        total_price: this.backetTotalPrice(),
+        items: [],
+      };
+      this.backet_items.forEach((i) => {
+        data.items.push(i.id);
+      });
+
+      console.log(data);
+      let res = await api.sendForm(data);
+      console.log(res);
+    },
     itemTotalPrice(item) {
       if (item.sale_price) {
         return this.prettify(item.sale_price * item.count);
@@ -285,7 +338,7 @@ export default {
           sum += e.price * e.count;
         }
       });
-      return this.prettify(sum);
+      return sum;
     },
     countItemMinus(item) {
       this.$store.dispatch("item_minus_count", item);

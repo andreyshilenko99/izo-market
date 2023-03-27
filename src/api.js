@@ -1,7 +1,6 @@
 import axios from "axios";
-
 const client = axios.create({
-  baseURL: "http://127.0.0.1:8000/",
+  baseURL: process.env.VUE_APP_ROOT_API,
   json: true,
 });
 
@@ -37,7 +36,31 @@ export default {
   async getAllItems() {
     return await this.execute("GET", "items/");
   },
+  async getLimitsItems(skip, limit) {
+    return await this.execute("GET", "items/?skip=" + skip + "&limit=" + limit);
+  },
   async getItemsByCategory(id) {
     return await this.execute("GET", "/items_by_category" + id);
+  },
+  async getLimitsItemsByCategory(id, skip, limit) {
+    return await this.execute(
+      "GET",
+      "items_by_category" + id + "?skip=" + skip + "&limit=" + limit
+    );
+  },
+  async getItemsBySubCategory(id) {
+    return await this.execute("GET", "/items_by_subcategory" + id);
+  },
+  async getLimitsItemsBySubCategory(id, skip, limit) {
+    return await this.execute(
+      "GET",
+      "items_by_subcategory" + id + "?skip=" + skip + "&limit=" + limit
+    );
+  },
+  async getItemById(id) {
+    return await this.execute("GET", "/items/" + id);
+  },
+  async sendForm(data) {
+    return await this.execute("POST", "/orders", data);
   },
 };

@@ -74,32 +74,50 @@
         <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Каталог</h3>
           <ul class="footer__nav">
-            <li class="footer__nav-item"><a>Магнитный винил</a></li>
-            <li class="footer__nav-item"><a>Магнитный винил с ПВХ</a></li>
-            <li class="footer__nav-item"><a>Ферропленка</a></li>
-            <li class="footer__nav-item"><a>Матовая пленка</a></li>
-            <li class="footer__nav-item"><a>Глянцевая пленка</a></li>
-            <li class="footer__nav-item"><a>Soft-Touch пленка</a></li>
+            <li class="footer__nav-item">
+              <a href="/category?id=1&sub=1">Магнитный винил</a>
+            </li>
+            <li class="footer__nav-item">
+              <a href="/category?id=1&sub=6">Магнитный винил с ПВХ</a>
+            </li>
+            <li class="footer__nav-item">
+              <a href="/category?id=1&sub=7">Ферропленка</a>
+            </li>
+            <li class="footer__nav-item">
+              <a href="/category?id=2&sub=7">Матовая пленка</a>
+            </li>
+            <li class="footer__nav-item">
+              <a href="/category?id=2&sub=5">Глянцевая пленка</a>
+            </li>
+            <li class="footer__nav-item">
+              <a href="/category?id=2&sub=8">Soft-Touch пленка</a>
+            </li>
           </ul>
         </v-col>
         <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Покупателям</h3>
           <ul class="footer__nav">
-            <li class="footer__nav-item"><a>Акции</a></li>
-            <li class="footer__nav-item"><a>Оплата</a></li>
-            <li class="footer__nav-item"><a>Доставка</a></li>
-            <li class="footer__nav-item"><a>Обмен и возврат</a></li>
-            <li class="footer__nav-item"><a>Статьи</a></li>
+            <li class="footer__nav-item">
+              <a style="pointer-events: none">Акции</a>
+            </li>
+            <li class="footer__nav-item"><a href="/delivery">Оплата</a></li>
+            <li class="footer__nav-item"><a href="/delivery">Доставка</a></li>
           </ul>
         </v-col>
         <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Компания</h3>
           <ul class="footer__nav">
-            <li class="footer__nav-item"><a>О нас</a></li>
-            <li class="footer__nav-item"><a>Преимущества</a></li>
-            <li class="footer__nav-item"><a>Реквизиты</a></li>
-            <li class="footer__nav-item"><a>Правовая информация</a></li>
-            <li class="footer__nav-item"><a>Контакты</a></li>
+            <li class="footer__nav-item"><a href="/contact">О нас</a></li>
+            <li class="footer__nav-item">
+              <a style="pointer-events: none">Преимущества</a>
+            </li>
+            <li class="footer__nav-item">
+              <a style="pointer-events: none">Реквизиты</a>
+            </li>
+            <li class="footer__nav-item">
+              <a style="pointer-events: none">Правовая информация</a>
+            </li>
+            <li class="footer__nav-item"><a href="/contact">Контакты</a></li>
           </ul>
         </v-col>
         <p class="footer_bottom mb-10 mb-md-0">

@@ -13,7 +13,10 @@
           :key="item.id"
         >
           <div class="category__panels-item">
-            <img :src="require('@/assets/img/' + item.image)" alt="" />
+            <img
+              :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+              alt=""
+            />
             <h2>{{ item.name }}</h2>
           </div>
         </a>
@@ -54,36 +57,6 @@
                 type="text"
                 class="filters_price-count"
                 :value="barMaxValue"
-              />
-            </label>
-          </div>
-          <MultiRangeSlider
-            baseClassName="multi-range-slider-bar-only"
-            :min="minPrice"
-            :max="maxPrice"
-            :ruler="true"
-            :label="true"
-            :minValue="barShMinValue"
-            :maxValue="barShMaxValue"
-            @input="UpdateValues"
-          />
-
-          <h4 class="mt-5">Толщина, мм</h4>
-          <div class="filters_price-inputs">
-            <label class="filters_price-label">
-              от
-              <input
-                type="text"
-                class="filters_price-count"
-                :value="barShMinValue"
-              />
-            </label>
-            <label class="filters_price-label">
-              до
-              <input
-                type="text"
-                class="filters_price-count"
-                :value="barShMaxValue"
               />
             </label>
           </div>
@@ -156,10 +129,21 @@
                 alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
             /></span>
           </div>
-          <img :src="require('@/assets/img/' + item.image)" alt="" />
+          <img
+            :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+            alt=""
+          />
           <h5 class="item-title">
             <router-link :to="'/item?id=' + item.id">{{
-              item.title
+              item.title +
+              " " +
+              item.wide +
+              " мм" +
+              " х " +
+              item.length +
+              " м, толщина " +
+              item.thickness +
+              " мм"
             }}</router-link>
           </h5>
           <p class="item-price">
@@ -198,7 +182,7 @@
               >
             </div>
           </div>
-          <button class="btn">Купить в 1 клик</button>
+          <!-- <a class="btn">Купить в 1 клик</a> -->
 
           <div class="item-bottom">
             <ul class="item-bottom-price">
@@ -237,10 +221,6 @@ export default {
     barMaxValue: 90000,
     maxPrice: 10000,
     minPrice: 900,
-    barShMinValue: 1.5,
-    barShMaxValue: 0.4,
-    maxShPrice: 0.1,
-    minShPrice: 2.5,
     availability: false,
     filters: [
       {
@@ -328,7 +308,8 @@ export default {
       let res;
       // TODO: фильтры, отправка форм
       if (this.subcategory_id) {
-        res = await api.getItemsByCategory(this.subcategory_id);
+        console.log(1);
+        res = await api.getItemsBySubCategory(this.subcategory_id);
       } else if (this.category_id) {
         res = await api.getItemsByCategory(this.category_id);
       }

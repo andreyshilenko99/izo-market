@@ -26,7 +26,10 @@
           >
             <a :href="'/category?id=' + category.id + '&sub=' + item.id">
               <h5>{{ item.name }}</h5>
-              <img :src="require('@/assets/img/' + item.image)" alt="" />
+              <img
+                :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+                alt=""
+              />
             </a>
           </div>
         </div>
@@ -62,10 +65,21 @@
                   alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
               /></span>
             </div>
-            <img :src="require('@/assets/img/' + item.image)" alt="" />
+            <img
+              :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+              alt=""
+            />
             <h5 class="item-title">
               <router-link :to="'/item?id=' + item.id">{{
-                item.title
+                item.title +
+                " " +
+                item.wide +
+                " мм" +
+                " х " +
+                item.length +
+                " м, толщина " +
+                item.thickness +
+                " мм"
               }}</router-link>
             </h5>
             <p class="item-price">
@@ -108,7 +122,7 @@
                 >
               </div>
             </div>
-            <button class="btn">Купить в 1 клик</button>
+            <!-- <button class="btn">Купить в 1 клик</button> -->
 
             <div class="item-bottom">
               <ul class="item-bottom-price">
@@ -160,7 +174,7 @@ export default {
   },
   methods: {
     async initItems() {
-      let res = await api.getAllItems();
+      let res = await api.getLimitsItems(0, 6);
 
       res.forEach((el) => {
         el.count = 1;
@@ -184,14 +198,14 @@ export default {
       if (item.sale_price == item.price) {
         item.sale_price = "";
       }
-
-      item.sales.forEach((s) => {
-        if (item.count >= s.count) {
-          if (breakFor) return;
-          item.sale_price = s.price;
-          breakFor = true;
-        }
-      });
+      if (item.sales)
+        item.sales.forEach((s) => {
+          if (item.count >= s.count) {
+            if (breakFor) return;
+            item.sale_price = s.price;
+            breakFor = true;
+          }
+        });
       this.totalPrice = this.count * this.price;
     },
     onlyNumber($event) {
@@ -200,7 +214,6 @@ export default {
         $event.preventDefault();
       }
     },
-    // функция для создания пробела между тысячами (1 000, 12 000)
     prettify(num) {
       var n = num.toString();
       var separator = " ";
