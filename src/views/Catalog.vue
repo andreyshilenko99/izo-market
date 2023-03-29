@@ -11,6 +11,11 @@
             cat.name
           }}</router-link>
         </h4>
+
+        <img
+          :src="'data:' + cat.image.mime + ';base64,' + cat.image.image"
+          alt=""
+        />
         <p v-for="item in cat.subcategories" :key="item.id">
           <router-link :to="'/category?id=' + cat.id + '&sub=' + item.id">{{
             item.name
@@ -40,7 +45,7 @@ export default {
       {
         text: "Каталог",
         disabled: false,
-        href: "/catalog",
+        href: "",
       },
     ],
   }),
@@ -67,6 +72,7 @@ export default {
   gap: 20px;
 }
 .catalog__main-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: #f5f5f5;
@@ -89,6 +95,11 @@ export default {
         color: var(--color);
       }
     }
+  }
+  > img {
+    position: absolute;
+    width: 100px;
+    right: 0;
   }
 }
 @media screen and (max-width: 960px) {

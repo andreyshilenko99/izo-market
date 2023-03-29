@@ -163,7 +163,7 @@
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
-                17:00
+                18:00
               </h5>
               <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />107497, город Москва,
@@ -239,9 +239,9 @@
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
-                17:00
+                18:00
               </h5>
-              <h5 class="address">
+              <h5 class="address" id="about">
                 <img src="../assets/img/mark.svg" alt="" />620017 г.
                 Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон
                 Эльмаш

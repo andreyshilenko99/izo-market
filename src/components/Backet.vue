@@ -12,7 +12,7 @@
           <div class="backet-item" v-for="item in backet_items" :key="item.id">
             <img
               class="backet-item--logo"
-              :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+              :src="'http://izoprint.shop:8000/imgs/' + item.image"
               alt=""
             />
             <div class="backet-item--title">
@@ -29,13 +29,13 @@
                   " мм"
                 }}</router-link>
               </h4>
-              <button @click="addFavoiteItem(item)" title="Избранное">
+              <!-- <button @click="addFavoiteItem(item)" title="Избранное">
                 <img
                   v-if="item.favorites"
                   src="../assets/img/heartFavActive.svg"
                   alt=""
                 /><img v-else src="../assets/img/heartFav.svg" alt="" />
-              </button>
+              </button> -->
               <button @click="deleteItem(item)" title="Удалить">
                 <img src="../assets/img/Trash.svg" alt="" />
               </button>

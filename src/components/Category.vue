@@ -13,17 +13,14 @@
           :key="item.id"
         >
           <div class="category__panels-item">
-            <img
-              :src="'data:' + item.image.mime + ';base64,' + item.image.image"
-              alt=""
-            />
+            <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
             <h2>{{ item.name }}</h2>
           </div>
         </a>
       </vue-horizontal>
     </div>
     <div class="category__wrapper">
-      <div class="filters">
+      <!-- <div class="filters">
         <div class="filters_top">
           <h4>Фильтры</h4>
           <a class="filters-clear" v-if="active">
@@ -91,7 +88,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="category__items">
         <div class="category__items-panel">
           <button
@@ -129,10 +126,7 @@
                 alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
             /></span>
           </div>
-          <img
-            :src="'data:' + item.image.mime + ';base64,' + item.image.image"
-            alt=""
-          />
+          <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
           <h5 class="item-title">
             <router-link :to="'/item?id=' + item.id">{{
               item.title +
@@ -182,7 +176,6 @@
               >
             </div>
           </div>
-          <!-- <a class="btn">Купить в 1 клик</a> -->
 
           <div class="item-bottom">
             <ul class="item-bottom-price">
@@ -203,7 +196,7 @@
 </template>
 
 <script>
-import MultiRangeSlider from "multi-range-slider-vue";
+// import MultiRangeSlider from "multi-range-slider-vue";
 import "../../node_modules/multi-range-slider-vue/MultiRangeSliderBarOnly.css";
 import { mapGetters } from "vuex";
 import VueHorizontal from "vue-horizontal";
@@ -290,7 +283,7 @@ export default {
   }),
   components: {
     VueHorizontal,
-    MultiRangeSlider,
+    // MultiRangeSlider,
   },
   methods: {
     UpdateValues(e) {
@@ -473,7 +466,7 @@ export default {
     margin-top: 30px;
 
     .filters {
-      width: 250px;
+      display: none;
     }
   }
 
@@ -610,7 +603,7 @@ export default {
 
   .item-favorites {
     cursor: pointer;
-    display: flex;
+    display: none;
     align-items: center;
 
     img {

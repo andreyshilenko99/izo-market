@@ -27,119 +27,13 @@
             <a :href="'/category?id=' + category.id + '&sub=' + item.id">
               <h5>{{ item.name }}</h5>
               <img
-                :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+                :src="'http://izoprint.shop:8000/imgs/' + item.image"
                 alt=""
               />
             </a>
           </div>
         </div>
       </div>
-    </div>
-    <div class="home_hits">
-      <div class="home_hits_left">
-        <h2>Хиты продаж</h2>
-        <div class="home_hits_list">
-          <div
-            class="home_hits-item product-item"
-            v-for="item in items"
-            :key="item.id"
-          >
-            <div class="item-panel">
-              <div class="item-panel--wrapper">
-                <span class="item-status--sale" v-if="item.status1 == 'sale'">
-                  <img src="../assets/img/fireRed.svg" class="mr-2" alt="" />
-                  Акция</span
-                >
-                <span
-                  class="item-status--new"
-                  v-if="item.status == 'new'"
-                  :style="item.status1 == 'sale' ? 'left: 100px' : 'left: 0px'"
-                  >Новинка</span
-                >
-              </div>
-
-              <span class="item-favorites" @click="addFavoiteItem(item)"
-                ><img
-                  v-if="item.favorites"
-                  src="../assets/img/heartFavActive.svg"
-                  alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
-              /></span>
-            </div>
-            <img
-              :src="'data:' + item.image.mime + ';base64,' + item.image.image"
-              alt=""
-            />
-            <h5 class="item-title">
-              <router-link :to="'/item?id=' + item.id">{{
-                item.title +
-                " " +
-                item.wide +
-                " мм" +
-                " х " +
-                item.length +
-                " м, толщина " +
-                item.thickness +
-                " мм"
-              }}</router-link>
-            </h5>
-            <p class="item-price">
-              {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
-              <span class="item-sale-price" v-if="item.sale_price"
-                >{{ item.price }} ₽</span
-              >
-            </p>
-            <div class="item-buttons-wrapper">
-              <button
-                v-if="itemInBacket(item)"
-                class="btn btn-invert"
-                @click="addItem(item)"
-              >
-                В корзине
-              </button>
-              <button
-                v-else
-                class="btn"
-                @click="
-                  addItem(item);
-                  changeBtn($event);
-                "
-              >
-                В корзину
-              </button>
-              <div class="item-count--wrapper">
-                <v-icon class="item-count-icon" @click="itemMinusCount(item)"
-                  >mdi-minus</v-icon
-                >
-                <input
-                  @keypress="onlyNumber"
-                  type="text"
-                  class="item-count"
-                  v-model="item.count"
-                  @change="checkSale(item)"
-                />
-                <v-icon class="item-count-icon" @click="itemPlusCount(item)"
-                  >mdi-plus</v-icon
-                >
-              </div>
-            </div>
-            <!-- <button class="btn">Купить в 1 клик</button> -->
-
-            <div class="item-bottom">
-              <ul class="item-bottom-price">
-                <li
-                  class="item-bottom-el"
-                  v-for="sale in item.sales"
-                  :key="sale.id"
-                >
-                  <span>от {{ sale.count }} шт. </span>
-                  <span>{{ sale.price }} ₽ / шт.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="home_hits_right"></div>
     </div>
   </section>
 </template>

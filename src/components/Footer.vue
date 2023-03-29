@@ -64,9 +64,7 @@
               Кораблестроителей 32
             </li>
             <li class="footer__nav-item">
-              <img src="../assets/img/clock.svg" alt="" />Пн-Чт: 9:00 — 18:00
-              <br />
-              Пт: 9:00 — 17:00
+              <img src="../assets/img/clock.svg" alt="" />Пн-Пт: 9:00 — 18:00
             </li>
             <li class="footer__nav-item"></li>
           </ul>
@@ -95,29 +93,19 @@
           </ul>
         </v-col>
         <v-col class="col-12 col-md-3">
-          <h3 class="footer-title">Покупателям</h3>
-          <ul class="footer__nav">
-            <li class="footer__nav-item">
-              <a style="pointer-events: none">Акции</a>
-            </li>
-            <li class="footer__nav-item"><a href="/delivery">Оплата</a></li>
-            <li class="footer__nav-item"><a href="/delivery">Доставка</a></li>
-          </ul>
-        </v-col>
-        <v-col class="col-12 col-md-3">
           <h3 class="footer-title">Компания</h3>
           <ul class="footer__nav">
-            <li class="footer__nav-item"><a href="/contact">О нас</a></li>
             <li class="footer__nav-item">
-              <a style="pointer-events: none">Преимущества</a>
+              <a href="/delivery">Оплата и Доставка</a>
             </li>
             <li class="footer__nav-item">
-              <a style="pointer-events: none">Реквизиты</a>
+              <a href="/contacts#about">О компании</a>
             </li>
+
             <li class="footer__nav-item">
-              <a style="pointer-events: none">Правовая информация</a>
+              <a download href="./inforamtion.txt">Реквизиты</a>
             </li>
-            <li class="footer__nav-item"><a href="/contact">Контакты</a></li>
+            <li class="footer__nav-item"><a href="/contacts">Контакты</a></li>
           </ul>
         </v-col>
         <p class="footer_bottom mb-10 mb-md-0">

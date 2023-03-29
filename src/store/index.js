@@ -1,6 +1,5 @@
 import Vue from "vue";
 import Vuex from "vuex";
-import api from "../api";
 
 Vue.use(Vuex);
 
@@ -156,13 +155,10 @@ export const store = new Vuex.Store({
       context.commit("set_city", payload);
       localStorage.setItem("city", payload);
     },
-    get_categories: async (context) => {
-      let res = await api.getAllCategories();
-
-      context.commit("set_categories", res);
+    set_categories: (context, payload) => {
+      context.commit("set_categories", payload);
     },
     add_item_in_backet: (context, payload) => {
-      console.log(1);
       let item = context.state.backet.items.find((el) => el.id == payload.id);
       if (item) {
         context.commit("changeCount", payload);

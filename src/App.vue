@@ -1,16 +1,17 @@
 <template>
   <v-app>
-    <Navigation />
-    <v-main class="wrapper main">
+    <Navigation v-if="start" />
+    <v-main v-if="start" class="wrapper main">
       <router-view />
     </v-main>
-    <Footer />
+    <Footer v-if="start" />
   </v-app>
 </template>
 
 <script>
 import Navigation from "./components/Navigation.vue";
 import Footer from "./components/Footer.vue";
+import api from "./api";
 
 export default {
   name: "App",
@@ -19,10 +20,15 @@ export default {
     Footer,
   },
   data: () => ({
-    //
+    start: false,
   }),
-  mounted() {
-    this.$store.dispatch("get_categories");
+  async mounted() {
+    let res = await api.getAllCategories();
+
+    if (res) {
+      this.$store.dispatch("set_categories", res);
+      this.start = true;
+    }
   },
 };
 </script>

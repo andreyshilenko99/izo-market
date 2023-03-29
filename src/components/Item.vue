@@ -17,18 +17,18 @@
       }}
     </h1>
     <div class="pageItem-panel">
-      <span class="pageItem-panel--favorites"
+      <!-- <span class="pageItem-panel--favorites"
         ><img
           v-if="itemFavorites"
           src="../assets/img/heartFavActive.svg"
           alt=""
         /><img v-else src="../assets/img/heartFav.svg" alt="" />
         В избранное
-      </span>
-      <span class="pageItem-panel--share"
+      </span> -->
+      <!-- <span class="pageItem-panel--share"
         ><img src="../assets/img/Share.svg" alt="" />
         Поделиться
-      </span>
+      </span> -->
     </div>
     <div class="pageItem-wrapper">
       <div class="pageItem-left">
@@ -48,7 +48,7 @@
             >
               <img
                 @click="targetImage = item.image"
-                :src="'data:' + item.image.mime + ';base64,' + item.image.image"
+                :src="'http://izoprint.shop:8000/imgs/' + item.image"
                 alt=""
               />
             </div>
@@ -221,10 +221,7 @@
                 alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
             /></span>
           </div>
-          <img
-            :src="'data:' + item.image.mime + ';base64,' + item.image.image"
-            alt=""
-          />
+          <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
           <h5 class="item-title">
             <router-link :to="'/item?id=' + item.id">{{
               item.title +

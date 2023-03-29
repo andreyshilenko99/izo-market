@@ -61,18 +61,6 @@
         </v-card-text>
       </v-card>
     </v-dialog>
-    <v-dialog persistent v-model="dialog_city" max-width="360">
-      <v-card class="d-flex call-dialog dialog_city">
-        <v-card-text>
-          <h3>Выберите город</h3>
-          <div class="thanks-text">
-            <h4 @click="setCity('Санкт-Петербург')">Санкт-Петербург</h4>
-            <h4 @click="setCity('Москва')">Москва</h4>
-            <h4 @click="setCity('Екатеринбург')">Екатеринбург</h4>
-          </div>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
     <div class="wrapper d-flex">
       <div class="nav__main">
         <div class="nav__main-left d-none d-md-flex">
@@ -82,13 +70,13 @@
             /></router-link>
           </div>
 
-          <div class="nav-city" @click="dialog_city = true">
+          <div class="nav-city">
             <img src="../assets/img/Location.svg" class="mr-2" alt="" />
             {{ city }}
           </div>
         </div>
         <div class="nav__main-right d-none d-md-flex">
-          <button class="btn" height="40px" @click="openMenu = !openMenu">
+          <button class="btn" height="40px" @click="startCheck()">
             <img class="mr-2" src="../assets/img/catalog.svg" alt="" />
             <span> Каталог товаров </span>
           </button>
@@ -101,7 +89,7 @@
             <i class="mdi mdi-magnify nav-search-icon"></i>
           </div>
 
-          <div class="nav-icon">
+          <!-- <div class="nav-icon">
             <router-link
               to="/favorites"
               class="nav-icon-link nav-icon-favotite"
@@ -110,7 +98,7 @@
               <span>Избранное</span>
               <i>{{ favorites_count }}</i>
             </router-link>
-          </div>
+          </div> -->
           <!-- <div class="nav-icon">
             <router-link to="" class="nav-icon-link">
               <img src="../assets/img/user.svg" alt="" />
@@ -154,9 +142,8 @@
         </div>
 
         <div class="nav__main-mobile d-flex d-md-none">
-          <!-- TODO: При клике на кнопку с катеогриями открывать меню для мобилки -->
           <div class="nav__main-mobile--top">
-            <button class="btn" height="40px" @click="openMenu = !openMenu">
+            <button class="btn" height="40px" @click="startCheck()">
               <img src="../assets/img/catalog.svg" alt="" />
             </button>
 
@@ -213,7 +200,7 @@ import api from "../api";
 export default {
   name: "Navigation",
   computed: {
-    ...mapGetters(["backet_count", "city", "favorites_count"]),
+    ...mapGetters(["backet_count"]),
   },
   watch: {
     targetCatId() {
@@ -224,7 +211,6 @@ export default {
   },
   data: () => ({
     dialog: false,
-    dialog_city: false,
     dialog_thanks: false,
     openMenu: false,
     targetCatId: 1,
@@ -232,8 +218,26 @@ export default {
     categoriesRes: [],
     name: "",
     phone: "",
+    city: "Санкт-Петербург",
   }),
   methods: {
+    startCheck() {
+      this.openMenu = true;
+
+      setTimeout(() => {
+        let menu = document.querySelector(".nav__menu.wrapper");
+
+        let detect = (event) => {
+          var isClickInside = menu.contains(event.target);
+
+          if (!isClickInside) {
+            this.openMenu = false;
+            document.removeEventListener("click", detect);
+          }
+        };
+        document.addEventListener("click", detect);
+      }, 100);
+    },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
@@ -249,18 +253,11 @@ export default {
       let res = await api.sendForm(data);
       console.log(res);
     },
-    setCity(value) {
-      this.$store.dispatch("set_city", value);
-      this.dialog_city = false;
-    },
     async initCategories() {
       this.categoriesRes = await api.getAllCategories();
     },
   },
   async mounted() {
-    if (this.city == "") {
-      this.dialog_city = true;
-    }
     await this.initCategories();
     this.targetCategories = this.categoriesRes.find(
       (el) => el.id == this.targetCatId
@@ -306,7 +303,6 @@ body .primary--text {
         display: flex;
         align-items: center;
         height: 40px;
-        cursor: pointer;
       }
     }
 
