@@ -128,6 +128,11 @@
               <router-link to="/catalog" class="nav__main-menu--items text"
                 >Каталог</router-link
               >
+              <router-link
+                to="/contacts#about"
+                class="nav__main-menu--items text"
+                >О компании</router-link
+              >
             </div>
             <div class="nav__main-phone">
               <a href="tel:+7(812)327-60-60" class="mr-3">

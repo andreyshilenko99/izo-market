@@ -161,30 +161,6 @@ export default {
 
       this.items = res;
     },
-    openFilters() {
-      let filters = document.querySelector(".filters");
-
-      if (!filters.classList.contains("active")) {
-        filters.classList.add("active");
-      }
-    },
-    checkSale(item) {
-      let breakFor = false;
-      item.sale_price = item.price;
-
-      if (item.sale_price == item.price) {
-        item.sale_price = "";
-      }
-      if (item.sales)
-        item.sales.forEach((s) => {
-          if (item.count >= s.count) {
-            if (breakFor) return;
-            item.sale_price = s.price;
-            breakFor = true;
-          }
-        });
-      this.totalPrice = this.count * this.price;
-    },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {

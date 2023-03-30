@@ -172,6 +172,12 @@
           class="mobile_menu--items text"
           >Каталог</a
         >
+        <a
+          @click="openMenu = false"
+          href="/contacts#about"
+          class="mobile_menu--items text"
+          >О компании</a
+        >
         <div class="mobile_menu-phone">
           <a href="tel:+7(812)327-60-60" class="mr-3"> +7 (812) 327-60-60</a>
           <button small class="btn" @click="dialog = true">

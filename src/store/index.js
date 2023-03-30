@@ -77,13 +77,14 @@ export const store = new Vuex.Store({
       }
 
       if (payload.sales)
-        payload.sales.forEach((s) => {
+        for (var i = payload.sales.length - 1; i >= 0; i--) {
+          let s = payload.sales[i];
           if (payload.count >= s.count) {
             if (breakFor) return;
             payload.sale_price = s.price;
             breakFor = true;
           }
-        });
+        }
     },
     item_plus_count: (state, payload) => {
       state.backet.items.find((el) => el.id == payload.id).count++;

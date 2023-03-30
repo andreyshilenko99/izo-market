@@ -339,26 +339,10 @@ export default {
     countItemPlus(item) {
       this.$store.dispatch("item_plus_count", item);
     },
-    addFavoiteItem(item) {
-      this.$store.dispatch("toogle_favorites_item", item);
-      item.favorites = !item.favorites;
-    },
-    checkFavorites(item) {
-      let items = JSON.parse(localStorage.getItem("favorites-items"));
-      if (items)
-        if (items.find((el) => el.id == item.id)) {
-          return true;
-        }
-      return false;
-    },
   },
   components: {},
   mounted() {
     // console.log(this.backet_items);
-
-    this.backet_items.forEach((i) => {
-      i.favorites = this.checkFavorites(i);
-    });
   },
 };
 </script>
