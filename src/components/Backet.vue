@@ -12,21 +12,13 @@
           <div class="backet-item" v-for="item in backet_items" :key="item.id">
             <img
               class="backet-item--logo"
-              :src="'http://izoprint.shop:8000/imgs/' + item.image"
+              :src="url + 'images/' + item.image"
               alt=""
             />
             <div class="backet-item--title">
               <h4>
                 <router-link :to="'/item?id=' + item.id">{{
-                  item.title +
-                  " " +
-                  item.wide +
-                  " мм" +
-                  " х " +
-                  item.length +
-                  " м, толщина " +
-                  item.thickness +
-                  " мм"
+                  item.title
                 }}</router-link>
               </h4>
               <!-- <button @click="addFavoiteItem(item)" title="Избранное">
@@ -272,6 +264,7 @@ export default {
     },
   },
   data: () => ({
+    url: process.env.VUE_APP_ROOT_API,
     active: true,
     uName: "",
     uPhone: "",

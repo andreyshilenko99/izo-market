@@ -8,188 +8,28 @@
     <div class="category__panels">
       <vue-horizontal responsive>
         <a
-          :href="'/category?id=' + category_id + '&sub=' + item.id"
+          :href="'/item?id=' + item.id"
           v-for="item in sub_cateogrys"
           :key="item.id"
         >
           <div class="category__panels-item">
-            <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
+            <img :src="url + 'images/' + item.image" alt="" />
             <h2>{{ item.name }}</h2>
           </div>
         </a>
       </vue-horizontal>
     </div>
     <div class="category__wrapper">
-      <!-- <div class="filters">
-        <div class="filters_top">
-          <h4>Фильтры</h4>
-          <a class="filters-clear" v-if="active">
-            <img src="../assets/img/refresh.svg" alt="" /> Очистить</a
-          >
-
-          <button
-            class="btn btn-invert btn-filters d-block d-md-none"
-            @click="closeFilters"
-          >
-            <img src="../assets/img/close.svg" alt="" />
-          </button>
-        </div>
-        <div class="filters_availability">
-          <v-checkbox label="В наличии"></v-checkbox>
-        </div>
-        <div class="filters_price">
-          <h4>Цена, руб</h4>
-          <div class="filters_price-inputs">
-            <label class="filters_price-label">
-              от
-              <input
-                type="text"
-                class="filters_price-count"
-                :value="barMinValue"
-              />
-            </label>
-            <label class="filters_price-label">
-              до
-              <input
-                type="text"
-                class="filters_price-count"
-                :value="barMaxValue"
-              />
-            </label>
-          </div>
-          <MultiRangeSlider
-            baseClassName="multi-range-slider-bar-only"
-            :min="minPrice"
-            :max="maxPrice"
-            :ruler="true"
-            :label="true"
-            :minValue="barMinValue"
-            :maxValue="barMaxValue"
-            @input="UpdateValues"
-          />
-        </div>
-
-        <div class="filters_categories">
-          <div
-            class="filters_categories-item"
-            v-for="item in filters"
-            :key="item.id"
-          >
-            <h6>{{ item.name }}</h6>
-            <div class="filters_categories-item--list">
-              <v-checkbox
-                v-model="item.values"
-                :label="filter.title"
-                v-for="filter in item.filters"
-                :value="filter.id"
-                :key="filter.id"
-                hide-details
-              ></v-checkbox>
-            </div>
-          </div>
-        </div>
-      </div> -->
       <div class="category__items">
-        <div class="category__items-panel">
-          <button
-            class="btn btn-invert btn-filters d-block d-md-none"
-            @click="openFilters"
-          >
-            <img src="../assets/img/filter.svg" alt="" />
-          </button>
-        </div>
-
-        <div
-          class="category__item product-item"
-          v-for="item in items"
+        <a
+          class="category__item"
+          v-for="item in sub_cateogrys"
           :key="item.id"
-          :id="'item-' + item.id"
+          :href="'/item?id=' + item.id"
         >
-          <div class="item-panel">
-            <div class="item-panel--wrapper">
-              <span class="item-status--sale" v-if="item.status1 == 'sale'">
-                <img src="../assets/img/fireRed.svg" class="mr-2" alt="" />
-                Акция</span
-              >
-              <span
-                class="item-status--new"
-                v-if="item.status == 'new'"
-                :style="item.status1 == 'sale' ? 'left: 100px' : 'left: 0px'"
-                >Новинка</span
-              >
-            </div>
-
-            <span class="item-favorites" @click="addFavoiteItem(item)"
-              ><img
-                v-if="item.favorites"
-                src="../assets/img/heartFavActive.svg"
-                alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
-            /></span>
-          </div>
-          <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
-          <h5 class="item-title">
-            <router-link :to="'/item?id=' + item.id">{{
-              item.title +
-              " " +
-              item.wide +
-              " мм" +
-              " х " +
-              item.length +
-              " м, толщина " +
-              item.thickness +
-              " мм"
-            }}</router-link>
-          </h5>
-          <p class="item-price">
-            {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
-            <span class="item-sale-price" v-if="item.sale_price"
-              >{{ item.price }} ₽</span
-            >
-          </p>
-          <div class="item-buttons-wrapper">
-            <button v-if="itemInBacket(item)" class="btn btn-invert disable">
-              В корзине
-            </button>
-            <button
-              v-else
-              class="btn"
-              @click="
-                addItem(item);
-                changeBtn($event);
-              "
-            >
-              В корзину
-            </button>
-            <div class="item-count--wrapper">
-              <v-icon class="item-count-icon" @click="itemMinusCount(item)"
-                >mdi-minus</v-icon
-              >
-              <input
-                @keypress="onlyNumber"
-                type="text"
-                class="item-count"
-                v-model="item.count"
-                @change="checkSale(item)"
-              />
-              <v-icon class="item-count-icon" @click="itemPlusCount(item)"
-                >mdi-plus</v-icon
-              >
-            </div>
-          </div>
-
-          <div class="item-bottom">
-            <ul class="item-bottom-price">
-              <li
-                class="item-bottom-el"
-                v-for="sale in item.sales"
-                :key="sale.id"
-              >
-                <span>от {{ sale.count }} шт. </span>
-                <span>{{ sale.price }} ₽ / шт.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+          <img :src="url + 'images/' + item.image" alt="" />
+          <h3>{{ item.name }}</h3>
+        </a>
       </div>
     </div>
   </div>
@@ -209,6 +49,7 @@ export default {
     ...mapGetters(["page_title"]),
   },
   data: () => ({
+    url: process.env.VUE_APP_ROOT_API,
     active: true,
     barMinValue: 1000,
     barMaxValue: 90000,
@@ -299,9 +140,7 @@ export default {
     },
     async initItems() {
       let res;
-      // TODO: фильтры, отправка форм
       if (this.subcategory_id) {
-        console.log(1);
         res = await api.getItemsBySubCategory(this.subcategory_id);
       } else if (this.category_id) {
         res = await api.getItemsByCategory(this.category_id);
@@ -412,7 +251,7 @@ export default {
         let res = await api.getCategory(router.history.current.query.id);
 
         if (res) {
-          this.sub_cateogrys = res.subcategories;
+          this.sub_cateogrys = res.items;
           this.$store.dispatch("set_title", res.name);
 
           this.breadcrumbs.push({
@@ -483,6 +322,7 @@ export default {
     justify-content: center;
     align-items: center;
     column-gap: 15px;
+    height: 111px;
 
     box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
     border: 1px solid transparent;
@@ -505,7 +345,7 @@ export default {
   }
 
   &__items {
-    width: calc(100% - 250px);
+    width: 100%;
     flex-grow: 1;
     display: flex;
     flex-wrap: wrap;
@@ -518,6 +358,23 @@ export default {
 
       .btn-filters {
         margin: 0;
+      }
+    }
+
+    .category__item {
+      width: 32%;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0px 5px 30px rgba(0, 0, 0, 0.08);
+
+      color: #000;
+
+      img {
+        height: 200px;
+        object-fit: contain;
+        margin-bottom: 20px;
       }
     }
   }

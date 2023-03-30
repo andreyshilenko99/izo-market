@@ -21,15 +21,12 @@
         <div class="home_categories-list">
           <div
             class="home_categories-list--item"
-            v-for="item in category.subcategories"
+            v-for="item in category.items"
             :key="item.id"
           >
-            <a :href="'/category?id=' + category.id + '&sub=' + item.id">
+            <a :href="'/item?id=' + item.id">
               <h5>{{ item.name }}</h5>
-              <img
-                :src="'http://izoprint.shop:8000/imgs/' + item.image"
-                alt=""
-              />
+              <img :src="url + 'images/' + item.image" alt="" />
             </a>
           </div>
         </div>
@@ -40,7 +37,6 @@
 
 <script>
 import { mapGetters } from "vuex";
-import api from "../api";
 
 export default {
   name: "Home",
@@ -49,6 +45,7 @@ export default {
     ...mapGetters(["categories"]),
   },
   data: () => ({
+    url: process.env.VUE_APP_ROOT_API,
     banners: [
       {
         id: 1,
@@ -67,35 +64,7 @@ export default {
     this.initItems();
   },
   methods: {
-    async initItems() {
-      this.categories.forEach(async (cat) => {
-        let loadImg = await api.getCategory(cat.id);
-
-        if (loadImg) {
-          cat.subcategories.forEach((el) => {
-            let item = loadImg.subcategories.find((i) => i.id == el.id);
-            el.image = item.image;
-          });
-        }
-      });
-
-      let res = await api.getLimitsItems(0, 6);
-
-      res.forEach((el) => {
-        el.count = 1;
-      });
-
-      res.forEach((i) => {
-        i.favorites = this.checkFavorites(i);
-        if (this.itemInBacket(i)) {
-          let items = JSON.parse(localStorage.getItem("items"));
-          i.count = items.find((el) => el.id == i.id).count;
-          this.checkSale(i);
-        }
-      });
-
-      this.items = res;
-    },
+    async initItems() {},
     checkSale(item) {
       let breakFor = false;
       item.sale_price = item.price;

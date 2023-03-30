@@ -12,14 +12,9 @@
           }}</router-link>
         </h4>
 
-        <img
-          :src="'data:' + cat.image.mime + ';base64,' + cat.image.image"
-          alt=""
-        />
-        <p v-for="item in cat.subcategories" :key="item.id">
-          <router-link :to="'/category?id=' + cat.id + '&sub=' + item.id">{{
-            item.name
-          }}</router-link>
+        <img :src="url + 'images/' + cat.image" alt="" />
+        <p v-for="item in cat.items" :key="item.id">
+          <router-link :to="'/item?id=' + item.id">{{ item.name }}</router-link>
         </p>
       </div>
     </div>
@@ -35,6 +30,7 @@ export default {
     ...mapGetters(["page_title", "categories"]),
   },
   data: () => ({
+    url: process.env.VUE_APP_ROOT_API,
     target: "",
     breadcrumbs: [
       {

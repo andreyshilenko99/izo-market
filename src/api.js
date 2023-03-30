@@ -40,21 +40,21 @@ export default {
     return await this.execute("GET", "items/?skip=" + skip + "&limit=" + limit);
   },
   async getItemsByCategory(id) {
-    return await this.execute("GET", "/items_by_category" + id);
+    return await this.execute("GET", "/items_by_category/" + id);
   },
   async getLimitsItemsByCategory(id, skip, limit) {
     return await this.execute(
       "GET",
-      "items_by_category" + id + "?skip=" + skip + "&limit=" + limit
+      "items_by_category/" + id + "?skip=" + skip + "&limit=" + limit
     );
   },
   async getItemsBySubCategory(id) {
-    return await this.execute("GET", "/items_by_subcategory" + id);
+    return await this.execute("GET", "/items_by_subcategory/" + id);
   },
   async getLimitsItemsBySubCategory(id, skip, limit) {
     return await this.execute(
       "GET",
-      "items_by_subcategory" + id + "?skip=" + skip + "&limit=" + limit
+      "items_by_subcategory/" + id + "?skip=" + skip + "&limit=" + limit
     );
   },
   async getItemById(id) {

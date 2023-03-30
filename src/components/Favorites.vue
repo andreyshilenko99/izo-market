@@ -27,7 +27,12 @@
             alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
         /></span>
       </div>
-      <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
+      <img
+        :src="
+          'http://' + process.env.VUE_APP_ROOT_API + '/images/' + item.image
+        "
+        alt=""
+      />
       <h5 class="item-title">
         <router-link :to="'/item?id=' + item.id">{{
           item.title +

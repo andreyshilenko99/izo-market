@@ -3,18 +3,22 @@
     <div class="breadcrumbs">
       <v-breadcrumbs :items="breadcrumbs"></v-breadcrumbs>
     </div>
+    <div class="category__panels">
+      <vue-horizontal responsive>
+        <a
+          :href="'/item?id=' + item.id"
+          v-for="item in sub_cateogrys"
+          :key="item.id"
+        >
+          <div class="category__panels-item">
+            <img :src="url + 'images/' + item.image" alt="" />
+            <h2>{{ item.name }}</h2>
+          </div>
+        </a>
+      </vue-horizontal>
+    </div>
     <h1>
-      {{
-        title +
-        " " +
-        wide +
-        " мм" +
-        " х " +
-        length +
-        " м, толщина " +
-        thickness +
-        " мм"
-      }}
+      {{ title }}
     </h1>
     <div class="pageItem-panel">
       <!-- <span class="pageItem-panel--favorites"
@@ -34,10 +38,7 @@
       <div class="pageItem-left">
         <div class="pageItem-photos">
           <div class="pageItem-mainPhoto">
-            <img
-              :src="'data:' + targetImage.mime + ';base64,' + targetImage.image"
-              alt=""
-            />
+            <img :src="url + 'images/' + targetImage" alt="" />
           </div>
           <div class="pageItem-galery">
             <div
@@ -48,7 +49,7 @@
             >
               <img
                 @click="targetImage = item.image"
-                :src="'http://izoprint.shop:8000/imgs/' + item.image"
+                :src="url + 'imgs/' + item.image"
                 alt=""
               />
             </div>
@@ -87,36 +88,19 @@
             <span v-else>Отсутсвует</span>
           </div>
           <div class="pageItem-variable">
-            <v-select
+            <!-- <v-select
               label="Длина (мм)"
               outlined
               :items="dlina"
               dense
-            ></v-select>
+            ></v-select> -->
             <v-select
               label="Толщина (мм)"
               outlined
-              :items="tolshina"
+              :items="thickness_arr"
+              v-model="target_attribute"
               dense
             ></v-select>
-
-            <h6>Наличие клеевого слоя</h6>
-            <div class="pageItem-variable-buttons">
-              <button
-                class="btn btn-invert"
-                @click="haveClue = true"
-                :active="haveClue"
-              >
-                Да
-              </button>
-              <button
-                class="btn btn-invert"
-                @click="haveClue = false"
-                :active="!haveClue"
-              >
-                Нет
-              </button>
-            </div>
 
             <div class="pageItem-variable--count">
               <div class="item-count--wrapper">
@@ -161,7 +145,6 @@
                   <img src="../assets/img/cartW.svg" alt="" class="mr-2" /> В
                   корзину
                 </button>
-                <!-- <button class="btn btn-invert">Купить в 1 клик</button> -->
 
                 <div class="pageItem-variable--salePrice">
                   <ul class="item-bottom-price">
@@ -192,96 +175,6 @@
           </p>
         </div>
       </div>
-
-      <div class="pageItem-items">
-        <h2>Похожие товары</h2>
-        <div
-          class="pageItem-items-item product-item"
-          v-for="item in dopItems"
-          :key="item.id"
-        >
-          <div class="item-panel">
-            <div class="item-panel--wrapper">
-              <span class="item-status--sale" v-if="item.status1 == 'sale'">
-                <img src="../assets/img/fireRed.svg" class="mr-2" alt="" />
-                Акция</span
-              >
-              <span
-                class="item-status--new"
-                v-if="item.status == 'new'"
-                :style="item.status1 == 'sale' ? 'left: 100px' : 'left: 0px'"
-                >Новинка</span
-              >
-            </div>
-
-            <span class="item-favorites" @click="addFavoiteItem(item)"
-              ><img
-                v-if="item.favorites"
-                src="../assets/img/heartFavActive.svg"
-                alt="" /><img v-else src="../assets/img/heartFav.svg" alt=""
-            /></span>
-          </div>
-          <img :src="'http://izoprint.shop:8000/imgs/' + item.image" alt="" />
-          <h5 class="item-title">
-            <router-link :to="'/item?id=' + item.id">{{
-              item.title +
-              " " +
-              item.wide +
-              " мм" +
-              " х " +
-              item.length +
-              " м, толщина " +
-              item.thickness +
-              " мм"
-            }}</router-link>
-          </h5>
-          <p class="item-price">
-            {{ item.sale_price ? item.sale_price : prettify(item.price) }} ₽
-            <span class="item-sale-price" v-if="item.sale_price"
-              >{{ item.price }} ₽</span
-            >
-          </p>
-          <div class="item-buttons-wrapper">
-            <button
-              v-if="itemInBacket(item)"
-              class="btn btn-invert"
-              @click="addItem(item)"
-            >
-              В корзине
-            </button>
-            <button
-              v-else
-              class="btn"
-              @click="
-                addItem(item);
-                changeBtn($event);
-              "
-            >
-              В корзину
-            </button>
-            <div class="item-count--wrapper">
-              <v-icon
-                class="item-count-icon"
-                @click="itemMinusCountForItems(item)"
-                >mdi-minus</v-icon
-              >
-              <input
-                @keypress="onlyNumber"
-                type="text"
-                class="item-count"
-                v-model="item.count"
-                @change="checkSaleForItems(item)"
-              />
-              <v-icon
-                class="item-count-icon"
-                @click="itemPlusCountForItems(item)"
-                >mdi-plus</v-icon
-              >
-            </div>
-          </div>
-          <!-- <button class="btn">Купить в 1 клик</button> -->
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -289,6 +182,7 @@
 <script>
 import router from "../router";
 import api from "../api";
+import VueHorizontal from "vue-horizontal";
 
 export default {
   name: "Item",
@@ -296,8 +190,12 @@ export default {
     count() {
       this.checkSale();
     },
+    target_attribute() {
+      this.changeParametrs();
+    },
   },
   data: () => ({
+    url: process.env.VUE_APP_ROOT_API,
     count: 1,
     hasIs: true,
     haveClue: false,
@@ -314,29 +212,12 @@ export default {
     targetImage: "",
     tab: "",
     images: [],
-    itemChar: [
-      {
-        id: 1,
-        name: "Длина, мм",
-        value: "30000",
-      },
-      {
-        id: 2,
-        name: "Ширина, мм",
-        value: "620",
-      },
-      {
-        id: 3,
-        name: "Толщина/Высота, мм",
-        value: "0.4",
-      },
-    ],
-    category_id: 1,
-    subcategory_id: 1,
+    itemChar: [],
+    category_id: 0,
     item_id: router.history.current.query.id,
     dopItems: [],
     dlina: [],
-    tolshina: [],
+    thickness_arr: [],
     breadcrumbs: [
       {
         text: "Главная",
@@ -349,30 +230,94 @@ export default {
         href: "/catalog",
       },
     ],
+    sub_cateogrys: [],
+    target_attribute: null,
+    attributes: [],
   }),
   methods: {
+    changeParametrs() {
+      let item = this.attributes.find(
+        (el) => el.thickness == this.target_attribute
+      );
+
+      this.itemChar = [
+        {
+          id: 1,
+          name: "Длина, " + item.length_unit,
+          value: item.length,
+        },
+        {
+          id: 2,
+          name: "Ширина, " + item.wide_unit,
+          value: item.wide,
+        },
+      ];
+      let count = 0;
+      this.sales = [];
+      item.offer.forEach((el) => {
+        if (el.offer1) {
+          count++;
+          this.sales.push({
+            id: count,
+            count: el.offer1,
+            price: el.offer1_price,
+          });
+        }
+        if (el.offer2) {
+          count++;
+          this.sales.push({
+            id: count,
+            count: el.offer2,
+            price: el.offer2_price,
+          });
+        }
+        if (el.offer3) {
+          count++;
+          this.sales.push({
+            id: count,
+            count: el.offer3,
+            price: el.offer3_price,
+          });
+        }
+        if (el.offer4) {
+          count++;
+          this.sales.push({
+            id: count,
+            count: el.offer4,
+            price: el.offer4_price,
+          });
+        }
+        if (el.offer5) {
+          count++;
+          this.sales.push({
+            id: count,
+            count: el.offer5,
+            price: el.offer5_price,
+          });
+        }
+      });
+
+      this.initPrice = item.value;
+      this.checkSale();
+    },
     async initItem() {
       let res = await api.getItemById(this.item_id);
-      this.title = res.title;
+      this.title = res.name;
       this.description = res.description;
-      this.thickness = res.thickness;
-      this.wide = res.wide;
-      this.length = res.length;
       this.targetImage = res.image;
-      this.initPrice = res.price;
       this.category_id = res.category_id;
-      this.subcategory_id = res.subcategory_id;
+      // Переделать
+      this.target_attribute = res.attribute[0].thickness;
+      this.attributes = res.attribute;
 
-      this.itemFavorites = this.checkFavoritesId(this.item_id);
+      res.attribute.forEach((el) => {
+        this.thickness_arr.push(el.thickness);
+      });
+
+      this.changeParametrs();
 
       let resDopItems;
-      if (this.subcategory_id) {
-        resDopItems = await api.getLimitsItemsByCategory(
-          this.subcategory_id,
-          0,
-          5
-        );
-      } else if (this.category_id) {
+      if (this.category_id) {
         resDopItems = await api.getLimitsItemsByCategory(
           this.category_id,
           0,
@@ -396,6 +341,7 @@ export default {
       this.dopItems = resDopItems;
 
       if (this.sales) this.sales.reverse();
+      this.initBreadCrumbs();
       this.checkSale();
     },
     checkSale() {
@@ -460,7 +406,6 @@ export default {
           category_id: this.category_id,
           quantity: null,
           image: this.targetImage,
-          subcategory_id: this.subcategory_id,
           wide: this.wide,
           price: this.initPrice,
           description: this.description,
@@ -536,30 +481,12 @@ export default {
         let res = await api.getCategory(this.category_id);
 
         if (res) {
-          this.sub_cateogrys = res.subcategories;
+          this.sub_cateogrys = res.items;
 
           this.breadcrumbs.push({
             text: res.name,
             disabled: false,
             href: "/category?id=" + res.id,
-          });
-
-          if (this.subcategory_id) {
-            let sub = res.subcategories.find(
-              (i) => i.id == this.subcategory_id
-            );
-
-            this.breadcrumbs.push({
-              text: sub.name,
-              disabled: false,
-              href: "/category?id=" + res.id + "&sub=" + sub.id,
-            });
-          }
-
-          this.breadcrumbs.push({
-            text: this.title,
-            disabled: false,
-            href: "",
           });
         }
       } else {
@@ -587,13 +514,46 @@ export default {
   },
   mounted() {
     this.initItem();
-    this.initBreadCrumbs();
   },
-  components: {},
+  components: { VueHorizontal },
 };
 </script>
 <style lang="scss">
 .pageItem {
+  .v-hl-container {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+  }
+
+  .category__panels-item {
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 15px;
+    height: 111px;
+
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid transparent;
+
+    &:hover {
+      border: 1px solid var(--color);
+    }
+
+    h2 {
+      font-size: 15px;
+      line-height: 20px;
+      color: #000;
+    }
+
+    img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+  }
   .pageItem-panel {
     margin-top: 15px;
     margin-bottom: 15px;
