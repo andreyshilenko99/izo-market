@@ -73,22 +73,22 @@
           <h3 class="footer-title">Каталог</h3>
           <ul class="footer__nav">
             <li class="footer__nav-item">
-              <a href="/category?id=1&sub=1">Магнитный винил</a>
+              <a href="/item?id=1">Магнитный винил</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/category?id=1&sub=6">Магнитный винил с ПВХ</a>
+              <a href="/item?id=6">Магнитный винил с ПВХ</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/category?id=1&sub=7">Ферропленка</a>
+              <a href="/item?id=5">Ферропленка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/category?id=2&sub=7">Матовая пленка</a>
+              <a href="/item?id=8">Матовая пленка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/category?id=2&sub=5">Глянцевая пленка</a>
+              <a href="/item?id=7">Глянцевая пленка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/category?id=2&sub=8">Soft-Touch пленка</a>
+              <a href="/item?id=9">Soft-Touch пленка</a>
             </li>
           </ul>
         </v-col>
@@ -127,7 +127,7 @@
           </a>
         </div>
 
-        <div class="footer-icon">
+        <!-- <div class="footer-icon">
           <router-link
             to="/favorites"
             class="footer-icon-link footer-icon-favotite"
@@ -136,7 +136,7 @@
             <span>Избранное</span>
             <i>{{ favorites_count }}</i>
           </router-link>
-        </div>
+        </div> -->
         <div class="footer-icon">
           <router-link to="/backet" class="footer-icon-link footer-icon-backet">
             <img src="../assets/img/cart.svg" alt="" />
