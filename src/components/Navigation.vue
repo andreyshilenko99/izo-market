@@ -183,7 +183,7 @@
             v-for="item in targetCategories"
             :key="item.id"
           >
-            <a :href="'/category?id=' + targetCatId + '&sub=' + item.id">
+            <a :href="'/item?id=' + item.id">
               <h6>{{ item.name }}</h6>
             </a>
           </div>
@@ -206,7 +206,7 @@ export default {
     targetCatId() {
       this.targetCategories = this.categoriesRes.find(
         (el) => el.id == this.targetCatId
-      ).subcategories;
+      ).items;
     },
   },
   data: () => ({
@@ -261,7 +261,7 @@ export default {
     await this.initCategories();
     this.targetCategories = this.categoriesRes.find(
       (el) => el.id == this.targetCatId
-    ).subcategories;
+    ).items;
   },
 };
 </script>

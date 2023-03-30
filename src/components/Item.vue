@@ -126,22 +126,8 @@
               </div>
 
               <div class="pageItem-variable--backet">
-                <button
-                  v-if="itemInBacketById(item_id)"
-                  class="btn btn-invert flex-grow-1"
-                  @click="addItem({}, 'this')"
-                >
-                  <img src="../assets/img/cart.svg" alt="" class="mr-2" /> В
-                  корзине
-                </button>
-                <button
-                  v-else
-                  class="btn flex-grow-1"
-                  @click="
-                    addItem({}, 'this');
-                    changeBtn($event);
-                  "
-                >
+                <button class="btn flex-grow-1" @click="addItem()">
+                  <!-- changeBtn($event); -->
                   <img src="../assets/img/cartW.svg" alt="" class="mr-2" /> В
                   корзину
                 </button>
@@ -306,7 +292,6 @@ export default {
       this.description = res.description;
       this.targetImage = res.image;
       this.category_id = res.category_id;
-      // Переделать
       this.target_attribute = res.attribute[0].thickness;
       this.attributes = res.attribute;
 
@@ -315,32 +300,6 @@ export default {
       });
 
       this.changeParametrs();
-
-      let resDopItems;
-      if (this.category_id) {
-        resDopItems = await api.getLimitsItemsByCategory(
-          this.category_id,
-          0,
-          5
-        );
-      }
-
-      resDopItems.forEach((i) => {
-        if (!i.count) {
-          i.count = 1;
-        }
-        if (i.sales) i.sales.reverse();
-        i.favorites = this.checkFavorites(i);
-        if (this.itemInBacket(i)) {
-          let items = JSON.parse(localStorage.getItem("items"));
-          i.count = items.find((el) => el.id == i.id).count;
-          this.checkSaleForItems(i);
-        }
-      });
-
-      this.dopItems = resDopItems;
-
-      if (this.sales) this.sales.reverse();
       this.initBreadCrumbs();
       this.checkSale();
     },
@@ -348,13 +307,14 @@ export default {
       let breakFor = false;
       this.price = this.initPrice;
       if (this.sales)
-        this.sales.forEach((s) => {
+        for (var i = this.sales.length - 1; i >= 0; i--) {
+          let s = this.sales[i];
           if (this.count >= s.count) {
             if (breakFor) return;
             this.price = s.price;
             breakFor = true;
           }
-        });
+        }
       this.totalPrice = this.count * this.price;
     },
     itemPlusCount() {
@@ -370,112 +330,39 @@ export default {
         this.count = this.count - 1;
       }
     },
-    checkSaleForItems(item) {
-      let breakFor = false;
-      item.sale_price = item.price;
-
-      if (item.sale_price == item.price) {
-        item.sale_price = "";
-      }
-      if (item.sales)
-        item.sales.forEach((s) => {
-          if (item.count >= s.count) {
-            if (breakFor) return;
-            item.sale_price = s.price;
-            breakFor = true;
-          }
-        });
-    },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
         $event.preventDefault();
       }
     },
-    // функция для создания пробела между тысячами (1 000, 12 000)
     prettify(num) {
       var n = num.toString();
       var separator = " ";
       return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
     },
-    addItem(item, flag = 0) {
-      if (flag != 0) {
-        let item = {
-          title: this.title,
-          id: this.item_id,
-          category_id: this.category_id,
-          quantity: null,
-          image: this.targetImage,
-          wide: this.wide,
-          price: this.initPrice,
-          description: this.description,
-          rating: null,
-          city: null,
-          length: this.length,
-          thickness: this.thickness,
-          count: this.count,
-          favorites: this.itemFavorites,
-        };
-        this.$store.dispatch("add_item_in_backet", item);
-      } else {
-        this.$store.dispatch("add_item_in_backet", item);
-      }
+    addItem() {
+      let item = {
+        title: this.title,
+        id: this.item_id,
+        category_id: this.category_id,
+        image: this.targetImage,
+        wide: this.wide,
+        price: this.initPrice,
+        sales: this.sales,
+        description: this.description,
+        length: this.length,
+        thickness: this.thickness,
+        count: this.count,
+      };
+      this.$store.dispatch("add_item_in_backet", item);
     },
-    itemInBacket(item) {
-      let items = JSON.parse(localStorage.getItem("items"));
-      if (items) {
-        if (items.find((el) => el.id == item.id)) {
-          return true;
-        }
-      }
-      return false;
-    },
-    itemInBacketById(id) {
-      let items = JSON.parse(localStorage.getItem("items"));
-      if (items) {
-        if (items.find((el) => el.id == id)) {
-          return true;
-        }
-      }
-      return false;
-    },
-    itemPlusCountForItems(item) {
-      if (this.itemInBacket(item)) {
-        this.$store.dispatch("item_plus_count", item);
-        let items = JSON.parse(localStorage.getItem("items"));
-        item.count = items.find((el) => el.id == item.id).count;
-      } else {
-        if (item.count <= 1) {
-          item.count = 1;
-        }
-        item.count = item.count + 1;
-      }
-      this.checkSaleForItems(item);
-    },
-    itemMinusCountForItems(item) {
-      if (this.itemInBacket(item)) {
-        if (item.count <= 1) {
-          item.count = 1;
-        } else {
-          this.$store.dispatch("item_minus_count", item);
-          let items = JSON.parse(localStorage.getItem("items"));
-          item.count = items.find((el) => el.id == item.id).count;
-        }
-      } else {
-        if (item.count <= 1) {
-          item.count = 1;
-        } else {
-          item.count = item.count - 1;
-        }
-      }
-      this.checkSaleForItems(item);
-    },
-    changeBtn(e) {
-      let elem = e.srcElement;
-      elem.innerHTML = "В корзине";
-      elem.style.pointerEvents = "none";
-      elem.classList.add("btn-invert");
-    },
+    // changeBtn(e) {
+    //   let elem = e.srcElement;
+    //   elem.innerHTML = "В корзине";
+    //   elem.style.pointerEvents = "none";
+    //   elem.classList.add("btn-invert");
+    // },
     async initBreadCrumbs() {
       if (this.category_id) {
         let res = await api.getCategory(this.category_id);
@@ -496,20 +383,6 @@ export default {
     addFavoiteItem(item) {
       this.$store.dispatch("toogle_favorites_item", item);
       item.favorites = !item.favorites;
-    },
-    checkFavorites(item) {
-      let items = JSON.parse(localStorage.getItem("favorites-items"));
-      if (items.find((el) => el.id == item.id)) {
-        return true;
-      }
-      return false;
-    },
-    checkFavoritesId(id) {
-      let items = JSON.parse(localStorage.getItem("favorites-items"));
-      if (items.find((el) => el.id == id)) {
-        return true;
-      }
-      return false;
     },
   },
   mounted() {
