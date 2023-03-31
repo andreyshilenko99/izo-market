@@ -18,7 +18,19 @@
             <div class="backet-item--title">
               <h4>
                 <router-link :to="'/item?id=' + item.id">{{
-                  item.title
+                  item.title +
+                  " " +
+                  item.attribute.length +
+                  " " +
+                  item.attribute.length_unit +
+                  " x " +
+                  item.attribute.wide +
+                  " " +
+                  item.attribute.wide_unit +
+                  ", " +
+                  item.attribute.thickness +
+                  " " +
+                  item.attribute.thickness_unit
                 }}</router-link>
               </h4>
               <!-- <button @click="addFavoiteItem(item)" title="Избранное">
@@ -298,7 +310,7 @@ export default {
         items: [],
       };
       this.backet_items.forEach((i) => {
-        data.items.push(i.id);
+        data.items.push(i);
       });
 
       console.log(data);
@@ -342,7 +354,7 @@ export default {
   },
   components: {},
   mounted() {
-    // console.log(this.backet_items);
+    console.log(this.backet_items);
   },
 };
 </script>

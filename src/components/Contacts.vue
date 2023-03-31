@@ -241,7 +241,7 @@
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 18:00
               </h5>
-              <h5 class="address" id="about">
+              <h5 class="address">
                 <img src="../assets/img/mark.svg" alt="" />620017 г.
                 Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон
                 Эльмаш
@@ -259,6 +259,45 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="contacts-item managers">
+      <h3 class="mb-4">Отдел продаж</h3>
+
+      <h5 class="ml-3">Москва и Санкт-Петербург</h5>
+
+      <ul class="managers-list">
+        <li class="managers-item">
+          <h6>Лобынько Роман - +7 (931) 397-02-11</h6>
+          <h6>E-mail: spb5@izoprint.ru</h6>
+        </li>
+        <li class="managers-item">
+          <h6>Журавлева Ирина - +7 (931) 398-21-46</h6>
+          <h6>
+            ICQ: 622-674-875 <br />
+            E-mail: manager1@izoprint.ru
+          </h6>
+        </li>
+        <li class="managers-item">
+          <h6>Копейкина Ольга - +7 (931) 397-04-62</h6>
+          <h6>E-mail: manager2@izoprint.ru</h6>
+        </li>
+        <li class="managers-item">
+          <h6>Хурсина София - +7 (931) 398-21-25</h6>
+          <h6>E-mail: manager3@izoprint.ru</h6>
+        </li>
+      </ul>
+      <h5 class="ml-3">Екатеринбург</h5>
+
+      <ul class="managers-list ecb">
+        <li class="managers-item">
+          <h6>Шихалева Татьяна - +7 (931) 101-87-55</h6>
+          <h6>E-mail: ekb3@izoprint.ru</h6>
+        </li>
+        <li class="managers-item">
+          <h6>Клюс Татьяна - +7 (931) 101-75-26</h6>
+          <h6>E-mail: ekb@izoprint.ru</h6>
+        </li>
+      </ul>
     </div>
 
     <div class="about">
@@ -514,7 +553,20 @@ export default {
     }
   }
 }
-
+.managers-list {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.managers-item {
+  width: 30%;
+  margin-left: 30px;
+  margin-bottom: 15px;
+  padding-left: 15px;
+  border-left: 2px solid var(--color);
+}
 @media screen and (max-width: 1265px) {
   .contacts .contacts-item-main {
     flex-wrap: wrap;

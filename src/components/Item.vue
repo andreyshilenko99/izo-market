@@ -237,6 +237,11 @@ export default {
           name: "Ширина, " + item.wide_unit,
           value: item.wide,
         },
+        {
+          id: 3,
+          name: "Производитель",
+          value: item.producer,
+        },
       ];
       let count = 0;
       this.sales = [];
@@ -284,6 +289,7 @@ export default {
       });
 
       this.initPrice = item.value;
+      this.producer = item.producer;
       this.checkSale();
     },
     async initItem() {
@@ -294,6 +300,7 @@ export default {
       this.category_id = res.category_id;
       this.target_attribute = res.attribute[0].thickness;
       this.attributes = res.attribute;
+      this.producer = res.attribute[0].producer;
 
       res.attribute.forEach((el) => {
         this.thickness_arr.push(el.thickness);
@@ -342,17 +349,22 @@ export default {
       return n.replace(/(\d{1,3}(?=(?:\d\d\d)+(?!\d)))/g, "$1" + separator);
     },
     addItem() {
+      // Исправить добавление товаров в корзину
+      let target = this.attributes.find(
+        (el) => el.thickness == this.target_attribute
+      );
       let item = {
+        attribute: target,
         title: this.title,
-        id: this.item_id,
+        id: this.item_id + "-" + target.id,
         category_id: this.category_id,
         image: this.targetImage,
-        wide: this.wide,
+        wide: target.wide,
         price: this.initPrice,
         sales: this.sales,
         description: this.description,
-        length: this.length,
-        thickness: this.thickness,
+        length: target.length,
+        thickness: target.thickness,
         count: this.count,
       };
       this.$store.dispatch("add_item_in_backet", item);

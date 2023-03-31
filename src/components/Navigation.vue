@@ -182,7 +182,16 @@
           </div>
         </div>
         <div class="nav__menu-right d-none d-md-block">
-          <h4>{{ categoriesRes.find((el) => el.id == targetCatId).title }}</h4>
+          <h4>{{ categoriesRes.find((el) => el.id == targetCatId).name }}</h4>
+          <img
+            class="nav__menu-right-img"
+            :src="
+              url +
+              'images/' +
+              categoriesRes.find((el) => el.id == targetCatId).image
+            "
+            alt=""
+          />
           <div
             class="nav__menu-item"
             v-for="item in targetCategories"
@@ -215,6 +224,7 @@ export default {
     },
   },
   data: () => ({
+    url: process.env.VUE_APP_ROOT_API,
     dialog: false,
     dialog_thanks: false,
     openMenu: false,
@@ -589,6 +599,17 @@ body .primary--text {
     }
   }
 }
+.nav__menu-right {
+  flex-grow: 1;
+  position: relative;
+}
+.nav__menu-right-img {
+  position: absolute;
+  width: 150px;
+  bottom: 0;
+  right: 0;
+}
+
 .nav__main-mobile {
   width: 100%;
 }
