@@ -310,7 +310,12 @@ export default {
         items: [],
       };
       this.backet_items.forEach((i) => {
-        data.items.push(i);
+        let id = i.id;
+        id = id.split("-");
+        data.items.push({
+          item_id: +id[0],
+          attribute_id: i.attribute.id,
+        });
       });
 
       console.log(data);
