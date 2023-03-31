@@ -260,7 +260,7 @@
         </div>
       </div>
     </div>
-    <div class="contacts-item managers">
+    <div class="contacts-item managers" id="about">
       <h3 class="mb-4">Отдел продаж</h3>
 
       <h5 class="ml-3">Москва и Санкт-Петербург</h5>
@@ -389,6 +389,11 @@ export default {
     ],
   }),
   components: {},
+  mounted() {
+    if (window.location.hash) {
+      document.querySelector(window.location.hash).scrollIntoView(false);
+    }
+  },
 };
 </script>
 <style lang="scss">
@@ -596,6 +601,9 @@ export default {
   }
 }
 @media screen and (max-width: 625px) {
+  .managers-item {
+    width: 100%;
+  }
   .contacts .about .about_main .about_main-right {
     display: none;
   }

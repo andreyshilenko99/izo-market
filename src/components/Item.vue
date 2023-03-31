@@ -247,26 +247,22 @@ export default {
         item = this.attributes.find((el) => el.id == this.target_attribute.id);
       }
       if (change == 1) {
-        console.log(1);
         if (this.length_arr.length > 1) {
           item = this.attributes.find((el) => el.length == this.target_length);
         }
       }
       if (change == 2) {
-        console.log(2);
         if (this.wide_arr.length > 1) {
           item = this.attributes.find((el) => el.wide == this.target_wide);
         }
       }
       if (change == 3) {
-        console.log(3);
         if (this.thickness_arr.length > 1) {
           item = this.attributes.find(
             (el) => el.thickness == this.target_thickness
           );
         }
       }
-
       console.log(item);
 
       this.target_length = item.length;
@@ -350,9 +346,17 @@ export default {
       this.description = res.description;
       this.targetImage = res.image;
       this.category_id = res.category_id;
-      this.target_attribute = res.attribute[0];
+      if (router.history.current.query.atr) {
+        this.target_attribute = res.attribute.find(
+          (el) => el.id == router.history.current.query.atr
+        );
+      } else {
+        this.target_attribute = res.attribute[0];
+      }
+      console.log(this.target_attribute);
+
       this.attributes = res.attribute;
-      this.producer = res.attribute[0].producer;
+      this.producer = this.target_attribute.producer;
 
       res.attribute.forEach((el) => {
         this.thickness_arr.push(el.thickness);

@@ -537,8 +537,14 @@ export default {
     width: 90%;
   }
 }
+
+@media screen and (max-width: 1130px) {
+  .category__items .category__item {
+    width: 48%;
+  }
+}
+
 @media screen and (max-width: 960px) {
-  // TODO По клику на кнопку фильтры открывать их на мобилке
   .category__wrapper .filters {
     display: none;
     position: fixed;
@@ -560,6 +566,16 @@ export default {
   }
 }
 @media screen and (max-width: 600px) {
+  .category__items .category__item img {
+    height: 100px;
+  }
+  .category__items {
+    gap: 10px;
+  }
+  .category__item h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
   .product-item {
     width: 46%;
   }

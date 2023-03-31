@@ -98,14 +98,23 @@ export default {
     right: 0;
   }
 }
-@media screen and (max-width: 960px) {
+@media screen and (max-width: 1175px) {
   .catalog__main-card {
     width: 48%;
   }
 }
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 750px) {
   .catalog__main-card {
     width: 100%;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .catalog__main-card h4 {
+    width: 160px;
+  }
+  .catalog__main-card p:first-of-type {
+    width: 160px;
   }
 }
 </style>

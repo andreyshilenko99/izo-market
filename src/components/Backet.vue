@@ -17,21 +17,29 @@
             />
             <div class="backet-item--title">
               <h4>
-                <router-link :to="'/item?id=' + item.id">{{
-                  item.title +
-                  " " +
-                  item.attribute.length +
-                  " " +
-                  item.attribute.length_unit +
-                  " x " +
-                  item.attribute.wide +
-                  " " +
-                  item.attribute.wide_unit +
-                  ", " +
-                  item.attribute.thickness +
-                  " " +
-                  item.attribute.thickness_unit
-                }}</router-link>
+                <router-link
+                  :to="
+                    '/item?id=' +
+                    splitId(item.id)[0] +
+                    '&atr=' +
+                    splitId(item.id)[1]
+                  "
+                  >{{
+                    item.title +
+                    " " +
+                    item.attribute.length +
+                    " " +
+                    item.attribute.length_unit +
+                    " x " +
+                    item.attribute.wide +
+                    " " +
+                    item.attribute.wide_unit +
+                    ", " +
+                    item.attribute.thickness +
+                    " " +
+                    item.attribute.thickness_unit
+                  }}</router-link
+                >
               </h4>
               <!-- <button @click="addFavoiteItem(item)" title="Избранное">
                 <img
@@ -289,6 +297,9 @@ export default {
     cashIs: true,
   }),
   methods: {
+    splitId(id) {
+      return id.split("-");
+    },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
@@ -618,6 +629,7 @@ export default {
   }
   .backet .backet-item .backet-item--logo {
     width: auto;
+    max-width: 300px;
   }
 }
 @media screen and (max-width: 960px) {
@@ -639,6 +651,9 @@ export default {
   }
 }
 @media screen and (max-width: 600px) {
+  .backet .backet-item .backet-item--logo {
+    max-width: 100%;
+  }
   .backet .backet_form .backet-form .backet-form--radios {
     flex-wrap: wrap;
   }
