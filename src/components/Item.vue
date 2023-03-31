@@ -88,17 +88,25 @@
             <span v-else>Отсутсвует</span>
           </div>
           <div class="pageItem-variable">
-            <!-- <v-select
-              label="Длина (мм)"
+            <v-select
+              label="Длина (м)"
               outlined
-              :items="dlina"
+              :items="length_arr"
+              v-model="target_length"
               dense
-            ></v-select> -->
+            ></v-select>
+            <v-select
+              label="Ширина (мм)"
+              outlined
+              :items="wide_arr"
+              v-model="target_wide"
+              dense
+            ></v-select>
             <v-select
               label="Толщина (мм)"
               outlined
               :items="thickness_arr"
-              v-model="target_attribute"
+              v-model="target_thickness"
               dense
             ></v-select>
 
@@ -176,11 +184,21 @@ export default {
     count() {
       this.checkSale();
     },
-    target_attribute() {
-      this.changeParametrs();
+    target_length() {
+      this.changeParametrs(1);
+    },
+    target_wide() {
+      this.changeParametrs(2);
+    },
+    target_thickness() {
+      this.changeParametrs(3);
     },
   },
   data: () => ({
+    target_attribute: null,
+    target_length: null,
+    target_wide: null,
+    target_thickness: null,
     url: process.env.VUE_APP_ROOT_API,
     count: 1,
     hasIs: true,
@@ -189,7 +207,7 @@ export default {
     price: 0,
     totalPrice: 0,
     sales: [],
-    title: "", // Получаю от бэка
+    title: "",
     description: "",
     thickness: "",
     wide: "",
@@ -204,6 +222,8 @@ export default {
     dopItems: [],
     dlina: [],
     thickness_arr: [],
+    wide_arr: [],
+    length_arr: [],
     breadcrumbs: [
       {
         text: "Главная",
@@ -217,14 +237,41 @@ export default {
       },
     ],
     sub_cateogrys: [],
-    target_attribute: null,
     attributes: [],
   }),
   methods: {
-    changeParametrs() {
-      let item = this.attributes.find(
-        (el) => el.thickness == this.target_attribute
-      );
+    changeParametrs(change = 0) {
+      let item;
+      // пока так
+      if (change == 0) {
+        item = this.attributes.find((el) => el.id == this.target_attribute.id);
+      }
+      if (change == 1) {
+        console.log(1);
+        if (this.length_arr.length > 1) {
+          item = this.attributes.find((el) => el.length == this.target_length);
+        }
+      }
+      if (change == 2) {
+        console.log(2);
+        if (this.wide_arr.length > 1) {
+          item = this.attributes.find((el) => el.wide == this.target_wide);
+        }
+      }
+      if (change == 3) {
+        console.log(3);
+        if (this.thickness_arr.length > 1) {
+          item = this.attributes.find(
+            (el) => el.thickness == this.target_thickness
+          );
+        }
+      }
+
+      console.log(item);
+
+      this.target_length = item.length;
+      this.target_wide = item.wide;
+      this.target_thickness = item.thickness;
 
       this.itemChar = [
         {
@@ -239,6 +286,11 @@ export default {
         },
         {
           id: 3,
+          name: "Толщина, " + item.thickness_unit,
+          value: item.thickness,
+        },
+        {
+          id: 4,
           name: "Производитель",
           value: item.producer,
         },
@@ -298,12 +350,14 @@ export default {
       this.description = res.description;
       this.targetImage = res.image;
       this.category_id = res.category_id;
-      this.target_attribute = res.attribute[0].thickness;
+      this.target_attribute = res.attribute[0];
       this.attributes = res.attribute;
       this.producer = res.attribute[0].producer;
 
       res.attribute.forEach((el) => {
         this.thickness_arr.push(el.thickness);
+        this.wide_arr.push(el.wide);
+        this.length_arr.push(el.length);
       });
 
       this.changeParametrs();
