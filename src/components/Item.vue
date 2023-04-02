@@ -274,7 +274,6 @@ export default {
   methods: {
     changeParametrs(change = 0) {
       let item;
-      // пока так
 
       if (change == 1) {
         if (this.init_length_arr.length > 1) {
@@ -297,10 +296,8 @@ export default {
           );
         }
       }
-      console.log(item);
       if (item) {
         if (item.length > 1) {
-          console.log(item, item.length);
           this.thickness_arr = [];
           this.wide_arr = [];
           this.length_arr = [];
@@ -309,6 +306,123 @@ export default {
             this.wide_arr.push(el.wide.value);
             this.length_arr.push(el.length.value);
           });
+
+          if (this.init_thickness_arr.length == 1) {
+            if (this.target_length !== "" && this.target_wide !== "") {
+              this.target_attribute = this.attributes.find(
+                (el) =>
+                  el.wide.value == this.target_wide &&
+                  el.length.value == this.target_length
+              );
+            }
+          } else if (this.init_length_arr.length == 1) {
+            if (this.target_thickness !== "" && this.target_wide !== "") {
+              this.target_attribute = this.attributes.find(
+                (el) =>
+                  el.wide.value == this.target_wide &&
+                  el.thickness.value == this.target_thickness
+              );
+            }
+          } else if (this.init_wide_arr.length == 1) {
+            if (this.target_length !== "" && this.target_thickness !== "") {
+              this.target_attribute = this.attributes.find(
+                (el) =>
+                  el.thickness.value == this.target_thickness &&
+                  el.length.value == this.target_length
+              );
+            }
+          }
+
+          if (
+            this.target_thickness !== "" &&
+            this.target_length !== "" &&
+            this.target_wide !== ""
+          ) {
+            this.target_attribute = this.attributes.find(
+              (el) =>
+                el.thickness.value == this.target_thickness &&
+                el.wide.value == this.target_wide &&
+                el.length.value == this.target_length
+            );
+          }
+
+          this.target_length = this.target_attribute.length.value;
+          this.target_wide = this.target_attribute.wide.value;
+          this.target_thickness = this.target_attribute.thickness.value;
+
+          this.itemChar = [
+            {
+              id: 1,
+              name:
+                this.target_attribute.length.name +
+                ", " +
+                this.target_attribute.length.unit,
+              value: this.target_attribute.length.value,
+            },
+            {
+              id: 2,
+              name:
+                this.target_attribute.wide.name +
+                ", " +
+                this.target_attribute.wide.unit,
+              value: this.target_attribute.wide.value,
+            },
+            {
+              id: 3,
+              name:
+                this.target_attribute.thickness.name +
+                ", " +
+                this.target_attribute.thickness.unit,
+              value: this.target_attribute.thickness.value,
+            },
+          ];
+          let count = 0;
+          this.sales = [];
+          if (this.target_attribute.offer)
+            this.target_attribute.offer.forEach((el) => {
+              if (el.offer1) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer1,
+                  price: el.offer1_price,
+                });
+              }
+              if (el.offer2) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer2,
+                  price: el.offer2_price,
+                });
+              }
+              if (el.offer3) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer3,
+                  price: el.offer3_price,
+                });
+              }
+              if (el.offer4) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer4,
+                  price: el.offer4_price,
+                });
+              }
+              if (el.offer5) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer5,
+                  price: el.offer5_price,
+                });
+              }
+            });
+
+          this.initPrice = this.target_attribute.price;
         } else {
           this.target_attribute = item[0];
           this.target_length = item[0].length.value;
@@ -395,83 +509,108 @@ export default {
       this.category_id = res.category_id;
 
       // Test data
-      res.attribute = [
-        {
-          price: 10,
-          quantity: 10,
-          id: 1,
-          additional: [],
-          offer: [],
-          wide: {
-            id: 1,
-            name: "Ширина",
-            value: 100,
-            unit: "мм",
-          },
-          thickness: {
-            id: 1,
-            name: "Толщина",
-            value: 0.4,
-            unit: "мм",
-          },
-          length: {
-            id: 1,
-            name: "Длина",
-            value: 10,
-            unit: "м",
-          },
-        },
-        {
-          price: 70,
-          quantity: 0,
-          id: 2,
-          additional: [],
-          offer: [],
-          wide: {
-            id: 1,
-            name: "Ширина",
-            value: 120,
-            unit: "мм",
-          },
-          thickness: {
-            id: 1,
-            name: "Толщина",
-            value: 0.5,
-            unit: "мм",
-          },
-          length: {
-            id: 1,
-            name: "Длина",
-            value: 10,
-            unit: "м",
-          },
-        },
-        {
-          price: 75,
-          quantity: 0,
-          id: 3,
-          additional: [],
-          offer: [],
-          wide: {
-            id: 1,
-            name: "Ширина",
-            value: 120,
-            unit: "мм",
-          },
-          thickness: {
-            id: 1,
-            name: "Толщина",
-            value: 0.4,
-            unit: "мм",
-          },
-          length: {
-            id: 1,
-            name: "Длина",
-            value: 10,
-            unit: "м",
-          },
-        },
-      ];
+      // res.attribute = [
+      //   {
+      //     price: 10,
+      //     quantity: 10,
+      //     id: 1,
+      //     additional: [],
+      //     offer: [],
+      //     wide: {
+      //       id: 1,
+      //       name: "Ширина",
+      //       value: 100,
+      //       unit: "мм",
+      //     },
+      //     thickness: {
+      //       id: 1,
+      //       name: "Толщина",
+      //       value: 0.4,
+      //       unit: "мм",
+      //     },
+      //     length: {
+      //       id: 1,
+      //       name: "Длина",
+      //       value: 10,
+      //       unit: "м",
+      //     },
+      //   },
+      //   {
+      //     price: 70,
+      //     quantity: 0,
+      //     id: 2,
+      //     additional: [],
+      //     offer: [],
+      //     wide: {
+      //       id: 1,
+      //       name: "Ширина",
+      //       value: 120,
+      //       unit: "мм",
+      //     },
+      //     thickness: {
+      //       id: 1,
+      //       name: "Толщина",
+      //       value: 0.5,
+      //       unit: "мм",
+      //     },
+      //     length: {
+      //       id: 1,
+      //       name: "Длина",
+      //       value: 10,
+      //       unit: "м",
+      //     },
+      //   },
+      //   {
+      //     price: 75,
+      //     quantity: 0,
+      //     id: 3,
+      //     additional: [],
+      //     offer: [],
+      //     wide: {
+      //       id: 1,
+      //       name: "Ширина",
+      //       value: 120,
+      //       unit: "мм",
+      //     },
+      //     thickness: {
+      //       id: 1,
+      //       name: "Толщина",
+      //       value: 0.4,
+      //       unit: "мм",
+      //     },
+      //     length: {
+      //       id: 1,
+      //       name: "Длина",
+      //       value: 10,
+      //       unit: "м",
+      //     },
+      //   },
+      //   {
+      //     price: 175,
+      //     quantity: 0,
+      //     id: 4,
+      //     additional: [],
+      //     offer: [],
+      //     wide: {
+      //       id: 1,
+      //       name: "Ширина",
+      //       value: 1,
+      //       unit: "мм",
+      //     },
+      //     thickness: {
+      //       id: 1,
+      //       name: "Толщина",
+      //       value: 0.99,
+      //       unit: "мм",
+      //     },
+      //     length: {
+      //       id: 1,
+      //       name: "Длина",
+      //       value: 10,
+      //       unit: "м",
+      //     },
+      //   },
+      // ];
 
       if (router.history.current.query.atr) {
         this.target_attribute = res.attribute.find(

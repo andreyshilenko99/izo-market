@@ -27,17 +27,17 @@
                   >{{
                     item.title +
                     " " +
-                    item.attribute.length +
+                    item.attribute.length.value +
                     " " +
-                    item.attribute.length_unit +
+                    item.attribute.length.unit +
                     " x " +
-                    item.attribute.wide +
+                    item.attribute.wide.value +
                     " " +
-                    item.attribute.wide_unit +
+                    item.attribute.wide.unit +
                     ", " +
-                    item.attribute.thickness +
+                    item.attribute.thickness.value +
                     " " +
-                    item.attribute.thickness_unit
+                    item.attribute.thickness.unit
                   }}</router-link
                 >
               </h4>
@@ -321,12 +321,7 @@ export default {
         items: [],
       };
       this.backet_items.forEach((i) => {
-        let id = i.id;
-        id = id.split("-");
-        data.items.push({
-          item_id: +id[0],
-          attribute_id: i.attribute.id,
-        });
+        data.items.push(i.attribute.id);
       });
 
       console.log(data);
