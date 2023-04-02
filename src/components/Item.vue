@@ -89,21 +89,24 @@
           </div>
           <div class="pageItem-variable">
             <v-select
-              label="Длина (м)"
+              v-if="init_length_arr.length > 1"
+              :label="nameLen + ' (' + unitLen + ')'"
               outlined
               :items="length_arr"
               v-model="target_length"
               dense
             ></v-select>
             <v-select
-              label="Ширина (мм)"
+              v-if="init_wide_arr.length > 1"
+              :label="nameWide + ' (' + unitWide + ')'"
               outlined
               :items="wide_arr"
               v-model="target_wide"
               dense
             ></v-select>
             <v-select
-              label="Толщина (мм)"
+              v-if="init_thickness_arr.length > 1"
+              :label="nameThick + ' (' + unitThick + ')'"
               outlined
               :items="thickness_arr"
               v-model="target_thickness"
@@ -160,10 +163,36 @@
         <div class="pageItem-delivery">
           <h3>Доставка</h3>
 
-          <h5>Москва (в предалх МКАД)</h5>
-          <h5>Санкт-Петербург (в предалх КАД)</h5>
-          <h5>Екатеринбург</h5>
-          <p>
+          <div class="pageItem-delivery--item">
+            <img src="../assets/img/time.svg" alt="" />
+            <h6>
+              Бесплатная доставка по Москве в пределах МКАД при заказе от 40
+              тыс.рублей
+            </h6>
+          </div>
+          <div class="pageItem-delivery--item mt-5">
+            <h6>
+              Бесплатная доставка по СПБ (в пределах 20 км) при заказе от 10
+              тыс.рублей
+            </h6>
+          </div>
+          <div class="pageItem-delivery--item mt-5">
+            <h6 class="mb-4">Отправка транспортными компаниями:</h6>
+            <h6 class="logotips">
+              Байкал сервис <img src="../assets/img/baikal.png" alt="" />
+            </h6>
+            <h6 class="logotips">
+              ПЭК <img src="../assets/img/pek.png" alt="" />
+            </h6>
+            <h6 class="logotips">
+              СДЭК <img src="../assets/img/cdek.png" alt="" />
+            </h6>
+            <h6 class="logotips">
+              Деловые ЛИНИИ
+              <img src="../assets/img/business_lines.png" alt="" />
+            </h6>
+          </div>
+          <p class="mt-5">
             Подробнее смотрите на странице
             <router-link to="/delivery"> доставки</router-link>
           </p>
@@ -238,107 +267,125 @@ export default {
     ],
     sub_cateogrys: [],
     attributes: [],
+    init_wide_arr: [],
+    init_length_arr: [],
+    init_thickness_arr: [],
   }),
   methods: {
     changeParametrs(change = 0) {
       let item;
       // пока так
-      if (change == 0) {
-        item = this.attributes.find((el) => el.id == this.target_attribute.id);
-      }
+
       if (change == 1) {
-        if (this.length_arr.length > 1) {
-          item = this.attributes.find((el) => el.length == this.target_length);
+        if (this.init_length_arr.length > 1) {
+          item = this.attributes.filter(
+            (el) => el.length.value == this.target_length
+          );
         }
       }
       if (change == 2) {
-        if (this.wide_arr.length > 1) {
-          item = this.attributes.find((el) => el.wide == this.target_wide);
+        if (this.init_wide_arr.length > 1) {
+          item = this.attributes.filter(
+            (el) => el.wide.value == this.target_wide
+          );
         }
       }
       if (change == 3) {
-        if (this.thickness_arr.length > 1) {
-          item = this.attributes.find(
-            (el) => el.thickness == this.target_thickness
+        if (this.init_thickness_arr.length > 1) {
+          item = this.attributes.filter(
+            (el) => el.thickness.value == this.target_thickness
           );
         }
       }
       console.log(item);
+      if (item) {
+        if (item.length > 1) {
+          console.log(item, item.length);
+          this.thickness_arr = [];
+          this.wide_arr = [];
+          this.length_arr = [];
+          item.forEach((el) => {
+            this.thickness_arr.push(el.thickness.value);
+            this.wide_arr.push(el.wide.value);
+            this.length_arr.push(el.length.value);
+          });
+        } else {
+          this.target_attribute = item[0];
+          this.target_length = item[0].length.value;
+          this.target_wide = item[0].wide.value;
+          this.target_thickness = item[0].thickness.value;
 
-      this.target_length = item.length;
-      this.target_wide = item.wide;
-      this.target_thickness = item.thickness;
+          this.itemChar = [
+            {
+              id: 1,
+              name: item[0].length.name + ", " + item[0].length.unit,
+              value: item[0].length.value,
+            },
+            {
+              id: 2,
+              name: item[0].wide.name + ", " + item[0].wide.unit,
+              value: item[0].wide.value,
+            },
+            {
+              id: 3,
+              name: item[0].thickness.name + ", " + item[0].thickness.unit,
+              value: item[0].thickness.value,
+            },
+          ];
+          let count = 0;
+          this.sales = [];
+          if (item[0].offer)
+            item[0].offer.forEach((el) => {
+              if (el.offer1) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer1,
+                  price: el.offer1_price,
+                });
+              }
+              if (el.offer2) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer2,
+                  price: el.offer2_price,
+                });
+              }
+              if (el.offer3) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer3,
+                  price: el.offer3_price,
+                });
+              }
+              if (el.offer4) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer4,
+                  price: el.offer4_price,
+                });
+              }
+              if (el.offer5) {
+                count++;
+                this.sales.push({
+                  id: count,
+                  count: el.offer5,
+                  price: el.offer5_price,
+                });
+              }
+            });
 
-      this.itemChar = [
-        {
-          id: 1,
-          name: "Длина, " + item.length_unit,
-          value: item.length,
-        },
-        {
-          id: 2,
-          name: "Ширина, " + item.wide_unit,
-          value: item.wide,
-        },
-        {
-          id: 3,
-          name: "Толщина, " + item.thickness_unit,
-          value: item.thickness,
-        },
-        {
-          id: 4,
-          name: "Производитель",
-          value: item.producer,
-        },
-      ];
-      let count = 0;
-      this.sales = [];
-      item.offer.forEach((el) => {
-        if (el.offer1) {
-          count++;
-          this.sales.push({
-            id: count,
-            count: el.offer1,
-            price: el.offer1_price,
-          });
+          this.initPrice = item[0].price;
         }
-        if (el.offer2) {
-          count++;
-          this.sales.push({
-            id: count,
-            count: el.offer2,
-            price: el.offer2_price,
-          });
-        }
-        if (el.offer3) {
-          count++;
-          this.sales.push({
-            id: count,
-            count: el.offer3,
-            price: el.offer3_price,
-          });
-        }
-        if (el.offer4) {
-          count++;
-          this.sales.push({
-            id: count,
-            count: el.offer4,
-            price: el.offer4_price,
-          });
-        }
-        if (el.offer5) {
-          count++;
-          this.sales.push({
-            id: count,
-            count: el.offer5,
-            price: el.offer5_price,
-          });
-        }
-      });
-
-      this.initPrice = item.value;
-      this.producer = item.producer;
-      this.checkSale();
+        this.checkSale();
+      } else if (change == 0) {
+        this.wide_arr = this.init_wide_arr;
+        this.length_arr = this.init_length_arr;
+        this.thickness_arr = this.init_thickness_arr;
+      }
     },
     async initItem() {
       let res = await api.getItemById(this.item_id);
@@ -346,6 +393,86 @@ export default {
       this.description = res.description;
       this.targetImage = res.image;
       this.category_id = res.category_id;
+
+      // Test data
+      res.attribute = [
+        {
+          price: 10,
+          quantity: 10,
+          id: 1,
+          additional: [],
+          offer: [],
+          wide: {
+            id: 1,
+            name: "Ширина",
+            value: 100,
+            unit: "мм",
+          },
+          thickness: {
+            id: 1,
+            name: "Толщина",
+            value: 0.4,
+            unit: "мм",
+          },
+          length: {
+            id: 1,
+            name: "Длина",
+            value: 10,
+            unit: "м",
+          },
+        },
+        {
+          price: 70,
+          quantity: 0,
+          id: 2,
+          additional: [],
+          offer: [],
+          wide: {
+            id: 1,
+            name: "Ширина",
+            value: 120,
+            unit: "мм",
+          },
+          thickness: {
+            id: 1,
+            name: "Толщина",
+            value: 0.5,
+            unit: "мм",
+          },
+          length: {
+            id: 1,
+            name: "Длина",
+            value: 10,
+            unit: "м",
+          },
+        },
+        {
+          price: 75,
+          quantity: 0,
+          id: 3,
+          additional: [],
+          offer: [],
+          wide: {
+            id: 1,
+            name: "Ширина",
+            value: 120,
+            unit: "мм",
+          },
+          thickness: {
+            id: 1,
+            name: "Толщина",
+            value: 0.4,
+            unit: "мм",
+          },
+          length: {
+            id: 1,
+            name: "Длина",
+            value: 10,
+            unit: "м",
+          },
+        },
+      ];
+
       if (router.history.current.query.atr) {
         this.target_attribute = res.attribute.find(
           (el) => el.id == router.history.current.query.atr
@@ -353,16 +480,27 @@ export default {
       } else {
         this.target_attribute = res.attribute[0];
       }
-      console.log(this.target_attribute);
+      // console.log(this.target_attribute);
+
+      this.nameLen = this.target_attribute.length.name;
+      this.nameWide = this.target_attribute.wide.name;
+      this.nameThick = this.target_attribute.thickness.name;
+
+      this.unitLen = this.target_attribute.length.unit;
+      this.unitWide = this.target_attribute.wide.unit;
+      this.unitThick = this.target_attribute.thickness.unit;
 
       this.attributes = res.attribute;
-      this.producer = this.target_attribute.producer;
 
       res.attribute.forEach((el) => {
-        this.thickness_arr.push(el.thickness);
-        this.wide_arr.push(el.wide);
-        this.length_arr.push(el.length);
+        this.init_thickness_arr.push(el.thickness.value);
+        this.init_wide_arr.push(el.wide.value);
+        this.init_length_arr.push(el.length.value);
       });
+
+      this.init_thickness_arr = [...new Set(this.init_thickness_arr)];
+      this.init_wide_arr = [...new Set(this.init_wide_arr)];
+      this.init_length_arr = [...new Set(this.init_length_arr)];
 
       this.changeParametrs();
       this.initBreadCrumbs();
@@ -409,7 +547,7 @@ export default {
     addItem() {
       // Исправить добавление товаров в корзину
       let target = this.attributes.find(
-        (el) => el.thickness == this.target_attribute
+        (el) => el.id == this.target_attribute.id
       );
       let item = {
         attribute: target,
@@ -742,6 +880,16 @@ export default {
         box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.1);
         display: flex;
         flex-direction: column;
+
+        .pageItem-delivery--item {
+          .logotips {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+          }
+        }
 
         h5 {
           color: rgba(34, 38, 45, 0.8);

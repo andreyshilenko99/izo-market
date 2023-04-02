@@ -1,31 +1,5 @@
 <template>
   <div class="contacts">
-    <v-dialog v-model="dialog" max-width="560">
-      <v-card class="d-flex call-dialog">
-        <a @click="dialog = false" class="dialog-close"
-          ><img src="../assets/img/close.svg" alt=""
-        /></a>
-        <v-card-text>
-          <h3>Обратный звонок</h3>
-          <div class="form">
-            <label for="call-name">Ваше имя <b color="red ">*</b></label>
-            <input id="call-name" type="text" placeholder="Введите имя" />
-            <label for="call-phone">Телефон <b color="red ">*</b></label>
-            <input id="call-phone" type="text" placeholder="Введите имя" />
-            <button
-              @click="
-                dialog = false;
-                dialog_thanks = true;
-              "
-              class="btn"
-            >
-              Отправить
-            </button>
-          </div>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
-
     <h1>Контакты</h1>
     <div class="contacts-item contacts_spb">
       <h3>
@@ -40,6 +14,11 @@
           <div class="contacts-item_main">
             <h3>Офис продаж</h3>
             <div class="contacts-item--info">
+              <h5 class="address">
+                <img src="../assets/img/mark.svg" alt="" />199397, г.
+                Санкт-Петербург, ул. Кораблестроителей, д. 32 кор. 1, лит. А,
+                пом. 39Н
+              </h5>
               <h5>
                 <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (812)
                 327-60-60
@@ -50,11 +29,6 @@
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
                 18:00
-              </h5>
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />199397, г.
-                Санкт-Петербург, ул. Кораблестроителей, д. 32 кор. 1, лит. А,
-                пом. 39Н
               </h5>
             </div>
           </div>
@@ -74,6 +48,10 @@
           <div class="contacts-item_main">
             <h3>Склад</h3>
             <div class="contacts-item--info">
+              <h5 class="address">
+                <img src="../assets/img/mark.svg" alt="" />199397, г.
+                Санкт-Петербург, ул. Салова, д. 35, лит. Б
+              </h5>
               <h5>
                 <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (921)
                 928-33-76
@@ -84,10 +62,6 @@
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 17:00
-              </h5>
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />199397, г.
-                Санкт-Петербург, ул. Салова, д. 35, лит. Б
               </h5>
             </div>
           </div>
@@ -118,6 +92,11 @@
           <div class="contacts-item_main">
             <h3>Склад 1</h3>
             <div class="contacts-item--info">
+              <h5 class="address">
+                <img src="../assets/img/mark.svg" alt="" />141150, Московская
+                область, Щелковский район, г. Лосино-Петровский, ул. Дачная, дом
+                2, стр 1
+              </h5>
               <h5>
                 <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (495)
                 526-33-37
@@ -129,11 +108,6 @@
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
                 18:00
-              </h5>
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />141150, Московская
-                область, Щелковский район, г. Лосино-Петровский, ул. Дачная, дом
-                2, стр 1
               </h5>
             </div>
           </div>
@@ -153,6 +127,10 @@
           <div class="contacts-item_main">
             <h3>Склад 2</h3>
             <div class="contacts-item--info">
+              <h5 class="address">
+                <img src="../assets/img/mark.svg" alt="" />107497, город Москва,
+                2-й Иртышский пр., д.4, с.1А
+              </h5>
               <h5>
                 <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (495)
                 526-33-37
@@ -164,10 +142,6 @@
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 18:00
-              </h5>
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />107497, город Москва,
-                2-й Иртышский пр., д.4, с.1А
               </h5>
             </div>
           </div>
@@ -198,6 +172,10 @@
           <div class="contacts-item_main">
             <h3>Офис продаж</h3>
             <div class="contacts-item--info">
+              <h5 class="address">
+                <img src="../assets/img/mark.svg" alt="" />620142, г.
+                Екатеринбург, ул.Фрунзе 35 "А", (территория ОАО "СИЗ")
+              </h5>
               <h5>
                 <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (343)
                 219-87-20
@@ -209,10 +187,6 @@
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
                 18:00
-              </h5>
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />620142, г.
-                Екатеринбург, ул.Фрунзе 35 "А", (территория ОАО "СИЗ")
               </h5>
             </div>
           </div>
@@ -229,6 +203,11 @@
           <div class="contacts-item_main">
             <h3>Склад</h3>
             <div class="contacts-item--info">
+              <h5 class="address">
+                <img src="../assets/img/mark.svg" alt="" />620017 г.
+                Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон
+                Эльмаш
+              </h5>
               <h5>
                 <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (343)
                 219-87-20
@@ -240,11 +219,6 @@
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
                 18:00
-              </h5>
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />620017 г.
-                Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон
-                Эльмаш
               </h5>
             </div>
           </div>
@@ -260,7 +234,7 @@
         </div>
       </div>
     </div>
-    <div class="contacts-item managers" id="about">
+    <div class="contacts-item managers">
       <h3 class="mb-4">Отдел продаж</h3>
 
       <h5 class="ml-3">Москва и Санкт-Петербург</h5>
@@ -299,78 +273,6 @@
         </li>
       </ul>
     </div>
-
-    <div class="about">
-      <h2>О нас</h2>
-      <div class="about_main">
-        <div class="about_main-left">
-          <p>
-            IZOPRINT - это 20 лет на рынке полиграфических материалов и
-            оборудования! <br />
-            Мы помогаем подбирать комплексные решения для задач вашего бизнеса.
-          </p>
-          <h6>
-            <img src="../assets/img/time.svg" alt="" /> Работаем по всем
-            регионам России
-          </h6>
-          <h6>
-            <img src="../assets/img/bank.svg" alt="" /> Решения для любых задач
-          </h6>
-          <h6>
-            <img src="../assets/img/manager.svg" alt="" /> Индивидуальная работа
-            с каждым заказчиком
-          </h6>
-        </div>
-        <div class="about_main-right">
-          <img src="../assets/img/logoHor.png" alt="" />
-        </div>
-      </div>
-    </div>
-
-    <div class="callback">
-      <h2>Обратная связь</h2>
-      <div class="callback_main">
-        <p>
-          Если у вас возникли вопросы, вы можете заказать «Обратный звонок»,
-          «Задать вопрос» менеджерам через форму на сайте или «Написать
-          директору»с вашими пожеланиями, критикой или с выражением
-          благодарности.
-        </p>
-        <div class="callback_buttons">
-          <button @click="dialog = true" class="btn btn-invert">
-            Заказать обратный звонок</button
-          ><button @click="dialog = true" class="btn btn-invert">
-            Задать вопрос менеджеру</button
-          ><button @click="dialog = true" class="btn btn-invert">
-            Написать директору
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="objects">
-      <h2>Наши материалы используют:</h2>
-      <div class="objects_cards">
-        <div class="object_card">
-          <img src="../assets/img/nike.png" alt="" />
-        </div>
-        <div class="object_card">
-          <img src="../assets/img/det_mir.png" alt="" />
-        </div>
-        <div class="object_card">
-          <img src="../assets/img/beeline.png" alt="" />
-        </div>
-        <div class="object_card">
-          <img src="../assets/img/magnit_cos.png" alt="" />
-        </div>
-        <div class="object_card">
-          <img src="../assets/img/megafon.png" alt="" />
-        </div>
-        <div class="object_card">
-          <img src="../assets/img/sport_master.png" alt="" />
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -379,14 +281,6 @@ export default {
   name: "Contacts",
   data: () => ({
     dialog: false,
-    categories: [
-      {
-        id: 1,
-        title:
-          "Магнитный винил без клеевого слоя, рулон 0.62х30 м, толщина 0.7 мм",
-        img: "./assets/img/magnit.png",
-      },
-    ],
   }),
   components: {},
   mounted() {
@@ -397,7 +291,8 @@ export default {
 };
 </script>
 <style lang="scss">
-.contacts {
+.contacts,
+.about_page {
   h1 {
     border-bottom: 2px solid rgba(0, 0, 0, 0.12);
     padding-bottom: 15px;
@@ -449,10 +344,6 @@ export default {
         column-gap: 5px;
         margin-top: 25px;
 
-        &.address {
-          font-weight: normal;
-        }
-
         &:last-child {
           align-items: baseline;
         }
@@ -473,6 +364,10 @@ export default {
       column-gap: 30px;
 
       .about_main-left {
+        img {
+          width: 60px;
+          height: 60px;
+        }
         h6 {
           display: flex;
           align-items: center;
@@ -488,7 +383,7 @@ export default {
         justify-content: center;
         background: url("../assets/img/window.png");
         background-repeat: no-repeat;
-        background-position: center -180px;
+        background-position: bottom;
 
         width: 45%;
 
@@ -498,6 +393,33 @@ export default {
           width: 60%;
           max-width: 200px;
         }
+      }
+    }
+  }
+
+  .about__items {
+    margin: 40px 0;
+    padding-top: 40px;
+    border-top: 2px solid rgba(0, 0, 0, 0.12);
+
+    &_wrapper {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      column-gap: 20px;
+    }
+
+    h4 {
+      color: var(--color);
+      margin-bottom: 10px;
+    }
+    li {
+      position: relative;
+      &::before {
+        display: inline-block;
+        content: "•";
+        color: var(--color);
+        width: 15px;
       }
     }
   }
@@ -558,6 +480,9 @@ export default {
     }
   }
 }
+.managers {
+  border-bottom: 0px solid #000 !important;
+}
 .managers-list {
   margin-top: 10px;
   display: flex;
@@ -595,7 +520,16 @@ export default {
   }
 }
 @media screen and (max-width: 960px) {
-  .contacts .callback .callback_buttons {
+  .about__items {
+    &_wrapper {
+      flex-wrap: wrap;
+
+      .about__items-right {
+        margin-top: 20px;
+      }
+    }
+  }
+  .about_page .callback .callback_buttons {
     flex-wrap: wrap;
     row-gap: 10px;
   }
@@ -604,10 +538,10 @@ export default {
   .managers-item {
     width: 100%;
   }
-  .contacts .about .about_main .about_main-right {
+  .about_page .about .about_main .about_main-right {
     display: none;
   }
-  .contacts .objects .objects_cards .object_card {
+  .about_page .objects .objects_cards .object_card {
     width: 45%;
   }
   .contacts .contacts-item h3 {

@@ -196,6 +196,7 @@ export default {
     flex-wrap: wrap;
 
     h2 {
+      color: var(--color);
       width: 100%;
       margin-top: 20px;
     }

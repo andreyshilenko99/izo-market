@@ -70,10 +70,10 @@
             /></router-link>
           </div>
 
-          <div class="nav-city">
+          <!-- <div class="nav-city">
             <img src="../assets/img/Location.svg" class="mr-2" alt="" />
             {{ city }}
-          </div>
+          </div> -->
         </div>
         <div class="nav__main-right d-none d-md-flex">
           <button class="btn" height="40px" @click="startCheck()">
@@ -118,20 +118,13 @@
                 <img src="../assets/img/fire.svg" class="mr-1" alt="" />
                 Акции</router-link
               > -->
-              <router-link to="/delivery" class="nav__main-menu--items text"
-                >Доставка</router-link
+              <a href="/catalog" class="nav__main-menu--items text">Каталог</a>
+              <a href="/about" class="nav__main-menu--items text">О компании</a>
+              <a href="/delivery" class="nav__main-menu--items text"
+                >Доставка</a
               >
-
-              <router-link to="/contacts" class="nav__main-menu--items text"
-                >Контакты</router-link
-              >
-              <router-link to="/catalog" class="nav__main-menu--items text"
-                >Каталог</router-link
-              >
-              <router-link
-                to="/contacts#about"
-                class="nav__main-menu--items text"
-                >О компании</router-link
+              <a href="/contacts" class="nav__main-menu--items text"
+                >Контакты</a
               >
             </div>
             <div class="nav__main-phone">
@@ -183,15 +176,6 @@
         </div>
         <div class="nav__menu-right d-none d-md-block">
           <h4>{{ categoriesRes.find((el) => el.id == targetCatId).name }}</h4>
-          <img
-            class="nav__menu-right-img"
-            :src="
-              url +
-              'images/' +
-              categoriesRes.find((el) => el.id == targetCatId).image
-            "
-            alt=""
-          />
           <div
             class="nav__menu-item"
             v-for="item in targetCategories"

@@ -6,6 +6,7 @@ import Contacts from "../components/Contacts.vue";
 import Category from "../components/Category.vue";
 import Delivery from "../components/Delivery.vue";
 import Favorites from "../components/Favorites.vue";
+import About from "../components/About.vue";
 import Home from "../views/Home.vue";
 import Catalog from "../views/Catalog.vue";
 
@@ -51,6 +52,11 @@ const routes = [
     path: "/favorites",
     name: "Favorites",
     component: Favorites,
+  },
+  {
+    path: "/about",
+    name: "About",
+    component: About,
   },
 ];
 

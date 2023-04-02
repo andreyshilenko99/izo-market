@@ -99,7 +99,7 @@
               <a href="/delivery">Оплата и Доставка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/contacts#about">О компании</a>
+              <a href="/about">О компании</a>
             </li>
 
             <li class="footer__nav-item">
@@ -155,28 +155,27 @@
               > -->
         <a
           @click="openMenu = false"
-          href="/delivery"
-          class="mobile_menu--items text"
-          >Доставка</a
-        >
-
-        <a
-          @click="openMenu = false"
-          href="/contacts"
-          class="mobile_menu--items text"
-          >Контакты</a
-        >
-        <a
-          @click="openMenu = false"
           href="/catalog"
           class="mobile_menu--items text"
           >Каталог</a
         >
         <a
           @click="openMenu = false"
-          href="/contacts#about"
+          href="/about"
           class="mobile_menu--items text"
           >О компании</a
+        >
+        <a
+          @click="openMenu = false"
+          href="/delivery"
+          class="mobile_menu--items text"
+          >Доставка</a
+        >
+        <a
+          @click="openMenu = false"
+          href="/contacts"
+          class="mobile_menu--items text"
+          >Контакты</a
         >
         <div class="mobile_menu-phone">
           <a href="tel:+7(812)327-60-60" class="mr-3"> +7 (812) 327-60-60</a>
