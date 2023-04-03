@@ -7,13 +7,30 @@
         /></a>
         <v-card-text>
           <h3>Обратный звонок</h3>
-          <div class="form">
+          <form class="form">
             <label for="call-name">Ваше имя <b color="red ">*</b></label>
-            <input id="call-name" type="text" placeholder="Введите имя" />
+            <input
+              required
+              id="call-name"
+              type="text"
+              placeholder="Введите имя"
+              v-model="name"
+            />
             <label for="call-phone">Телефон <b color="red ">*</b></label>
-            <input id="call-phone" type="text" placeholder="Введите имя" />
+            <input
+              required
+              id="call-phone"
+              type="tel"
+              placeholder="Введите телефон"
+              maxlength="11"
+              @keydown="onlyNumber"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              v-model="phone"
+            />
             <button
+              :disabled="name == '' || phone == ''"
               @click="
+                sendForm();
                 dialog = false;
                 dialog_thanks = true;
               "
@@ -21,7 +38,7 @@
             >
               Отправить
             </button>
-          </div>
+          </form>
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -35,7 +52,7 @@
           <div class="thanks-text">
             <p>
               Мы свяжемся с вами в ближайшее время <br />
-              График работы: пн-пт, 9:00 - 20:00
+              График работы: пн-пт, 9:00 - 18:00
             </p>
             <button @click="dialog_thanks = false" class="btn btn-invert">
               Вернуться к покупкам
@@ -73,7 +90,7 @@
           <h3 class="footer-title">Каталог</h3>
           <ul class="footer__nav">
             <li class="footer__nav-item">
-              <a href="/item?id=1">Магнитный винил</a>
+              <a href="/item?id=2">Магнитный винил</a>
             </li>
             <li class="footer__nav-item">
               <a href="/item?id=6">Магнитный винил с ПВХ</a>
@@ -191,6 +208,8 @@
 
 <script>
 import { mapGetters } from "vuex";
+import api from "../api";
+
 export default {
   name: "Footer",
   computed: {
@@ -200,7 +219,24 @@ export default {
     dialog: false,
     dialog_thanks: false,
     openMenu: false,
+    phone: "",
+    name: "",
   }),
+  methods: {
+    async sendForm() {
+      let data = {
+        name: this.name,
+        phone: this.phone,
+      };
+      await api.sendCallForm(data);
+    },
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
+        $event.preventDefault();
+      }
+    },
+  },
   mounted() {},
 };
 </script>

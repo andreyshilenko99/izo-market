@@ -63,4 +63,10 @@ export default {
   async sendForm(data) {
     return await this.execute("POST", "/orders", data);
   },
+  async sendCallForm(data) {
+    return await this.execute("POST", "/callrequest", data);
+  },
+  async getAdditional() {
+    return await this.execute("GET", "/additionals");
+  },
 };

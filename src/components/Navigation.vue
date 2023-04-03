@@ -7,7 +7,7 @@
         /></a>
         <v-card-text>
           <h3>Обратный звонок</h3>
-          <div class="form">
+          <form class="form">
             <label for="call-name">Ваше имя <b color="red ">*</b></label>
             <input
               required
@@ -38,7 +38,7 @@
             >
               Отправить
             </button>
-          </div>
+          </form>
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -52,7 +52,7 @@
           <div class="thanks-text">
             <p>
               Мы свяжемся с вами в ближайшее время <br />
-              График работы: пн-пт, 9:00 - 20:00
+              График работы: пн-пт, 9:00 - 18:00
             </p>
             <button @click="dialog_thanks = false" class="btn btn-invert">
               Вернуться к покупкам
@@ -244,13 +244,11 @@ export default {
       }
     },
     async sendForm() {
-      console.log(this.name, this.phone);
       let data = {
         name: this.name,
         phone: this.phone,
       };
-      let res = await api.sendForm(data);
-      console.log(res);
+      await api.sendCallForm(data);
     },
     async initCategories() {
       this.categoriesRes = await api.getAllCategories();

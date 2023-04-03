@@ -315,8 +315,8 @@ export default {
         fio: this.uFIO,
         dopphone: this.uDopPhone,
         comment: this.uComment,
-        delivery: this.deliveryIs,
-        cashis: this.cashIs,
+        delivery: String(this.deliveryIs),
+        cashis: String(this.cashIs),
         total_price: this.backetTotalPrice(),
         items: [],
       };
@@ -324,9 +324,9 @@ export default {
         data.items.push(i.attribute.id);
       });
 
-      console.log(data);
-      let res = await api.sendForm(data);
-      console.log(res);
+      // console.log(data);
+      await api.sendForm(data);
+      // console.log(res);
     },
     itemTotalPrice(item) {
       if (item.sale_price) {
