@@ -486,7 +486,6 @@ export default {
 .managers-list {
   margin-top: 10px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -497,7 +496,7 @@ export default {
   padding-left: 15px;
   border-left: 2px solid var(--color);
 }
-@media screen and (max-width: 1265px) {
+@media screen and (max-width: 1400px) {
   .contacts .contacts-item-main {
     flex-wrap: wrap;
     row-gap: 40px;
