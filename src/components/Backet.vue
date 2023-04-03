@@ -368,10 +368,10 @@ export default {
       console.log(res);
       if (res) {
         this.dialog_thanks = true;
+        this.deleteAllItems();
       } else {
         this.dialog_error = true;
       }
-      this.deleteAllItems();
     },
     itemTotalPrice(item) {
       if (item.sale_price) {
