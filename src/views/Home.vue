@@ -301,11 +301,6 @@ export default {
       font-size: 8px !important;
       padding: 2px 5px;
     }
-
-    .item-bottom {
-      .item-bottom-price .item-bottom-el {
-      }
-    }
   }
   .home_hits .home_hits_list .home_hits-item {
     width: calc(33% - 20px);

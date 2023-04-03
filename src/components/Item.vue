@@ -95,6 +95,8 @@
               :items="length_arr"
               v-model="target_length"
               dense
+              :disabled="disSelcet1"
+              @change="testChange(1)"
             ></v-select>
             <v-select
               v-if="init_wide_arr.length > 1"
@@ -103,6 +105,8 @@
               :items="wide_arr"
               v-model="target_wide"
               dense
+              :disabled="disSelcet2"
+              @change="testChange(2)"
             ></v-select>
             <v-select
               v-if="init_thickness_arr.length > 1"
@@ -111,6 +115,8 @@
               :items="thickness_arr"
               v-model="target_thickness"
               dense
+              :disabled="disSelcet3"
+              @change="testChange(3)"
             ></v-select>
 
             <v-select
@@ -120,7 +126,8 @@
               :items="clue_arr"
               v-model="additionalValue"
               dense
-              @change="changeParametrs(4)"
+              @change="testChange(4)"
+              :disabled="disSelcet4"
             ></v-select>
 
             <v-select
@@ -130,7 +137,8 @@
               :items="type_arr"
               v-model="additionalValue"
               dense
-              @change="changeParametrs(4)"
+              @change="testChange(4)"
+              :disabled="disSelcet4"
             ></v-select>
 
             <div class="pageItem-variable--count">
@@ -233,15 +241,6 @@ export default {
     count() {
       this.checkSale();
     },
-    target_length() {
-      this.changeParametrs(1);
-    },
-    target_wide() {
-      this.changeParametrs(2);
-    },
-    target_thickness() {
-      this.changeParametrs(3);
-    },
   },
   data: () => ({
     target_attribute: null,
@@ -295,48 +294,217 @@ export default {
     additionalInfoType: false,
     type_arr: [],
     additionalValue: 0,
+    disSelcet1: true,
+    disSelcet2: true,
+    disSelcet3: true,
+    disSelcet4: true,
   }),
   methods: {
-    // testChange(change = 0) {
-    //   if (change == 0) {
-    //     if (this.init_length_arr.length > 1) {
-    //       this.disSelcet1 = false;
-    //       this.disSelcet2 = true;
-    //       this.disSelcet3 = true;
-    //     } else if (this.init_wide_arr.length > 1) {
-    //       this.disSelcet1 = true;
-    //       this.disSelcet2 = false;
-    //       this.disSelcet3 = true;
-    //     } else if (this.init_thickness_arr.length > 1) {
-    //       this.disSelcet1 = true;
-    //       this.disSelcet2 = true;
-    //       this.disSelcet3 = false;
-    //     }
-    //   }
+    testChange(change = 0) {
+      let item;
+      if (change == 0) {
+        if (this.init_length_arr.length > 1) {
+          this.length_arr = this.init_length_arr;
+          this.disSelcet1 = false;
+          this.disSelcet2 = true;
+          this.disSelcet3 = true;
+          this.disSelcet4 = true;
+        } else if (this.init_wide_arr.length > 1) {
+          this.wide_arr = this.init_wide_arr;
+          this.disSelcet1 = true;
+          this.disSelcet2 = false;
+          this.disSelcet3 = true;
+          this.disSelcet4 = true;
+        } else if (this.init_thickness_arr.length > 1) {
+          this.thickness_arr = this.init_thickness_arr;
+          this.disSelcet1 = true;
+          this.disSelcet2 = true;
+          this.disSelcet3 = false;
+          this.disSelcet4 = true;
+        }
 
-    //   if (change == 1) {
-    //     if (this.init_length_arr.length > 1) {
-    //       console.log(1);
-    //       this.disSelcet2 = false;
-    //       this.disSelcet3 = true;
-    //       this.target_thickness = "";
-    //       this.target_wide = "";
+        if (this.init_length_arr.length == 1) {
+          this.target_length = this.attributes[0].length.value;
+        }
+        if (this.init_wide_arr.length == 1) {
+          this.target_wide = this.attributes[0].wide.value;
+        }
+        if (this.init_thickness_arr.length == 1) {
+          this.target_thickness = this.attributes[0].thickness.value;
+        }
+      }
 
-    //       item = this.attributes.filter(
-    //         (el) => el.length.value == this.target_length
-    //       );
+      if (change == 1) {
+        this.target_thickness = "";
+        this.target_wide = "";
+        this.resetData();
+        if (this.init_length_arr.length > 1) {
+          item = this.attributes.filter(
+            (el) => el.length.value == this.target_length
+          );
 
-    //       if (item.length > 1) {
-    //         this.thickness_arr = [];
-    //         this.wide_arr = [];
-    //         item.forEach((el) => {
-    //           this.thickness_arr.push(el.thickness.value);
-    //           this.wide_arr.push(el.wide.value);
-    //         });
-    //       }
-    //     }
-    //   }
-    // },
+          if (
+            this.init_thickness_arr.length == 1 &&
+            this.init_wide_arr.length == 1
+          ) {
+            if (this.additionalInfoClue || this.additionalInfoType) {
+              this.disSelcet4 = false;
+            } else {
+              this.disSelcet2 = true;
+              this.disSelcet3 = true;
+
+              this.target_thickness = item[0].thickness.value;
+              this.target_wide = item[0].wide.value;
+              this.target_attribute = item[0];
+            }
+          } else if (
+            this.init_thickness_arr.length == 1 &&
+            this.init_wide_arr.length > 1
+          ) {
+            this.disSelcet2 = false;
+            this.disSelcet3 = true;
+
+            this.wide_arr = [];
+            item.forEach((el) => {
+              this.wide_arr.push(el.wide.value);
+            });
+          } else if (
+            this.init_thickness_arr.length > 1 &&
+            this.init_wide_arr.length == 1
+          ) {
+            this.disSelcet2 = true;
+            this.disSelcet3 = false;
+
+            this.thickness_arr = [];
+            item.forEach((el) => {
+              this.thickness_arr.push(el.thickness.value);
+            });
+          }
+        } else {
+          this.target_length = this.attributes[0].length.value;
+        }
+      }
+      if (change == 2) {
+        this.target_thickness = "";
+        this.resetData();
+        if (this.init_wide_arr.length > 1) {
+          item = this.attributes.filter(
+            (el) =>
+              el.wide.value == this.target_wide &&
+              el.length.value == this.target_length
+          );
+
+          if (this.init_thickness_arr.length == 1) {
+            if (this.additionalInfoClue || this.additionalInfoType) {
+              this.disSelcet4 = false;
+            } else {
+              this.disSelcet3 = true;
+
+              this.target_thickness = item[0].thickness.value;
+              this.target_attribute = item[0];
+            }
+          } else if (this.init_thickness_arr.length > 1) {
+            this.disSelcet3 = false;
+
+            this.thickness_arr = [];
+            item.forEach((el) => {
+              this.thickness_arr.push(el.thickness.value);
+            });
+          }
+        } else {
+          this.target_wide = this.attributes[0].wide.value;
+        }
+      }
+      if (change == 3) {
+        this.additionalValue = "";
+        if (this.init_thickness_arr.length > 1) {
+          item = this.attributes.filter(
+            (el) =>
+              el.wide.value == this.target_wide &&
+              el.length.value == this.target_length &&
+              el.thickness.value == this.target_thickness
+          );
+          if (this.additionalInfoClue || this.additionalInfoType) {
+            this.resetData();
+            this.disSelcet4 = false;
+          } else {
+            this.target_attribute = item[0];
+          }
+        } else {
+          this.target_thickness = this.attributes[0].thickness.value;
+        }
+      }
+      if (change == 4) {
+        item = this.attributes.filter(
+          (el) =>
+            el.wide.value == this.target_wide &&
+            el.length.value == this.target_length &&
+            el.thickness.value == this.target_thickness &&
+            el.additional.name == this.additionalValue
+        );
+        this.target_attribute = item[0];
+      }
+      if (this.target_attribute) this.changeData();
+    },
+    changeData() {
+      console.log(this.target_attribute);
+      this.itemChar = [
+        {
+          id: 1,
+          name:
+            this.target_attribute.length.name +
+            ", " +
+            this.target_attribute.length.unit,
+          value: this.target_attribute.length.value,
+        },
+        {
+          id: 2,
+          name:
+            this.target_attribute.wide.name +
+            ", " +
+            this.target_attribute.wide.unit,
+          value: this.target_attribute.wide.value,
+        },
+        {
+          id: 3,
+          name:
+            this.target_attribute.thickness.name +
+            ", " +
+            this.target_attribute.thickness.unit,
+          value: this.target_attribute.thickness.value,
+        },
+      ];
+      this.sales = [];
+      if (this.target_attribute.offer)
+        this.target_attribute.offer.forEach((el) => {
+          this.sales.push({
+            id: el.id,
+            count: el.offer,
+            price: el.offer_price,
+          });
+        });
+
+      this.initPrice = this.target_attribute.price;
+      this.checkSale();
+    },
+    resetData() {
+      this.additionalValue = "";
+      this.target_attribute = null;
+      if (this.init_length_arr.length == 1) {
+        this.target_length = this.attributes[0].length.value;
+      }
+      if (this.init_wide_arr.length == 1) {
+        this.target_wide = this.attributes[0].wide.value;
+      }
+      if (this.init_thickness_arr.length == 1) {
+        this.target_thickness = this.attributes[0].thickness.value;
+      }
+      this.itemChar = [];
+      this.sales = [];
+      this.initPrice = 0;
+      this.checkSale();
+    },
+
     changeParametrs(change = 0) {
       let item;
 
@@ -615,7 +783,8 @@ export default {
       this.init_wide_arr = [...new Set(this.init_wide_arr)];
       this.init_length_arr = [...new Set(this.init_length_arr)];
 
-      this.changeParametrs();
+      // this.changeParametrs();
+      this.testChange();
 
       this.checkSale();
     },

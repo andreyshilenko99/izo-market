@@ -1,5 +1,43 @@
 <template>
   <div class="backet">
+    <v-dialog v-model="dialog_thanks" max-width="560">
+      <v-card class="d-flex call-dialog thanks-dialog">
+        <a @click="dialog_thanks = false" class="dialog-close"
+          ><img src="../assets/img/close.svg" alt=""
+        /></a>
+        <v-card-text>
+          <h3>Спасибо!</h3>
+          <div class="thanks-text">
+            <p>
+              Мы свяжемся с вами в ближайшее время <br />
+              График работы: пн-пт, 9:00 - 18:00
+            </p>
+            <button @click="dialog_thanks = false" class="btn btn-invert">
+              Вернуться к покупкам
+            </button>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialog_error" max-width="560">
+      <v-card class="d-flex call-dialog thanks-dialog">
+        <a @click="dialog_error = false" class="dialog-close"
+          ><img src="../assets/img/close.svg" alt=""
+        /></a>
+        <v-card-text>
+          <h3>Упс!</h3>
+          <div class="thanks-text">
+            <p>
+              Что-то пошло не так <br />
+              Пожалуйста попробуйте позднее
+            </p>
+            <button @click="dialog_error = false" class="btn btn-invert">
+              Вернуться к покупкам
+            </button>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
     <h1>
       Корзина
       <a class="backet-clear" v-if="backet_count !== 0" @click="deleteAllItems">
@@ -284,6 +322,7 @@ export default {
     },
   },
   data: () => ({
+    dialog_thanks: false,
     url: process.env.VUE_APP_ROOT_API,
     active: true,
     uName: "",
@@ -325,8 +364,14 @@ export default {
       });
 
       // console.log(data);
-      await api.sendForm(data);
-      // console.log(res);
+      let res = await api.sendForm(data);
+      console.log(res);
+      if (res) {
+        this.dialog_thanks = true;
+      } else {
+        this.dialog_error = true;
+      }
+      this.deleteAllItems();
     },
     itemTotalPrice(item) {
       if (item.sale_price) {
