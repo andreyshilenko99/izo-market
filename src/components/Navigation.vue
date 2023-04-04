@@ -84,9 +84,10 @@
             <input
               type="text"
               class="nav-search"
-              placeholder="Поиск в магазине"
+              placeholder="Поиск в магазине, наберите минимум 3 символа"
+              v-model="search"
             />
-            <i class="mdi mdi-magnify nav-search-icon"></i>
+            <i @click="startSearch" class="mdi mdi-magnify nav-search-icon"></i>
           </div>
 
           <!-- <div class="nav-icon">
@@ -218,8 +219,14 @@ export default {
     name: "",
     phone: "",
     city: "Санкт-Петербург",
+    search: "",
   }),
   methods: {
+    async startSearch() {
+      if (this.search.length < 3) return;
+      console.log(this.search);
+      window.location.replace("/category?search=" + this.search);
+    },
     startCheck() {
       this.openMenu = true;
 

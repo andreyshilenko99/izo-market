@@ -69,4 +69,7 @@ export default {
   async getAdditional() {
     return await this.execute("GET", "/additionals");
   },
+  async search(data) {
+    return await this.execute("GET", "/search/?query=" + data);
+  },
 };

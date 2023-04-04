@@ -89,6 +89,7 @@
           </div>
           <div class="pageItem-variable">
             <v-select
+              style="width: 100%"
               v-if="init_length_arr.length > 1"
               :label="nameLen + ' (' + unitLen + ')'"
               outlined
@@ -96,9 +97,10 @@
               v-model="target_length"
               dense
               :disabled="disSelcet1"
-              @change="testChange(1)"
+              @change="changeParam(1)"
             ></v-select>
             <v-select
+              style="width: 100%"
               v-if="init_wide_arr.length > 1"
               :label="nameWide + ' (' + unitWide + ')'"
               outlined
@@ -106,9 +108,10 @@
               v-model="target_wide"
               dense
               :disabled="disSelcet2"
-              @change="testChange(2)"
+              @change="changeParam(2)"
             ></v-select>
             <v-select
+              style="width: 100%"
               v-if="init_thickness_arr.length > 1"
               :label="nameThick + ' (' + unitThick + ')'"
               outlined
@@ -116,17 +119,18 @@
               v-model="target_thickness"
               dense
               :disabled="disSelcet3"
-              @change="testChange(3)"
+              @change="changeParam(3)"
             ></v-select>
 
             <v-select
+              style="width: 100%"
               v-if="additionalInfoClue"
               label="Наличие клеевого слоя"
               outlined
               :items="clue_arr"
               v-model="additionalValue"
               dense
-              @change="testChange(4)"
+              @change="changeParam(4)"
               :disabled="disSelcet4"
             ></v-select>
 
@@ -137,7 +141,7 @@
               :items="type_arr"
               v-model="additionalValue"
               dense
-              @change="testChange(4)"
+              @change="changeParam(4)"
               :disabled="disSelcet4"
             ></v-select>
 
@@ -300,7 +304,7 @@ export default {
     disSelcet4: true,
   }),
   methods: {
-    testChange(change = 0) {
+    changeParam(change = 0) {
       let item;
       if (change == 0) {
         if (this.init_length_arr.length > 1) {
@@ -378,6 +382,17 @@ export default {
             this.thickness_arr = [];
             item.forEach((el) => {
               this.thickness_arr.push(el.thickness.value);
+            });
+          } else if (
+            this.init_thickness_arr.length > 1 &&
+            this.init_wide_arr.length > 1
+          ) {
+            this.disSelcet2 = false;
+            this.disSelcet3 = true;
+
+            this.wide_arr = [];
+            item.forEach((el) => {
+              this.wide_arr.push(el.wide.value);
             });
           }
         } else {
@@ -504,243 +519,6 @@ export default {
       this.initPrice = 0;
       this.checkSale();
     },
-
-    changeParametrs(change = 0) {
-      let item;
-
-      if (change == 1) {
-        if (this.init_length_arr.length > 1) {
-          item = this.attributes.filter(
-            (el) => el.length.value == this.target_length
-          );
-        }
-      }
-      if (change == 2) {
-        if (this.init_wide_arr.length > 1) {
-          item = this.attributes.filter(
-            (el) => el.wide.value == this.target_wide
-          );
-        }
-      }
-      if (change == 3) {
-        if (this.init_thickness_arr.length > 1) {
-          item = this.attributes.filter(
-            (el) => el.thickness.value == this.target_thickness
-          );
-        }
-      }
-      if (change == 4) {
-        if (this.additionalInfoClue || this.additionalInfoType) {
-          item = this.attributes.filter(
-            (el) => el.additional.name == this.additionalValue
-          );
-        }
-      }
-
-      if (item) {
-        if (item.length > 1) {
-          // console.log(item);
-          this.thickness_arr = [];
-          this.wide_arr = [];
-          this.length_arr = [];
-          item.forEach((el) => {
-            this.thickness_arr.push(el.thickness.value);
-            this.wide_arr.push(el.wide.value);
-            this.length_arr.push(el.length.value);
-          });
-
-          if (this.init_thickness_arr.length == 1) {
-            if (this.target_length !== null && this.target_wide !== null) {
-              if (this.additionalInfoClue) {
-                if (this.additionalValue) {
-                  this.target_attribute = this.attributes.find((el) => {
-                    return (
-                      el.wide.value == this.target_wide &&
-                      el.length.value == this.target_length &&
-                      el.additional.name == this.additionalValue
-                    );
-                  });
-                }
-              } else if (this.additionalInfoType) {
-                if (this.additionalValue) {
-                  this.target_attribute = this.attributes.find(
-                    (el) =>
-                      el.wide.value == this.target_wide &&
-                      el.length.value == this.target_length &&
-                      el.additional.name == this.additionalValue
-                  );
-                }
-              } else {
-                this.target_attribute = this.attributes.find(
-                  (el) =>
-                    el.wide.value == this.target_wide &&
-                    el.length.value == this.target_length
-                );
-              }
-            }
-          } else if (this.init_length_arr.length == 1) {
-            console.log(20);
-            if (this.target_thickness !== null && this.target_wide !== null) {
-              console.log(21);
-              if (this.additionalInfoClue) {
-                if (this.additionalValue) {
-                  this.target_attribute = this.attributes.find((el) => {
-                    return (
-                      el.wide.value == this.target_wide &&
-                      el.thickness.value == this.target_thickness &&
-                      el.additional.name == this.additionalValue
-                    );
-                  });
-                }
-              } else if (this.additionalInfoType) {
-                if (this.additionalValue) {
-                  this.target_attribute = this.attributes.find(
-                    (el) =>
-                      el.wide.value == this.target_wide &&
-                      el.thickness.value == this.target_thickness &&
-                      el.additional.name == this.additionalValue
-                  );
-                }
-              } else {
-                this.target_attribute = this.attributes.find(
-                  (el) =>
-                    el.wide.value == this.target_wide &&
-                    el.thickness.value == this.target_thickness
-                );
-              }
-            } else if (this.init_thickness_arr.length == 1) {
-              console.log(1);
-            }
-          } else if (this.init_wide_arr.length == 1) {
-            if (this.target_length !== null && this.target_thickness !== null) {
-              if (this.additionalInfoClue) {
-                if (this.additionalValue) {
-                  this.target_attribute = this.attributes.find((el) => {
-                    return (
-                      el.thickness.value == this.target_thickness &&
-                      el.length.value == this.target_length &&
-                      el.additional.name == this.additionalValue
-                    );
-                  });
-                }
-              } else if (this.additionalInfoType) {
-                if (this.additionalValue) {
-                  this.target_attribute = this.attributes.find(
-                    (el) =>
-                      el.thickness.value == this.target_thickness &&
-                      el.length.value == this.target_length &&
-                      el.additional.name == this.additionalValue
-                  );
-                }
-              } else {
-                this.target_attribute = this.attributes.find(
-                  (el) =>
-                    el.thickness.value == this.target_thickness &&
-                    el.length.value == this.target_length
-                );
-              }
-            }
-          }
-
-          if (
-            this.target_thickness !== null &&
-            this.target_length !== null &&
-            this.target_wide !== null &&
-            !this.target_attribute
-          ) {
-            this.target_attribute = this.attributes.find(
-              (el) =>
-                el.thickness.value == this.target_thickness &&
-                el.wide.value == this.target_wide &&
-                el.length.value == this.target_length
-            );
-          }
-
-          if (this.target_attribute) {
-            this.target_length = this.target_attribute.length.value;
-            this.target_wide = this.target_attribute.wide.value;
-            this.target_thickness = this.target_attribute.thickness.value;
-
-            this.itemChar = [
-              {
-                id: 1,
-                name:
-                  this.target_attribute.length.name +
-                  ", " +
-                  this.target_attribute.length.unit,
-                value: this.target_attribute.length.value,
-              },
-              {
-                id: 2,
-                name:
-                  this.target_attribute.wide.name +
-                  ", " +
-                  this.target_attribute.wide.unit,
-                value: this.target_attribute.wide.value,
-              },
-              {
-                id: 3,
-                name:
-                  this.target_attribute.thickness.name +
-                  ", " +
-                  this.target_attribute.thickness.unit,
-                value: this.target_attribute.thickness.value,
-              },
-            ];
-            this.sales = [];
-            if (this.target_attribute.offer)
-              this.target_attribute.offer.forEach((el) => {
-                this.sales.push({
-                  id: el.id,
-                  count: el.offer,
-                  price: el.offer_price,
-                });
-              });
-
-            this.initPrice = this.target_attribute.price;
-          }
-        } else {
-          this.target_attribute = item[0];
-          this.target_length = item[0].length.value;
-          this.target_wide = item[0].wide.value;
-          this.target_thickness = item[0].thickness.value;
-
-          this.itemChar = [
-            {
-              id: 1,
-              name: item[0].length.name + ", " + item[0].length.unit,
-              value: item[0].length.value,
-            },
-            {
-              id: 2,
-              name: item[0].wide.name + ", " + item[0].wide.unit,
-              value: item[0].wide.value,
-            },
-            {
-              id: 3,
-              name: item[0].thickness.name + ", " + item[0].thickness.unit,
-              value: item[0].thickness.value,
-            },
-          ];
-          this.sales = [];
-          if (item[0].offer)
-            item[0].offer.forEach((el) => {
-              this.sales.push({
-                id: el.id,
-                count: el.offer,
-                price: el.offer_price,
-              });
-            });
-
-          this.initPrice = item[0].price;
-        }
-        this.checkSale();
-      } else if (change == 0) {
-        this.wide_arr = this.init_wide_arr;
-        this.length_arr = this.init_length_arr;
-        this.thickness_arr = this.init_thickness_arr;
-      }
-    },
     async initItem() {
       let res = await api.getItemById(this.item_id);
       this.title = res.name;
@@ -783,8 +561,7 @@ export default {
       this.init_wide_arr = [...new Set(this.init_wide_arr)];
       this.init_length_arr = [...new Set(this.init_length_arr)];
 
-      // this.changeParametrs();
-      this.testChange();
+      this.changeParam();
 
       this.checkSale();
     },

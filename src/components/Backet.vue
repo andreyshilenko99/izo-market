@@ -323,6 +323,7 @@ export default {
   },
   data: () => ({
     dialog_thanks: false,
+    dialog_error: false,
     url: process.env.VUE_APP_ROOT_API,
     active: true,
     uName: "",

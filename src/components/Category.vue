@@ -121,10 +121,16 @@ export default {
     sub_cateogrys: [],
     items: [],
     activeFilter: false,
+    search: router.history.current.query.search,
   }),
   components: {
     VueHorizontal,
     // MultiRangeSlider,
+  },
+  watch: {
+    search() {
+      this.initItems();
+    },
   },
   methods: {
     UpdateValues(e) {
@@ -140,26 +146,17 @@ export default {
     },
     async initItems() {
       let res;
-      if (this.subcategory_id) {
+      if (this.search) {
+        res = await api.search(this.search);
+        res = res.result;
+      } else if (this.subcategory_id) {
         res = await api.getItemsBySubCategory(this.subcategory_id);
       } else if (this.category_id) {
         res = await api.getItemsByCategory(this.category_id);
       }
+      console.log(res);
 
-      res.forEach((i) => {
-        if (!i.count) {
-          i.count = 1;
-        }
-        if (i.sales) i.sales.reverse();
-        i.favorites = this.checkFavorites(i);
-        if (this.itemInBacket(i)) {
-          let items = JSON.parse(localStorage.getItem("items"));
-          i.count = items.find((el) => el.id == i.id).count;
-          this.checkSale(i);
-        }
-      });
-
-      this.items = res;
+      this.sub_cateogrys = res;
     },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
@@ -223,7 +220,9 @@ export default {
       elem.classList.add("btn-invert");
     },
     async initBreadCrumbs() {
-      if (this.category_id) {
+      if (router.history.current.query.search) {
+        console.log("search");
+      } else if (this.category_id) {
         let res = await api.getCategory(router.history.current.query.id);
 
         if (res) {
