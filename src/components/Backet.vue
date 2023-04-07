@@ -361,10 +361,12 @@ export default {
         items: [],
       };
       this.backet_items.forEach((i) => {
-        data.items.push(i.attribute.id);
+        data.items.push({
+          [i.attribute.id]: i.count,
+        });
       });
 
-      // console.log(data);
+      console.log(data);
       let res = await api.sendForm(data);
       console.log(res);
       if (res) {

@@ -56,13 +56,12 @@
           </div>
         </div>
         <div class="pageItem-info">
-          <v-tabs class="pageItem-tabs" v-model="tab" align-with-title>
-            <v-tabs-slider color="black"></v-tabs-slider>
-
-            <v-tab value=""> Характеристики </v-tab>
-            <v-tab> Описание </v-tab>
-          </v-tabs>
-          <div class="pageItem-characteristics" v-if="tab == 0">
+          <div class="description">
+            <p>
+              {{ description }}
+            </p>
+          </div>
+          <div class="pageItem-characteristics">
             <div
               class="pageItem-characteristics--item"
               v-for="item in itemChar"
@@ -71,11 +70,6 @@
               <h5>{{ item.name }}</h5>
               <h6>{{ item.value }}</h6>
             </div>
-          </div>
-          <div class="description" v-if="tab == 1">
-            <p>
-              {{ description }}
-            </p>
           </div>
         </div>
       </div>
@@ -122,7 +116,49 @@
               @change="changeParam(3)"
             ></v-select>
 
-            <v-select
+            <h6 v-if="additionalInfoClue" style="width: 100%">
+              Наличие клеевого слоя
+            </h6>
+            <div v-if="additionalInfoClue" class="pageItem-variable-buttons">
+              <button
+                :disabled="disSelcet4"
+                class="btn btn-invert"
+                :active="additionalValue == 'С клеем'"
+                @click="additionalValue = 'С клеем'"
+              >
+                Да
+              </button>
+              <button
+                :disabled="disSelcet4"
+                class="btn btn-invert"
+                :active="additionalValue == 'Без клея'"
+                @click="additionalValue = 'Без клея'"
+              >
+                Нет
+              </button>
+            </div>
+
+            <h6 v-if="additionalInfoType" style="width: 100%">Тип</h6>
+            <div v-if="additionalInfoType" class="pageItem-variable-buttons">
+              <button
+                :disabled="disSelcet4"
+                class="btn btn-invert"
+                :active="additionalValue == 'Тип A'"
+                @click="additionalValue = 'Тип A'"
+              >
+                Тип A
+              </button>
+              <button
+                :disabled="disSelcet4"
+                class="btn btn-invert"
+                :active="additionalValue == 'Тип B'"
+                @click="additionalValue = 'Тип B'"
+              >
+                Тип B
+              </button>
+            </div>
+
+            <!-- <v-select
               style="width: 100%"
               v-if="additionalInfoClue"
               label="Наличие клеевого слоя"
@@ -143,7 +179,7 @@
               dense
               @change="changeParam(4)"
               :disabled="disSelcet4"
-            ></v-select>
+            ></v-select> -->
 
             <div class="pageItem-variable--count">
               <div class="item-count--wrapper">
@@ -245,6 +281,9 @@ export default {
     count() {
       this.checkSale();
     },
+    additionalValue() {
+      this.changeParam(4);
+    },
   },
   data: () => ({
     target_attribute: null,
@@ -329,18 +368,70 @@ export default {
 
         if (this.init_length_arr.length == 1) {
           this.target_length = this.attributes[0].length.value;
+          if (this.itemChar.find((el) => el.id == 1)) {
+            let i = this.itemChar.find((el) => el.id == 1);
+            i.name = this.attributes[0].length.name;
+            i.value =
+              this.attributes[0].length.value +
+              ", " +
+              this.attributes[0].length.unit;
+          } else {
+            this.itemChar.push({
+              id: 1,
+              name: this.attributes[0].length.name,
+              value:
+                this.attributes[0].length.value +
+                ", " +
+                this.attributes[0].length.unit,
+            });
+          }
         }
         if (this.init_wide_arr.length == 1) {
           this.target_wide = this.attributes[0].wide.value;
+          if (this.itemChar.find((el) => el.id == 2)) {
+            let i = this.itemChar.find((el) => el.id == 2);
+            i.name = this.attributes[0].wide.name;
+            i.value =
+              this.attributes[0].wide.value +
+              ", " +
+              this.attributes[0].wide.unit;
+          } else {
+            this.itemChar.push({
+              id: 2,
+              name: this.attributes[0].wide.name,
+              value:
+                this.attributes[0].wide.value +
+                ", " +
+                this.attributes[0].wide.unit,
+            });
+          }
         }
         if (this.init_thickness_arr.length == 1) {
           this.target_thickness = this.attributes[0].thickness.value;
+          if (this.itemChar.find((el) => el.id == 3)) {
+            let i = this.itemChar.find((el) => el.id == 3);
+            i.name = this.attributes[0].thickness.name;
+            i.value =
+              this.attributes[0].thickness.value +
+              ", " +
+              this.attributes[0].thickness.unit;
+          } else {
+            this.itemChar.push({
+              id: 3,
+              name: this.attributes[0].thickness.name,
+              value:
+                this.attributes[0].thickness.value +
+                ", " +
+                this.attributes[0].thickness.unit,
+            });
+          }
         }
       }
 
       if (change == 1) {
         this.target_thickness = "";
         this.target_wide = "";
+        this.disSelcet4 = true;
         this.resetData();
         if (this.init_length_arr.length > 1) {
           item = this.attributes.filter(
@@ -401,6 +492,7 @@ export default {
       }
       if (change == 2) {
         this.target_thickness = "";
+        this.disSelcet4 = true;
         this.resetData();
         if (this.init_wide_arr.length > 1) {
           item = this.attributes.filter(
@@ -432,6 +524,7 @@ export default {
       }
       if (change == 3) {
         this.additionalValue = "";
+        this.disSelcet4 = true;
         if (this.init_thickness_arr.length > 1) {
           item = this.attributes.filter(
             (el) =>
@@ -462,31 +555,30 @@ export default {
       if (this.target_attribute) this.changeData();
     },
     changeData() {
-      console.log(this.target_attribute);
       this.itemChar = [
         {
           id: 1,
-          name:
-            this.target_attribute.length.name +
+          name: this.target_attribute.length.name,
+          value:
+            this.target_attribute.length.value +
             ", " +
             this.target_attribute.length.unit,
-          value: this.target_attribute.length.value,
         },
         {
           id: 2,
-          name:
-            this.target_attribute.wide.name +
+          name: this.target_attribute.wide.name,
+          value:
+            this.target_attribute.wide.value +
             ", " +
             this.target_attribute.wide.unit,
-          value: this.target_attribute.wide.value,
         },
         {
           id: 3,
-          name:
-            this.target_attribute.thickness.name +
+          name: this.target_attribute.thickness.name,
+          value:
+            this.target_attribute.thickness.value +
             ", " +
             this.target_attribute.thickness.unit,
-          value: this.target_attribute.thickness.value,
         },
       ];
       this.sales = [];
@@ -505,16 +597,65 @@ export default {
     resetData() {
       this.additionalValue = "";
       this.target_attribute = null;
+      this.itemChar = [];
       if (this.init_length_arr.length == 1) {
         this.target_length = this.attributes[0].length.value;
+        if (this.itemChar.find((el) => el.id == 1)) {
+          let i = this.itemChar.find((el) => el.id == 1);
+          i.name = this.attributes[0].length.name;
+          i.value =
+            this.attributes[0].length.value +
+            ", " +
+            this.attributes[0].length.unit;
+        } else {
+          this.itemChar.push({
+            id: 1,
+            name: this.attributes[0].length.name,
+            value:
+              this.attributes[0].length.value +
+              ", " +
+              this.attributes[0].length.unit,
+          });
+        }
       }
       if (this.init_wide_arr.length == 1) {
         this.target_wide = this.attributes[0].wide.value;
+        if (this.itemChar.find((el) => el.id == 2)) {
+          let i = this.itemChar.find((el) => el.id == 2);
+          i.name = this.attributes[0].wide.name;
+          i.value =
+            this.attributes[0].wide.value + ", " + this.attributes[0].wide.unit;
+        } else {
+          this.itemChar.push({
+            id: 2,
+            name: this.attributes[0].wide.name,
+            value:
+              this.attributes[0].wide.value +
+              ", " +
+              this.attributes[0].wide.unit,
+          });
+        }
       }
       if (this.init_thickness_arr.length == 1) {
         this.target_thickness = this.attributes[0].thickness.value;
+        if (this.itemChar.find((el) => el.id == 3)) {
+          let i = this.itemChar.find((el) => el.id == 3);
+          i.name = this.attributes[0].thickness.name;
+          i.value =
+            this.attributes[0].thickness.value +
+            ", " +
+            this.attributes[0].thickness.unit;
+        } else {
+          this.itemChar.push({
+            id: 3,
+            name: this.attributes[0].thickness.name,
+            value:
+              this.attributes[0].thickness.value +
+              ", " +
+              this.attributes[0].thickness.unit,
+          });
+        }
       }
-      this.itemChar = [];
       this.sales = [];
       this.initPrice = 0;
       this.checkSale();
@@ -844,6 +985,8 @@ export default {
 
               color: #a5a5ad;
               border-color: #a5a5ad;
+              cursor: pointer;
+              border-width: 2px;
 
               &:hover,
               &[active] {
@@ -851,6 +994,12 @@ export default {
                 color: var(--color);
                 font-weight: bold;
                 border-color: var(--color);
+              }
+              &:disabled {
+                color: rgba(0, 0, 0, 0.2);
+                font-weight: normal;
+                background: transparent;
+                border-width: 1px;
               }
             }
           }
@@ -1050,6 +1199,12 @@ export default {
     .pageItem-variable--count
     .item-count--wrapper {
     width: 100%;
+  }
+  .v-hl-btn-next.v-hl-btn-between {
+    transform: translate(20%) !important;
+  }
+  .v-hl-btn-prev.v-hl-btn-between {
+    transform: translate(-20%) !important;
   }
 }
 @media screen and (max-width: 420px) {

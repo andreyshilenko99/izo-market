@@ -163,15 +163,19 @@
             v-for="category in categoriesRes"
             :key="category.id"
           >
-            <h4 class="d-none d-md-block" @click="targetCatId = category.id">
+            <h4 class="d-none d-md-flex" @click="targetCatId = category.id">
               {{ category.name }}
+              <img :src="url + 'images/' + category.image" />
             </h4>
             <a
-              class="d-block d-md-none"
+              class="d-flex d-md-none"
               :href="'/category?id=' + targetCatId"
               style="color: #000"
             >
-              <h4 @click="targetCatId = category.id">{{ category.name }}</h4>
+              <h4 @click="targetCatId = category.id">
+                {{ category.name }}
+                <img :src="url + 'images/' + category.image" />
+              </h4>
             </a>
           </div>
         </div>
@@ -402,6 +406,7 @@ body .primary--text {
           a {
             color: var(--color);
             font-weight: bold;
+            font-size: 17px;
           }
         }
       }
@@ -424,6 +429,7 @@ body .primary--text {
       row-gap: 15px;
       padding-right: 20px;
       overflow: auto;
+      max-width: 300px;
 
       &::-webkit-scrollbar {
         width: 7px; /* ширина всей полосы прокрутки */
@@ -435,6 +441,20 @@ body .primary--text {
       &::-webkit-scrollbar-thumb {
         background-color: #e4e4e4; /* цвет бегунка */
         border-radius: 8px; /* округлось бегунка */
+      }
+
+      .nav__menu--category {
+        h4 {
+          background: #f0f2f1;
+          border-radius: 4px;
+          padding: 20px;
+          width: 100%;
+          flex-wrap: wrap;
+        }
+        img {
+          margin-top: 5px;
+          width: 100px;
+        }
       }
 
       border-right: 2px solid #e2e2e2;
