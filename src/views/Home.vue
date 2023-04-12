@@ -80,7 +80,15 @@ export default {
     items: [],
   }),
   mounted() {
-    this.initItems();
+    this.items = this.categories;
+
+    this.items.forEach((el) => {
+      el.items.forEach((i) => {
+        if (i.image[0]) {
+          i.image = i.image[0].name;
+        }
+      });
+    });
   },
   methods: {
     async initItems() {},

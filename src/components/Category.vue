@@ -154,9 +154,15 @@ export default {
       } else if (this.category_id) {
         res = await api.getItemsByCategory(this.category_id);
       }
-      console.log(res);
+      // console.log(res);
 
       this.sub_cateogrys = res;
+
+      this.sub_cateogrys.forEach((i) => {
+        if (i.image[0]) {
+          i.image = i.image[0].name;
+        }
+      });
     },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
@@ -227,6 +233,12 @@ export default {
 
         if (res) {
           this.sub_cateogrys = res.items;
+
+          this.sub_cateogrys.forEach((i) => {
+            if (i.image[0]) {
+              i.image = i.image[0].name;
+            }
+          });
           this.$store.dispatch("set_title", res.name);
 
           this.breadcrumbs.push({
