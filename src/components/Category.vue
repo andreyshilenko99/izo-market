@@ -51,59 +51,7 @@ export default {
   data: () => ({
     url: process.env.VUE_APP_ROOT_API,
     active: true,
-    barMinValue: 1000,
-    barMaxValue: 90000,
-    maxPrice: 10000,
-    minPrice: 900,
     availability: false,
-    filters: [
-      {
-        id: 1,
-        title: "Категория",
-        filters: [
-          {
-            id: 1,
-            title: "С ПВХ слоем",
-          },
-          {
-            id: 2,
-            title: "Винил с клеевым слоем",
-          },
-          {
-            id: 3,
-            title: "Без клеевого слоя",
-          },
-          {
-            id: 4,
-            title: "Толщиной 0.4 - 0.5 мм",
-          },
-        ],
-        values: [],
-      },
-      {
-        id: 2,
-        title: "Тип",
-        filters: [
-          {
-            id: 1,
-            title: "Без покрытия",
-          },
-          {
-            id: 2,
-            title: "С клеевым слоем",
-          },
-          {
-            id: 3,
-            title: "С матовым ПВХ слоем",
-          },
-          {
-            id: 4,
-            title: "Усиленные",
-          },
-        ],
-        values: [],
-      },
-    ],
     category_id: router.history.current.query.id,
     subcategory_id: router.history.current.query.sub,
     breadcrumbs: [
@@ -133,10 +81,6 @@ export default {
     },
   },
   methods: {
-    UpdateValues(e) {
-      this.barMinValue = e.minValue;
-      this.barMaxValue = e.maxValue;
-    },
     closeFilters() {
       let filters = document.querySelector(".filters");
 
@@ -148,13 +92,12 @@ export default {
       let res;
       if (this.search) {
         res = await api.search(this.search);
-        res = res.result;
       } else if (this.subcategory_id) {
         res = await api.getItemsBySubCategory(this.subcategory_id);
       } else if (this.category_id) {
         res = await api.getItemsByCategory(this.category_id);
       }
-      // console.log(res);
+      console.log(res);
 
       this.sub_cateogrys = res;
 

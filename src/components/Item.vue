@@ -123,16 +123,16 @@
               <button
                 :disabled="disSelcet4"
                 class="btn btn-invert"
-                :active="additionalValue == 'С клеем'"
-                @click="additionalValue = 'С клеем'"
+                :active="additionalValue == 'Есть'"
+                @click="additionalValue = 'Есть'"
               >
                 Да
               </button>
               <button
                 :disabled="disSelcet4"
                 class="btn btn-invert"
-                :active="additionalValue == 'Без клея'"
-                @click="additionalValue = 'Без клея'"
+                :active="additionalValue == 'Нет'"
+                @click="additionalValue = 'Нет'"
               >
                 Нет
               </button>
@@ -143,16 +143,16 @@
               <button
                 :disabled="disSelcet4"
                 class="btn btn-invert"
-                :active="additionalValue == 'Тип A'"
-                @click="additionalValue = 'Тип A'"
+                :active="additionalValue == 'А'"
+                @click="additionalValue = 'А'"
               >
                 Тип A
               </button>
               <button
                 :disabled="disSelcet4"
                 class="btn btn-invert"
-                :active="additionalValue == 'Тип B'"
-                @click="additionalValue = 'Тип B'"
+                :active="additionalValue == 'В'"
+                @click="additionalValue = 'В'"
               >
                 Тип B
               </button>
@@ -342,33 +342,6 @@ export default {
           this.disSelcet3 = false;
           this.disSelcet4 = true;
         }
-
-        if (this.init_length_arr.length == 1) {
-          this.target_length = this.attributes[0].param.find(
-            (el) => el.name == "Длина"
-          ).value;
-          if (this.itemChar.find((el) => el.id == 1)) {
-            let i = this.itemChar.find((el) => el.id == 1);
-            i.name = this.attributes[0].param.find(
-              (el) => el.name == "Длина"
-            ).name;
-            i.value =
-              this.attributes[0].param.find((el) => el.name == "Длина").value +
-              ", " +
-              this.attributes[0].param.find((el) => el.name == "Длина").unit;
-          } else {
-            this.itemChar.push({
-              id: 1,
-              name: this.attributes[0].param.find((el) => el.name == "Длина")
-                .name,
-              value:
-                this.attributes[0].param.find((el) => el.name == "Длина")
-                  .value +
-                ", " +
-                this.attributes[0].param.find((el) => el.name == "Длина").unit,
-            });
-          }
-        }
         if (this.init_wide_arr.length == 1) {
           this.target_wide = this.attributes[0].param.find(
             (el) => el.name == "Ширина"
@@ -392,6 +365,32 @@ export default {
                   .value +
                 ", " +
                 this.attributes[0].param.find((el) => el.name == "Ширина").unit,
+            });
+          }
+        }
+        if (this.init_length_arr.length == 1) {
+          this.target_length = this.attributes[0].param.find(
+            (el) => el.name == "Длина"
+          ).value;
+          if (this.itemChar.find((el) => el.id == 1)) {
+            let i = this.itemChar.find((el) => el.id == 1);
+            i.name = this.attributes[0].param.find(
+              (el) => el.name == "Длина"
+            ).name;
+            i.value =
+              this.attributes[0].param.find((el) => el.name == "Длина").value +
+              ", " +
+              this.attributes[0].param.find((el) => el.name == "Длина").unit;
+          } else {
+            this.itemChar.push({
+              id: 1,
+              name: this.attributes[0].param.find((el) => el.name == "Длина")
+                .name,
+              value:
+                this.attributes[0].param.find((el) => el.name == "Длина")
+                  .value +
+                ", " +
+                this.attributes[0].param.find((el) => el.name == "Длина").unit,
             });
           }
         }
@@ -567,31 +566,43 @@ export default {
         }
       }
       if (change == 4) {
-        item = this.attributes.filter(
-          (el) =>
-            el.param.find((el) => el.name == "Ширина").value ==
-              this.target_wide &&
-            el.param.find((el) => el.name == "Длина").value ==
-              this.target_length &&
-            el.param.find((el) => el.name == "Толщина").value ==
-              this.target_thickness &&
-            el.additional.name == this.additionalValue
+        console.log(this.target_wide);
+        console.log(this.target_length);
+        console.log(this.target_thickness);
+        console.log(this.additionalValue);
+        console.log(
+          this.attributes.find((el) => el.param.find((el) => el.name == "Клей"))
         );
+        if (this.additionalInfoClue)
+          item = this.attributes.filter(
+            (el) =>
+              el.param.find((i) => i.name == "Ширина").value ==
+                this.target_wide &&
+              el.param.find((i) => i.name == "Длина").value ==
+                this.target_length &&
+              el.param.find((i) => i.name == "Толщина").value ==
+                this.target_thickness &&
+              el.param.find((i) => i.name == "Клей").additional ==
+                this.additionalValue
+          );
+        if (this.additionalInfoType)
+          item = this.attributes.filter(
+            (el) =>
+              el.param.find((i) => i.name == "Ширина").value ==
+                this.target_wide &&
+              el.param.find((i) => i.name == "Длина").value ==
+                this.target_length &&
+              el.param.find((i) => i.name == "Толщина").value ==
+                this.target_thickness &&
+              el.param.find((i) => i.name == "Тип").additional ==
+                this.additionalValue
+          );
         this.target_attribute = item[0];
       }
       if (this.target_attribute) this.changeData();
     },
     changeData() {
       this.itemChar = [
-        {
-          id: 1,
-          name: this.target_attribute.param.find((el) => el.name == "Длина")
-            .name,
-          value:
-            this.target_attribute.param.find((el) => el.name == "Длина").value +
-            ", " +
-            this.target_attribute.param.find((el) => el.name == "Длина").unit,
-        },
         {
           id: 2,
           name: this.target_attribute.param.find((el) => el.name == "Ширина")
@@ -601,6 +612,15 @@ export default {
               .value +
             ", " +
             this.target_attribute.param.find((el) => el.name == "Ширина").unit,
+        },
+        {
+          id: 1,
+          name: this.target_attribute.param.find((el) => el.name == "Длина")
+            .name,
+          value:
+            this.target_attribute.param.find((el) => el.name == "Длина").value +
+            ", " +
+            this.target_attribute.param.find((el) => el.name == "Длина").unit,
         },
         {
           id: 3,
@@ -630,31 +650,6 @@ export default {
       this.additionalValue = "";
       this.target_attribute = null;
       this.itemChar = [];
-      if (this.init_length_arr.length == 1) {
-        this.target_length = this.attributes[0].param.find(
-          (el) => el.name == "Длина"
-        ).value;
-        if (this.itemChar.find((el) => el.id == 1)) {
-          let i = this.itemChar.find((el) => el.id == 1);
-          i.name = this.attributes[0].param.find(
-            (el) => el.name == "Длина"
-          ).name;
-          i.value =
-            this.attributes[0].param.find((el) => el.name == "Длина").value +
-            ", " +
-            this.attributes[0].param.find((el) => el.name == "Длина").unit;
-        } else {
-          this.itemChar.push({
-            id: 1,
-            name: this.attributes[0].param.find((el) => el.name == "Длина")
-              .name,
-            value:
-              this.attributes[0].param.find((el) => el.name == "Длина").value +
-              ", " +
-              this.attributes[0].param.find((el) => el.name == "Длина").unit,
-          });
-        }
-      }
       if (this.init_wide_arr.length == 1) {
         this.target_wide = this.attributes[0].param.find(
           (el) => el.name == "Ширина"
@@ -677,6 +672,31 @@ export default {
               this.attributes[0].param.find((el) => el.name == "Ширина").value +
               ", " +
               this.attributes[0].param.find((el) => el.name == "Ширина").unit,
+          });
+        }
+      }
+      if (this.init_length_arr.length == 1) {
+        this.target_length = this.attributes[0].param.find(
+          (el) => el.name == "Длина"
+        ).value;
+        if (this.itemChar.find((el) => el.id == 1)) {
+          let i = this.itemChar.find((el) => el.id == 1);
+          i.name = this.attributes[0].param.find(
+            (el) => el.name == "Длина"
+          ).name;
+          i.value =
+            this.attributes[0].param.find((el) => el.name == "Длина").value +
+            ", " +
+            this.attributes[0].param.find((el) => el.name == "Длина").unit;
+        } else {
+          this.itemChar.push({
+            id: 1,
+            name: this.attributes[0].param.find((el) => el.name == "Длина")
+              .name,
+            value:
+              this.attributes[0].param.find((el) => el.name == "Длина").value +
+              ", " +
+              this.attributes[0].param.find((el) => el.name == "Длина").unit,
           });
         }
       }
@@ -731,7 +751,7 @@ export default {
         this.type_arr.push("Тип B");
       }
 
-      console.log(res.attribute);
+      // console.log(res.attribute);
 
       this.nameLen = res.attribute[0].param.find(
         (el) => el.name == "Длина"

@@ -362,7 +362,7 @@ export default {
       };
       this.backet_items.forEach((i) => {
         data.items.push({
-          [i.attribute.id]: i.count,
+          [String(i.attribute.id)]: i.count,
         });
       });
 

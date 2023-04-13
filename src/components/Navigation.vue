@@ -129,9 +129,10 @@
               >
             </div>
             <div class="nav__main-phone">
-              <a href="tel:+7(812)327-60-60" class="mr-3">
-                +7 (812) 327-60-60</a
-              >
+              <div class="nav_main-phone--div d-flex mr-3">
+                <a href="tel:+7(812)327-60-60"> +7 (812) 327-60-60</a>
+                <a href="tel:+7(495)627-75-88"> +7 (495) 627-75-88</a>
+              </div>
               <button small class="btn pl-5" @click="dialog = true">
                 <img src="../assets/img/phone.svg" class="mr-2" alt="" />
                 <span> Заказать звонок</span>
@@ -278,7 +279,10 @@ body .primary--text {
   color: var(--color) !important;
   caret-color: var(--color) !important;
 }
-
+.nav_main-phone--div {
+  width: 160px;
+  flex-wrap: wrap;
+}
 .nav {
   background: #fff;
   box-shadow: 0 3px 20px rgb(0 5 115 / 8%);
