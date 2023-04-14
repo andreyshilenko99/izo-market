@@ -62,21 +62,7 @@
                     '&atr=' +
                     splitId(item.id)[1]
                   "
-                  >{{
-                    item.title +
-                    " " +
-                    item.attribute.length.value +
-                    " " +
-                    item.attribute.length.unit +
-                    " x " +
-                    item.attribute.wide.value +
-                    " " +
-                    item.attribute.wide.unit +
-                    ", " +
-                    item.attribute.thickness.value +
-                    " " +
-                    item.attribute.thickness.unit
-                  }}</router-link
+                  >{{ superTitle(item) }}</router-link
                 >
               </h4>
               <!-- <button @click="addFavoiteItem(item)" title="Избранное">
@@ -409,6 +395,20 @@ export default {
     },
     countItemPlus(item) {
       this.$store.dispatch("item_plus_count", item);
+    },
+    superTitle(item) {
+      console.log(item);
+      let superTitle = item.title + " ";
+
+      item.attribute.param.forEach((el) => {
+        if (el.value)
+          superTitle +=
+            el.name + " " + el.value + " " + el.unit + ", ";
+        if (el.additional)
+          superTitle += el.name + " - " + String(el.additional).toLowerCase();
+      });
+
+      return superTitle;
     },
   },
   components: {},
