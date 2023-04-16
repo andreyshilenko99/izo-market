@@ -280,7 +280,7 @@ body .primary--text {
   caret-color: var(--color) !important;
 }
 .nav_main-phone--div {
-  width: 160px;
+  width: 170px;
   flex-wrap: wrap;
 }
 .nav {

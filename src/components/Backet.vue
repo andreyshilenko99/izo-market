@@ -402,8 +402,7 @@ export default {
 
       item.attribute.param.forEach((el) => {
         if (el.value)
-          superTitle +=
-            el.name + " " + el.value + " " + el.unit + ", ";
+          superTitle += el.name + " " + el.value + " " + el.unit + ", ";
         if (el.additional)
           superTitle += el.name + " - " + String(el.additional).toLowerCase();
       });
