@@ -285,11 +285,25 @@ export default {
       this.additionalInfoDisabled = true;
       this.additionalValue = "";
 
+      let countFull = 0;
+
       this.hugeArrInit.forEach((el) => {
         if (el.values.length == 1) {
+          countFull++;
           this.changeArr.find((i) => i.name == el.name).value = el.values[0];
         }
       });
+
+      if (countFull == this.hugeArrInit.length) {
+        let fFilter = this.changeArr[0];
+        let atrs = this.attributes.filter(
+          (el) =>
+            el.param.find((i) => i.name == fFilter.name).value == fFilter.value
+        );
+        this.target_attribute = atrs[0];
+        this.changeData();
+        return;
+      }
 
       let index = this.hugeArr.indexOf(
         this.hugeArr.find((el) => el.name == name)
@@ -518,7 +532,21 @@ export default {
       }
 
       this.hugeArr = JSON.parse(JSON.stringify(this.hugeArrInit));
-      this.hugeArr.find((el) => el.values.length > 1).disabled = false;
+      if (this.hugeArr.find((el) => el.values.length > 1)) {
+        this.hugeArr.find((el) => el.values.length > 1).disabled = false;
+      } else {
+        console.log(2);
+        this.hugeArr.forEach((el) => {
+          this.changeArr.push({
+            name: el.name,
+            value: null,
+          });
+        });
+        this.changeParam();
+        this.checkSale();
+
+        return;
+      }
 
       this.hugeArr.forEach((el) => {
         this.changeArr.push({
