@@ -141,7 +141,11 @@
               </div>
 
               <div class="pageItem-variable--backet">
-                <button class="btn flex-grow-1" @click="addItem()">
+                <button
+                  class="btn flex-grow-1"
+                  @click="addItem()"
+                  :disabled="target_attribute == null"
+                >
                   <!-- changeBtn($event); -->
                   <img src="../assets/img/cartW.svg" alt="" class="mr-2" /> В
                   корзину
@@ -280,6 +284,7 @@ export default {
       this.resetData();
       this.additionalInfoDisabled = true;
       this.additionalValue = "";
+
       this.hugeArrInit.forEach((el) => {
         if (el.values.length == 1) {
           this.changeArr.find((i) => i.name == el.name).value = el.values[0];
@@ -290,12 +295,11 @@ export default {
         this.hugeArr.find((el) => el.name == name)
       );
 
-      if (this.lastIndex > index) {
-        for (let i = index + 1; i < this.changeArr.length; i++) {
-          this.changeArr[i].value = null;
-          this.hugeArr[i].disabled = true;
-        }
+      for (let i = index + 1; i < this.changeArr.length; i++) {
+        this.changeArr[i].value = null;
+        this.hugeArr[i].disabled = true;
       }
+
       this.lastIndex = index;
 
       let fFilter = this.changeArr[0];
@@ -310,32 +314,50 @@ export default {
             (el) =>
               el.param.find((i) => i.name == change.name).value == change.value
           );
+
+          for (let i = index + 1; i < this.hugeArr.length; i++) {
+            this.hugeArr[i].disabled = false;
+            this.hugeArr[i].values = [];
+            atrs.forEach((el) => {
+              let atr = el.param.find((e) => e.name == this.hugeArr[i].name);
+              this.hugeArr[i].values.push(atr.value);
+            });
+          }
         }
       });
 
-      if (index + 1 !== this.hugeArr.length) {
-        if (this.hugeArr[index + 1].values.length == 1) {
-          this.hugeArr[index + 2].disabled = false;
-          this.hugeArr[index + 2].values = [];
-          atrs.forEach((el) => {
-            let atr = el.param.find(
-              (i) => i.name == this.hugeArr[index + 2].name
-            );
-            this.hugeArr[index + 2].values.push(atr.value);
-          });
-        } else {
-          this.hugeArr[index + 1].disabled = false;
-          this.hugeArr[index + 1].values = [];
-          atrs.forEach((el) => {
-            let atr = el.param.find(
-              (i) => i.name == this.hugeArr[index + 1].name
-            );
-            this.hugeArr[index + 1].values.push(atr.value);
-          });
+      if (atrs.length == 1) {
+        atrs[0].param.forEach((el) => {
+          if (el.value)
+            this.changeArr.find((i) => i.name == el.name).value = el.value;
+        });
+      } else {
+        if (index + 1 !== this.hugeArr.length) {
+          if (this.hugeArr[index + 1].values.length == 1) {
+            if (this.hugeArr[index + 2]) {
+              this.hugeArr[index + 2].disabled = false;
+              this.hugeArr[index + 2].values = [];
+              atrs.forEach((el) => {
+                let atr = el.param.find(
+                  (i) => i.name == this.hugeArr[index + 2].name
+                );
+                this.hugeArr[index + 2].values.push(atr.value);
+              });
+            }
+          } else {
+            this.hugeArr[index + 1].disabled = false;
+            this.hugeArr[index + 1].values = [];
+            atrs.forEach((el) => {
+              let atr = el.param.find(
+                (i) => i.name == this.hugeArr[index + 1].name
+              );
+              this.hugeArr[index + 1].values.push(atr.value);
+            });
+          }
+          this.hugeArr[index + 1].values = [
+            ...new Set(this.hugeArr[index + 1].values),
+          ];
         }
-        this.hugeArr[index + 1].values = [
-          ...new Set(this.hugeArr[index + 1].values),
-        ];
       }
 
       let fullIs = false;
@@ -384,49 +406,56 @@ export default {
       }
     },
     changeData() {
-      this.itemChar = [
-        {
-          id: 2,
-          name: this.target_attribute.param.find((el) => el.name == "Ширина")
-            .name,
-          value:
-            this.target_attribute.param.find((el) => el.name == "Ширина")
-              .value +
-            ", " +
-            this.target_attribute.param.find((el) => el.name == "Ширина").unit,
-        },
-        {
-          id: 1,
-          name: this.target_attribute.param.find((el) => el.name == "Длина")
-            .name,
-          value:
-            this.target_attribute.param.find((el) => el.name == "Длина").value +
-            ", " +
-            this.target_attribute.param.find((el) => el.name == "Длина").unit,
-        },
-        {
-          id: 3,
-          name: this.target_attribute.param.find((el) => el.name == "Толщина")
-            .name,
-          value:
-            this.target_attribute.param.find((el) => el.name == "Толщина")
-              .value +
-            ", " +
-            this.target_attribute.param.find((el) => el.name == "Толщина").unit,
-        },
-      ];
-      this.sales = [];
-      if (this.target_attribute.offer)
-        this.target_attribute.offer.forEach((el) => {
-          this.sales.push({
-            id: el.id,
-            count: el.offer,
-            price: el.offer_price,
+      if (this.target_attribute) {
+        this.itemChar = [
+          {
+            id: 2,
+            name: this.target_attribute.param.find((el) => el.name == "Ширина")
+              .name,
+            value:
+              this.target_attribute.param.find((el) => el.name == "Ширина")
+                .value +
+              ", " +
+              this.target_attribute.param.find((el) => el.name == "Ширина")
+                .unit,
+          },
+          {
+            id: 1,
+            name: this.target_attribute.param.find((el) => el.name == "Длина")
+              .name,
+            value:
+              this.target_attribute.param.find((el) => el.name == "Длина")
+                .value +
+              ", " +
+              this.target_attribute.param.find((el) => el.name == "Длина").unit,
+          },
+          {
+            id: 3,
+            name: this.target_attribute.param.find((el) => el.name == "Толщина")
+              .name,
+            value:
+              this.target_attribute.param.find((el) => el.name == "Толщина")
+                .value +
+              ", " +
+              this.target_attribute.param.find((el) => el.name == "Толщина")
+                .unit,
+          },
+        ];
+        this.sales = [];
+        if (this.target_attribute.offer)
+          this.target_attribute.offer.forEach((el) => {
+            this.sales.push({
+              id: el.id,
+              count: el.offer,
+              price: el.offer_price,
+            });
           });
-        });
 
-      this.initPrice = this.target_attribute.price;
-      this.checkSale();
+        this.initPrice = this.target_attribute.price;
+        this.checkSale();
+      } else {
+        this.resetData();
+      }
     },
     resetData() {
       this.additionalValue = "";
@@ -488,7 +517,7 @@ export default {
         this.additionalInfoArr = [...new Set(this.additionalInfoArr)];
       }
 
-      this.hugeArr = [...this.hugeArrInit];
+      this.hugeArr = JSON.parse(JSON.stringify(this.hugeArrInit));
       this.hugeArr.find((el) => el.values.length > 1).disabled = false;
 
       this.hugeArr.forEach((el) => {
