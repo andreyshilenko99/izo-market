@@ -86,6 +86,7 @@
               class="nav-search"
               placeholder="Поиск в магазине, наберите минимум 3 символа"
               v-model="search"
+              @keydown="startSearch"
             />
             <i @click="startSearch" class="mdi mdi-magnify nav-search-icon"></i>
           </div>
@@ -227,10 +228,15 @@ export default {
     search: "",
   }),
   methods: {
-    async startSearch() {
+    async startSearch(e) {
       if (this.search.length < 3) return;
-      console.log(this.search);
-      window.location.replace("/category?search=" + this.search);
+      if (e.code) {
+        if (e.code == "Enter") {
+          window.location.replace("/category?search=" + this.search);
+        }
+      } else {
+        window.location.replace("/category?search=" + this.search);
+      }
     },
     startCheck() {
       this.openMenu = true;
@@ -261,6 +267,9 @@ export default {
         phone: this.phone,
       };
       await api.sendCallForm(data);
+
+      this.name = "";
+      this.phone = "";
     },
     async initCategories() {
       this.categoriesRes = await api.getAllCategories();
@@ -425,7 +434,7 @@ body .primary--text {
     display: flex;
     padding: 20px;
     column-gap: 20px;
-    height: 350px;
+    height: 420px;
 
     &-left {
       display: flex;
