@@ -8,18 +8,61 @@
         <v-card-text>
           <h3>Обратный звонок</h3>
           <div class="form">
-            <label for="call-name">Ваше имя <b color="red ">*</b></label>
-            <input id="call-name" type="text" placeholder="Введите имя" />
-            <label for="call-phone">Телефон <b color="red ">*</b></label>
-            <input id="call-phone" type="text" placeholder="Введите имя" />
+            <label for="call-name1">Ваше имя <b color="red ">*</b></label>
+            <input
+              required
+              id="call-name1"
+              type="text"
+              placeholder="Введите имя"
+              v-model="name"
+            />
+            <label for="call-phone1">Телефон <b color="red ">*</b></label>
+            <input
+              required
+              id="call-phone1"
+              type="tel"
+              placeholder="Введите телефон"
+              maxlength="11"
+              @keydown="onlyNumber"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              v-model="phone"
+            />
+            <label for="comment">Комментарий </label>
+            <input
+              id="comment"
+              type="text"
+              placeholder="Комментарий"
+              v-model="comment"
+            />
             <button
+              :disabled="name == '' || phone == ''"
               @click="
+                sendForm();
                 dialog = false;
                 dialog_thanks = true;
               "
               class="btn"
             >
               Отправить
+            </button>
+          </div>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialog_thanks" max-width="560">
+      <v-card class="d-flex call-dialog thanks-dialog">
+        <a @click="dialog_thanks = false" class="dialog-close"
+          ><img src="../assets/img/close.svg" alt=""
+        /></a>
+        <v-card-text>
+          <h3>Спасибо!</h3>
+          <div class="thanks-text">
+            <p>
+              Мы свяжемся с вами в ближайшее время <br />
+              График работы: пн-пт, 9:00 - 18:00
+            </p>
+            <button @click="dialog_thanks = false" class="btn btn-invert">
+              Вернуться к покупкам
             </button>
           </div>
         </v-card-text>
@@ -160,11 +203,37 @@
   </div>
 </template>
 <script>
+import api from "../api";
+
 export default {
   name: "Contacts",
   data: () => ({
     dialog: false,
+    dialog_thanks: false,
+    name: "",
+    phone: "",
+    comment: "",
   }),
+  methods: {
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
+        $event.preventDefault();
+      }
+    },
+    async sendForm() {
+      let data = {
+        name: this.name,
+        phone: this.phone,
+        comment: this.comment,
+      };
+      await api.sendCallForm(data);
+
+      this.name = "";
+      this.phone = "";
+      this.comment = "";
+    },
+  },
   components: {},
   mounted() {
     if (window.location.hash) {
