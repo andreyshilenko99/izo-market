@@ -368,9 +368,15 @@ export default {
               this.hugeArr[index + 1].values.push(atr.value);
             });
           }
-          this.hugeArr[index + 1].values = [
-            ...new Set(this.hugeArr[index + 1].values),
-          ];
+          this.hugeArr.forEach((el) => {
+            el.values = [...new Set(el.values)];
+          });
+
+          for (let i = index + 1; i < this.hugeArr.length; i++) {
+            if(this.hugeArr[i].values.length == 1){
+              this.changeArr[i].value = this.hugeArr[i].values[0]
+            }
+          }
         }
       }
 
@@ -421,40 +427,14 @@ export default {
     },
     changeData() {
       if (this.target_attribute) {
-        this.itemChar = [
-          {
-            id: 2,
-            name: this.target_attribute.param.find((el) => el.name == "Ширина")
-              .name,
-            value:
-              this.target_attribute.param.find((el) => el.name == "Ширина")
-                .value +
-              ", " +
-              this.target_attribute.param.find((el) => el.name == "Ширина")
-                .unit,
-          },
-          {
-            id: 1,
-            name: this.target_attribute.param.find((el) => el.name == "Длина")
-              .name,
-            value:
-              this.target_attribute.param.find((el) => el.name == "Длина")
-                .value +
-              ", " +
-              this.target_attribute.param.find((el) => el.name == "Длина").unit,
-          },
-          {
-            id: 3,
-            name: this.target_attribute.param.find((el) => el.name == "Толщина")
-              .name,
-            value:
-              this.target_attribute.param.find((el) => el.name == "Толщина")
-                .value +
-              ", " +
-              this.target_attribute.param.find((el) => el.name == "Толщина")
-                .unit,
-          },
-        ];
+        this.itemChar = [];
+        this.target_attribute.param.forEach((el) => {
+          if (el.value)
+            this.itemChar.push({
+              name: el.name,
+              value: el.value + " " + el.unit,
+            });
+        });
         this.sales = [];
         if (this.target_attribute.offer)
           this.target_attribute.offer.forEach((el) => {
@@ -535,7 +515,6 @@ export default {
       if (this.hugeArr.find((el) => el.values.length > 1)) {
         this.hugeArr.find((el) => el.values.length > 1).disabled = false;
       } else {
-        console.log(2);
         this.hugeArr.forEach((el) => {
           this.changeArr.push({
             name: el.name,
