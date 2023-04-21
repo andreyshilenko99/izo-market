@@ -1,6 +1,6 @@
 <template>
   <div class="contacts">
-    <h1>Контакты</h1>
+    <h1 style="color: #fff; background: var(--color)">Контакты</h1>
     <div class="contacts-item contacts_spb">
       <h3>
         Санкт-Петербург
@@ -295,7 +295,9 @@ export default {
 .about_page {
   h1 {
     border-bottom: 2px solid rgba(0, 0, 0, 0.12);
-    padding-bottom: 15px;
+    padding: 5px 0;
+    padding-left: 5px;
+    margin-bottom: 15px;
   }
 
   .contacts-item {
