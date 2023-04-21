@@ -70,7 +70,7 @@
     </v-dialog>
 
     <div class="about" id="about">
-      <h2>О нас</h2>
+      <h1 style="color: #fff; background: var(--color)">О нас</h1>
       <div class="about_main">
         <div class="about_main-left">
           <p>
