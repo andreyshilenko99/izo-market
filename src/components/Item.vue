@@ -300,6 +300,10 @@ export default {
           (el) =>
             el.param.find((i) => i.name == fFilter.name).value == fFilter.value
         );
+        if (atrs.length > 1) {
+          this.additionalInfoDisabled = false;
+          return;
+        }
         this.target_attribute = atrs[0];
         this.changeData();
         return;
@@ -373,8 +377,8 @@ export default {
           });
 
           for (let i = index + 1; i < this.hugeArr.length; i++) {
-            if(this.hugeArr[i].values.length == 1){
-              this.changeArr[i].value = this.hugeArr[i].values[0]
+            if (this.hugeArr[i].values.length == 1) {
+              this.changeArr[i].value = this.hugeArr[i].values[0];
             }
           }
         }
