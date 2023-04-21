@@ -1,6 +1,15 @@
 <template>
   <div class="delivery">
-    <h1>Доставка</h1>
+    <h1
+      style="
+        color: #fff;
+        background: var(--color);
+        padding: 5px 0;
+        padding-left: 5px;
+      "
+    >
+      Доставка
+    </h1>
 
     <h5 class="delivery_mainInfo">
       Время обработки заказов: <br />
