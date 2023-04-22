@@ -397,16 +397,17 @@ export default {
       this.$store.dispatch("item_plus_count", item);
     },
     superTitle(item) {
-      console.log(item);
+      // console.log(item);
       let superTitle = item.title + " ";
 
       item.attribute.param.forEach((el) => {
         if (el.value)
           superTitle += el.name + " " + el.value + " " + el.unit + ", ";
         if (el.additional)
-          superTitle += el.name + " - " + String(el.additional).toLowerCase();
+          superTitle +=
+            el.name + " - " + String(el.additional).toLowerCase() + ", ";
       });
-
+      superTitle = superTitle.slice(0, -2);
       return superTitle;
     },
   },
