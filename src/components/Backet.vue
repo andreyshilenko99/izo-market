@@ -272,11 +272,15 @@
 
           <h3>Итого</h3>
           <b class="backet_total-value backet_total-price"
-            >{{ prettify(backetTotalPrice()) }} ₽</b
+            >{{ prettify(backetTotalPrice()) }}<sup>*</sup> ₽</b
           >
           <button class="btn" @click="sendForm" :disabled="!dataIsFull">
             Оформить заказ
           </button>
+          <span class="backet-dopInfo"
+            >* возможно изменение цены в зависимости от курса, корректную цену
+            на момент заказа сообщит менеджер</span
+          >
           <span class="backet_total-main--hint">
             Нажимая на кнопку, вы даёте согласие на обработку персональных
             данных и соглашаетесь с <a href=""> политикой конфиденциальности</a>
@@ -418,6 +422,10 @@ export default {
 };
 </script>
 <style lang="scss">
+.backet-dopInfo {
+  font-size: 10px;
+  font-style: italic;
+}
 .backet {
   h1 {
     display: flex;
