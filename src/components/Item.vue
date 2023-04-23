@@ -226,7 +226,17 @@ export default {
       this.checkSale();
     },
     additionalValue() {
-      this.setAdditional();
+      // this.setAdditional();
+      if (this.hugeArr.find((el) => el.values.length > 1)) {
+        this.hugeArr.find((el) => el.values.length > 1).disabled = false;
+        this.changeArr.forEach((el) => {
+          el.value = null;
+        });
+        this.resetData();
+      } else {
+        this.setAdditional();
+        return;
+      }
     },
   },
   data: () => ({
@@ -280,14 +290,14 @@ export default {
     hugeArrInit: [],
     changeArr: [],
     lastIndex: null,
-    additionalInfoDisabled: true,
+    additionalInfoDisabled: false,
     additionalInfoName: "",
   }),
   methods: {
     changeParam(name) {
       this.resetData();
-      this.additionalInfoDisabled = true;
-      this.additionalValue = "";
+      // this.additionalInfoDisabled = true;
+      // this.additionalValue = "";
 
       let countFull = 0;
 
@@ -461,10 +471,14 @@ export default {
     },
     resetData() {
       if (this.item_id == 1) {
-        this.hugeArr.find((el) => el.name == "Длина").values =
-          this.hugeArr.find((el) => el.name == "Длина").values[0];
+        if (this.hugeArr.find((el) => el.name == "Длина").values[0])
+          this.hugeArr.find((el) => el.name == "Длина").values =
+            this.hugeArr.find((el) => el.name == "Длина").values[0];
+        else
+          this.hugeArr.find((el) => el.name == "Длина").values =
+            this.hugeArr.find((el) => el.name == "Длина").values;
       }
-      this.additionalValue = "";
+      // this.additionalValue = "";
       this.target_attribute = null;
       this.itemChar = [];
       this.hugeArrInit.forEach((el) => {
@@ -525,7 +539,9 @@ export default {
 
       this.hugeArr = JSON.parse(JSON.stringify(this.hugeArrInit));
       if (this.hugeArr.find((el) => el.values.length > 1)) {
-        this.hugeArr.find((el) => el.values.length > 1).disabled = false;
+        if (!this.additionalInfo) {
+          this.hugeArr.find((el) => el.values.length > 1).disabled = false;
+        }
       } else {
         this.hugeArr.forEach((el) => {
           this.changeArr.push({
