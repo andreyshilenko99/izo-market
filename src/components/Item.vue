@@ -82,19 +82,6 @@
             <span v-else>Отсутсвует</span>
           </div>
           <div class="pageItem-variable">
-            <v-select
-              style="width: 100%"
-              v-for="elem in hugeArr.filter((el) => el.values.length > 1)"
-              :key="elem.name"
-              :label="elem.name + ' (' + elem.unit + ')'"
-              outlined
-              :items="elem.values"
-              v-model="changeArr.find((el) => el.name == elem.name).value"
-              dense
-              :disabled="elem.disabled"
-              @change="changeParam(elem.name)"
-            />
-
             <h6 v-if="additionalInfo" style="width: 100%">
               {{ additionalInfoName }}
             </h6>
@@ -116,6 +103,18 @@
                 {{ additionalInfoArr[1] }}
               </button>
             </div>
+            <v-select
+              style="width: 100%"
+              v-for="elem in hugeArr.filter((el) => el.values.length > 1)"
+              :key="elem.name"
+              :label="elem.name + ' (' + elem.unit + ')'"
+              outlined
+              :items="elem.values"
+              v-model="changeArr.find((el) => el.name == elem.name).value"
+              dense
+              :disabled="elem.disabled"
+              @change="changeParam(elem.name)"
+            />
 
             <div class="pageItem-variable--count">
               <div class="item-count--wrapper">
@@ -133,9 +132,10 @@
                 >
               </div>
 
-              <div class="pageItem-variable--price">
+              <div class="pageItem-variable--price" v-if="target_attribute">
                 <h2>
-                  <span>Итого </span> <b>{{ prettify(totalPrice) }}</b> ₽
+                  <span>Итого </span>
+                  <b>{{ prettify(totalPrice) }}<sup>*</sup> </b> ₽
                 </h2>
                 <h3>цена за {{ count }} шт * {{ price }} руб.</h3>
               </div>
@@ -150,6 +150,10 @@
                   <img src="../assets/img/cartW.svg" alt="" class="mr-2" /> В
                   корзину
                 </button>
+                <span class="backet-dopInfo mt-1"
+                  >* возможно изменение цены в зависимости от курса, корректную
+                  цену на момент заказа сообщит менеджер</span
+                >
 
                 <div class="pageItem-variable--salePrice">
                   <ul class="item-bottom-price">
@@ -399,7 +403,7 @@ export default {
           this.target_attribute = atrs[0];
           this.changeData();
         } else {
-          this.additionalInfoDisabled = false;
+          this.setAdditional();
         }
       }
     },
@@ -456,6 +460,10 @@ export default {
       }
     },
     resetData() {
+      if (this.item_id == 1) {
+        this.hugeArr.find((el) => el.name == "Длина").values =
+          this.hugeArr.find((el) => el.name == "Длина").values[0];
+      }
       this.additionalValue = "";
       this.target_attribute = null;
       this.itemChar = [];
@@ -854,6 +862,7 @@ export default {
               border: 2px solid #e4e4e4;
               border-radius: 4px;
               height: 50px;
+              margin-bottom: 32px;
 
               input {
                 text-align: center;
