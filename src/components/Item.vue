@@ -416,6 +416,14 @@ export default {
           this.setAdditional();
         }
       }
+      if (this.item_id == 9) {
+        if (this.hugeArr.find((el) => el.name == "Втулка").values[0])
+          this.hugeArr.find((el) => el.name == "Втулка").values =
+            this.hugeArr.find((el) => el.name == "Втулка").values[0];
+        else
+          this.hugeArr.find((el) => el.name == "Втулка").values =
+            this.hugeArr.find((el) => el.name == "Втулка").values;
+      }
     },
     setAdditional() {
       if (this.additionalValue) {
@@ -477,6 +485,14 @@ export default {
         else
           this.hugeArr.find((el) => el.name == "Длина").values =
             this.hugeArr.find((el) => el.name == "Длина").values;
+      }
+      if (this.item_id == 9) {
+        if (this.hugeArr.find((el) => el.name == "Втулка").values[0])
+          this.hugeArr.find((el) => el.name == "Втулка").values =
+            this.hugeArr.find((el) => el.name == "Втулка").values[0];
+        else
+          this.hugeArr.find((el) => el.name == "Втулка").values =
+            this.hugeArr.find((el) => el.name == "Втулка").values;
       }
       // this.additionalValue = "";
       this.target_attribute = null;
