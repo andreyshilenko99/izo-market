@@ -72,4 +72,7 @@ export default {
   async search(data) {
     return await this.execute("GET", "/search/?query=" + data);
   },
+  async getBanners() {
+    return await this.execute("GET", "/banners");
+  },
 };

@@ -4,8 +4,8 @@
       <v-carousel height="400" hide-delimiter-background show-arrows-on-hover>
         <v-carousel-item v-for="banner in banners" :key="banner.id">
           <v-sheet height="100%" class="banner">
-            <a :href="banner.link">
-              <img :src="banner.img" alt="" />
+            <a :href="banner.banner_file">
+              <img :src="banner.banner_image" alt="" />
             </a>
           </v-sheet>
         </v-carousel-item>
@@ -56,6 +56,7 @@
 
 <script>
 import { mapGetters } from "vuex";
+import api from "../api";
 
 export default {
   name: "Home",
@@ -80,6 +81,7 @@ export default {
     items: [],
   }),
   mounted() {
+    this.initItems();
     this.items = this.categories;
 
     this.items.forEach((el) => {
@@ -91,7 +93,13 @@ export default {
     });
   },
   methods: {
-    async initItems() {},
+    async initItems() {
+      let answer = await api.getBanners();
+
+      if (answer) {
+        this.banners = answer;
+      }
+    },
     checkSale(item) {
       let breakFor = false;
       item.sale_price = item.price;
