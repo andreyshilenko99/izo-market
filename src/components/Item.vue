@@ -1,5 +1,29 @@
 <template>
   <div class="pageItem">
+    <v-dialog v-model="dialog_imgs" max-width="560">
+      <v-card class="d-flex call-dialog thanks-dialog images-dialog">
+        <a @click="dialog_imgs = false" class="dialog-close"
+          ><img src="../assets/img/close.svg" alt=""
+        /></a>
+        <v-card-text>
+          <img
+            @click="prevImg"
+            class="leftArrow"
+            src="@/assets/img/leftArrow.svg"
+          />
+          <img
+            style="width: 100%; height: 100%"
+            :src="url + 'images/' + targetImage"
+          />
+          <img
+            @click="nextImg"
+            class="rightArrow"
+            src="@/assets/img/leftArrow.svg"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
     <div class="breadcrumbs">
       <v-breadcrumbs :items="breadcrumbs"></v-breadcrumbs>
     </div>
@@ -38,7 +62,11 @@
       <div class="pageItem-left">
         <div class="pageItem-photos">
           <div class="pageItem-mainPhoto">
-            <img :src="url + 'images/' + targetImage" alt="" />
+            <img
+              @click="dialog_imgs = true"
+              :src="url + 'images/' + targetImage"
+              alt=""
+            />
           </div>
           <div class="pageItem-galery">
             <div
@@ -292,6 +320,7 @@ export default {
     lastIndex: null,
     additionalInfoDisabled: false,
     additionalInfoName: "",
+    dialog_imgs: false,
   }),
   methods: {
     changeParam(name) {
@@ -671,6 +700,22 @@ export default {
       this.$store.dispatch("toogle_favorites_item", item);
       item.favorites = !item.favorites;
     },
+    nextImg() {
+      let img = this.images.find((item) => item.name == this.targetImage);
+      let index = this.images.indexOf(img);
+
+      if (this.images[index + 1] !== undefined)
+        this.targetImage = this.images[index + 1].name;
+      else this.targetImage = this.images[0].name;
+    },
+    prevImg() {
+      let img = this.images.find((item) => item.name == this.targetImage);
+      let index = this.images.indexOf(img);
+
+      if (this.images[index - 1] !== undefined)
+        this.targetImage = this.images[index - 1].name;
+      else this.targetImage = this.images[this.images.length - 1].name;
+    },
   },
   mounted() {
     this.initItem();
@@ -679,6 +724,25 @@ export default {
 };
 </script>
 <style lang="scss">
+.images-dialog {
+  position: relative;
+  .rightArrow,
+  .leftArrow {
+    position: absolute;
+    width: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+  .leftArrow {
+    left: 5px;
+    transform: translateY(-50%) rotate(180deg);
+  }
+  .rightArrow {
+    right: 5px;
+  }
+}
+
 .pageItem {
   .v-hl-container {
     padding-left: 7px !important;
