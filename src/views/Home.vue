@@ -4,8 +4,8 @@
       <v-carousel height="400" hide-delimiter-background show-arrows-on-hover>
         <v-carousel-item v-for="banner in banners" :key="banner.id">
           <v-sheet height="100%" class="banner">
-            <a :href="banner.banner_file">
-              <img :src="banner.banner_image" alt="" />
+            <a target="_blank" download :href="url + 'images/' + banner.banner_file">
+              <img :src="url + 'images/' + banner.banner_image" alt="" />
             </a>
           </v-sheet>
         </v-carousel-item>
@@ -66,18 +66,7 @@ export default {
   },
   data: () => ({
     url: process.env.VUE_APP_ROOT_API,
-    banners: [
-      {
-        id: 1,
-        img: require("@/assets/img/banner1.jpg"),
-        link: "/",
-      },
-      {
-        id: 2,
-        img: require("@/assets/img/banner2.png"),
-        link: "/",
-      },
-    ],
+    banners: [],
     items: [],
   }),
   mounted() {
@@ -98,6 +87,13 @@ export default {
 
       if (answer) {
         this.banners = answer;
+
+        this.banners.forEach((el) => {
+            if (el.banner_image == null) {
+              let index = this.banners.indexOf(el);
+              this.banners.splice(index, index)
+            }
+        });
       }
     },
     checkSale(item) {
