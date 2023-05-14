@@ -68,9 +68,9 @@
           <ul class="footer__footer footer_links">
             <li class="footer__nav-item">
               <img src="../assets/img/phoneFooter.svg" alt="" />
-              <a style="font-weight: bold" href="tel:+7(812)327-60-60">
-                +7 (812) 327-60-60</a
-              >
+              <a style="font-weight: bold" href="tel:+7(931)397-03-79">
+               +7 (931)397-03-79</a
+               >
             </li>
             <li class="footer__nav-item">
               <img src="../assets/img/email.svg" alt="" />info@izoprint.ru
@@ -195,8 +195,7 @@
           >Контакты</a
         >
         <div class="mobile_menu-phone">
-          <a href="tel:+7(812)327-60-60"> +7 (812) 327-60-60</a>
-          <a href="tel:+7(495)627-75-88"> +7 (495) 627-75-88</a>
+          <a href="tel:+7(931)397-03-79"> +7 (931)397-03-79</a>
 
           <button small class="btn" @click="dialog = true">
             <img src="../assets/img/phone.svg" class="mr-2" alt="" />
