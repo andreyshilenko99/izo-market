@@ -131,8 +131,7 @@
             </div>
             <div class="nav__main-phone">
               <div class="nav_main-phone--div d-flex mr-3">
-                <a href="tel:+7(812)327-60-60"> +7 (812) 327-60-60</a>
-                <a href="tel:+7(495)627-75-88"> +7 (495) 627-75-88</a>
+                <a href="tel:+7(931)397-03-79"> +7 (931)397-03-79</a>
               </div>
               <button small class="btn pl-5" @click="dialog = true">
                 <img src="../assets/img/phone.svg" class="mr-2" alt="" />
