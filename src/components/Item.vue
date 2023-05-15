@@ -1,6 +1,6 @@
 <template>
   <div class="pageItem">
-    <v-dialog v-model="dialog_imgs" max-width="560">
+    <v-dialog v-model="dialog_imgs" max-width="700">
       <v-card class="d-flex call-dialog thanks-dialog images-dialog">
         <a @click="dialog_imgs = false" class="dialog-close"
           ><img src="../assets/img/close.svg" alt=""
