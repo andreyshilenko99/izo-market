@@ -90,22 +90,22 @@
           <h3 class="footer-title">Каталог</h3>
           <ul class="footer__nav">
             <li class="footer__nav-item">
-              <a href="/item?id=2">Магнитный винил</a>
+              <a href="/item?id=1">Магнитный винил</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/item?id=6">Магнитный винил с ПВХ</a>
+              <a href="/item?id=5">Магнитный винил с ПВХ</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/item?id=5">Ферропленка</a>
+              <a href="/item?id=4">Ферропленка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/item?id=8">Матовая пленка</a>
+              <a href="/item?id=7">Матовая пленка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/item?id=7">Глянцевая пленка</a>
+              <a href="/item?id=6">Глянцевая пленка</a>
             </li>
             <li class="footer__nav-item">
-              <a href="/item?id=9">Soft-Touch пленка</a>
+              <a href="/item?id=8">Soft-Touch пленка</a>
             </li>
           </ul>
         </v-col>
