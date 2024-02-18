@@ -4,7 +4,11 @@
       <v-carousel height="400" hide-delimiter-background show-arrows-on-hover>
         <v-carousel-item v-for="banner in banners" :key="banner.id">
           <v-sheet height="100%" class="banner">
-            <a target="_blank" download :href="url + 'images/' + banner.banner_file">
+            <a
+              target="_blank"
+              download
+              :href="url + 'images/' + banner.banner_file"
+            >
               <img :src="url + 'images/' + banner.banner_image" alt="" />
             </a>
           </v-sheet>
@@ -34,22 +38,9 @@
     </div>
     <div class="home_about mt-15">
       <h3 class="mb-4">
-        «IZO Маркет» — интернет-магазин материалов и оборудования для полиграфии
-        в Санкт-Петербурге, Москве и Екатеринбурге
+        {{ homeInfo.title }}
       </h3>
-      <p>
-        В нашем магазине в СПб, Москве и Екатеринбурге можно выбрать и недорого
-        купить магнитный винил, ферропленку, магнитное железо, магнитную ленту,
-        а также пленки для ламинации. Сделайте покупку на сайте и с вами
-        свяжется наш специалист, чтобы обсудить все детали. <br />
-        <br />
-        Заказы в СПб принимаются по телефону отдела продаж +7 (812) 327-60-60.
-        <br />
-        Заказы в Москве принимаются по телефону отдела продаж +7 (495)
-        627-75-88. <br />
-        Заказы в Екатеринбурге принимаются по телефону отдела продаж +7 (343)
-        219-87-20.
-      </p>
+      <p v-html="homeInfo.description"></p>
     </div>
   </section>
 </template>
@@ -68,6 +59,23 @@ export default {
     url: process.env.VUE_APP_ROOT_API,
     banners: [],
     items: [],
+    homeInfo: {
+      title:
+        "«IZO Маркет» — интернет-магазин материалов и оборудования для полиграфии в Санкт-Петербурге, Москве и Екатеринбурге",
+      description: `В нашем магазине в СПб, Москве и Екатеринбурге можно выбрать и недорого
+        купить магнитный винил, ферропленку, магнитное железо, магнитную ленту,
+        а также пленки для ламинации. Сделайте покупку на сайте и с вами
+        свяжется наш специалист, чтобы обсудить все детали. 
+        <br />
+        <br />
+        Заказы в СПб принимаются по телефону отдела продаж +7 (812) 327-60-60.
+        <br />
+        Заказы в Москве принимаются по телефону отдела продаж +7 (495)
+        627-75-88.
+        <br />
+        Заказы в Екатеринбурге принимаются по телефону отдела продаж +7 (343)
+        219-87-20.`,
+    },
   }),
   mounted() {
     this.initItems();
@@ -82,6 +90,9 @@ export default {
     });
   },
   methods: {
+    async initInfo() {
+      //
+    },
     async initItems() {
       let answer = await api.getBanners();
 
@@ -89,10 +100,10 @@ export default {
         this.banners = answer;
 
         this.banners.forEach((el) => {
-            if (el.banner_image == null) {
-              let index = this.banners.indexOf(el);
-              this.banners.splice(index, index)
-            }
+          if (el.banner_image == null) {
+            let index = this.banners.indexOf(el);
+            this.banners.splice(index, index);
+          }
         });
       }
     },

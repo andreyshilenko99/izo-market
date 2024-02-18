@@ -5,26 +5,27 @@
       <h3>
         Санкт-Петербург
         <span
-          ><img src="../assets/img/phoneFooter.svg" alt="" /> +7 (812)
-          327-60-60</span
-        >
+          ><img src="../assets/img/phoneFooter.svg" alt="" />
+          {{ contactInfo.spbInfo.mainPhone }}
+        </span>
       </h3>
       <div class="contacts-item-main">
         <div class="contacts-item--left">
           <div class="contacts-item_main">
-            <h3>Офис продаж</h3>
+            <h3>{{ contactInfo.spbInfo.storage1.name }}</h3>
             <div class="contacts-item--info">
               <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />199397, г.
-                Санкт-Петербург, ул. Кораблестроителей, д. 32 кор. 1, лит. А,
-                пом. 39Н
+                <img src="../assets/img/mark.svg" alt="" />{{
+                  contactInfo.spbInfo.storage1.address
+                }}
               </h5>
               <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (812)
-                327-60-60
+                <img src="../assets/img/phoneFooter.svg" alt="" />
+                {{ contactInfo.spbInfo.storage1.phone }}
               </h5>
               <h5>
-                <img src="../assets/img/email.svg" alt="" /> sklad@izoprint.ru
+                <img src="../assets/img/email.svg" alt="" />
+                {{ contactInfo.spbInfo.storage1.email }}
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
@@ -46,18 +47,20 @@
         </div>
         <div class="contacts-item--right">
           <div class="contacts-item_main">
-            <h3>Склад</h3>
+            <h3>{{ contactInfo.spbInfo.storage2.name }}</h3>
             <div class="contacts-item--info">
               <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />199397, г.
-                Санкт-Петербург, ул. Салова, д. 35, лит. Б
+                <img src="../assets/img/mark.svg" alt="" />{{
+                  contactInfo.spbInfo.storage2.address
+                }}
               </h5>
               <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (921)
-                928-33-76
+                <img src="../assets/img/phoneFooter.svg" alt="" />
+                {{ contactInfo.spbInfo.storage2.phone }}
               </h5>
               <h5>
-                <img src="../assets/img/email.svg" alt="" /> sklad@izoprint.ru
+                <img src="../assets/img/email.svg" alt="" />
+                {{ contactInfo.spbInfo.storage2.email }}
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
@@ -83,27 +86,27 @@
       <h3>
         Москва
         <span
-          ><img src="../assets/img/phoneFooter.svg" alt="" /> +7 (495)
-          627-75-88</span
-        >
+          ><img src="../assets/img/phoneFooter.svg" alt="" />
+          {{ contactInfo.mskInfo.mainPhone }}
+        </span>
       </h3>
       <div class="contacts-item-main">
         <div class="contacts-item--left">
           <div class="contacts-item_main">
-            <h3>Склад 1</h3>
+            <h3>{{ contactInfo.mskInfo.storage1.name }}</h3>
             <div class="contacts-item--info">
               <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />141150, Московская
-                область, Щелковский район, г. Лосино-Петровский, ул. Дачная, дом
-                2, стр 1
+                <img src="../assets/img/mark.svg" alt="" />{{
+                  contactInfo.mskInfo.storage1.address
+                }}
               </h5>
               <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (495)
-                526-33-37
+                <img src="../assets/img/phoneFooter.svg" alt="" />
+                {{ contactInfo.mskInfo.storage1.phone }}
               </h5>
               <h5>
                 <img src="../assets/img/email.svg" alt="" />
-                izoprint@izoprint.ru
+                {{ contactInfo.mskInfo.storage1.email }}
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
@@ -125,19 +128,20 @@
         </div>
         <div class="contacts-item--right">
           <div class="contacts-item_main">
-            <h3>Склад 2</h3>
+            <h3>{{ contactInfo.mskInfo.storage2.name }}</h3>
             <div class="contacts-item--info">
               <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />107497, город Москва,
-                2-й Иртышский пр., д.4, с.1А
+                <img src="../assets/img/mark.svg" alt="" />{{
+                  contactInfo.mskInfo.storage2.address
+                }}
               </h5>
               <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (495)
-                526-33-37
+                <img src="../assets/img/phoneFooter.svg" alt="" />
+                {{ contactInfo.mskInfo.storage2.phone }}
               </h5>
               <h5>
                 <img src="../assets/img/email.svg" alt="" />
-                izoprint@izoprint.ru
+                {{ contactInfo.mskInfo.storage2.email }}
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
@@ -163,26 +167,27 @@
       <h3>
         Екатеринбург
         <span
-          ><img src="../assets/img/phoneFooter.svg" alt="" /> +7 (343)
-          219-87-20</span
-        >
+          ><img src="../assets/img/phoneFooter.svg" alt="" />
+          {{ contactInfo.ekbInfo.mainPhone }}
+        </span>
       </h3>
       <div class="contacts-item-main">
         <div class="contacts-item--left">
           <div class="contacts-item_main">
-            <h3>Офис продаж</h3>
+            <h3>{{ contactInfo.ekbInfo.storage1.name }}</h3>
             <div class="contacts-item--info">
               <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />620142, г.
-                Екатеринбург, ул.Фрунзе 35 "А", (территория ОАО "СИЗ")
+                <img src="../assets/img/mark.svg" alt="" />{{
+                  contactInfo.ekbInfo.storage1.address
+                }}
               </h5>
               <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (343)
-                219-87-20
+                <img src="../assets/img/phoneFooter.svg" alt="" />
+                {{ contactInfo.ekbInfo.storage1.phone }}
               </h5>
               <h5>
                 <img src="../assets/img/email.svg" alt="" />
-                ekb@izoprint.ru
+                {{ contactInfo.ekbInfo.storage1.email }}
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
@@ -201,20 +206,20 @@
         </div>
         <div class="contacts-item--right">
           <div class="contacts-item_main">
-            <h3>Склад</h3>
+            <h3>{{ contactInfo.ekbInfo.storage2.name }}</h3>
             <div class="contacts-item--info">
               <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />620017 г.
-                Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон
-                Эльмаш
+                <img src="../assets/img/mark.svg" alt="" />{{
+                  contactInfo.ekbInfo.storage2.address
+                }}
               </h5>
               <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" /> +7 (343)
-                219-87-20
+                <img src="../assets/img/phoneFooter.svg" alt="" />
+                {{ contactInfo.ekbInfo.storage2.phone }}
               </h5>
               <h5>
                 <img src="../assets/img/email.svg" alt="" />
-                izoprint@izoprint.ru
+                {{ contactInfo.ekbInfo.storage2.email }}
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
@@ -240,36 +245,23 @@
       <h5 class="ml-3">Москва и Санкт-Петербург</h5>
 
       <ul class="managers-list">
-        <li class="managers-item">
-          <h6>Лобынько Роман - +7 (931) 397-02-11</h6>
-          <h6>E-mail: spb5@izoprint.ru</h6>
-        </li>
-        <li class="managers-item">
-          <h6>Журавлева Ирина - +7 (931) 398-21-46</h6>
-          <h6>
-            ICQ: 622-674-875 <br />
-            E-mail: manager1@izoprint.ru
-          </h6>
-        </li>
-        <li class="managers-item">
-          <h6>Копейкина Ольга - +7 (931) 397-04-62</h6>
-          <h6>E-mail: manager2@izoprint.ru</h6>
-        </li>
-        <li class="managers-item">
-          <h6>Хурсина София - +7 (931) 398-21-25</h6>
-          <h6>E-mail: manager3@izoprint.ru</h6>
+        <li
+          class="managers-item"
+          v-for="item in sales.mskAndSpb"
+          :key="item.name"
+        >
+          <h6>{{ item.name }} - {{ item.phone }}</h6>
+          <h6>E-mail: {{ item.email }}</h6>
+          <h6 v-if="item.additional">{{ item.additional }}</h6>
         </li>
       </ul>
       <h5 class="ml-3">Екатеринбург</h5>
 
       <ul class="managers-list ecb">
-        <li class="managers-item">
-          <h6>Шихалева Татьяна - +7 (931) 101-87-55</h6>
-          <h6>E-mail: ekb3@izoprint.ru</h6>
-        </li>
-        <li class="managers-item">
-          <h6>Клюс Татьяна - +7 (931) 101-75-26</h6>
-          <h6>E-mail: ekb@izoprint.ru</h6>
+        <li class="managers-item" v-for="item in sales.ekb" :key="item.name">
+          <h6>{{ item.name }} - {{ item.phone }}</h6>
+          <h6>E-mail: {{ item.email }}</h6>
+          <h6 v-if="item.additional">{{ item.additional }}</h6>
         </li>
       </ul>
     </div>
@@ -281,6 +273,93 @@ export default {
   name: "Contacts",
   data: () => ({
     dialog: false,
+    contactInfo: {
+      spbInfo: {
+        storage1: {
+          name: "Офис продаж",
+          address:
+            "199397, г. Санкт-Петербург, ул. Кораблестроителей, д. 32 кор. 1, лит. А, пом. 39Н",
+          phone: "+7 (812) 327-60-60",
+          email: "sklad@izoprint.ru",
+        },
+        storage2: {
+          name: "Склад",
+          address: "199397, г. Санкт-Петербург, ул. Салова, д. 35, лит. Б",
+          phone: "+7 (921) 928-33-76",
+          email: "sklad@izoprint.ru",
+        },
+        mainPhone: "+7 (812) 327-60-60",
+      },
+      mskInfo: {
+        storage1: {
+          name: "Склад 1",
+          address:
+            "141150, Московская область, Щелковский район, г. Лосино-Петровский, ул. Дачная, дом 2, стр 1",
+          phone: "+7 (495) 526-33-37",
+          email: "izoprint@izoprint.ru",
+        },
+        storage2: {
+          name: "Склад 2",
+          address: "107497, город Москва, 2-й Иртышский пр., д.4, с.1А",
+          phone: "+7 (495) 526-33-37",
+          email: "izoprint@izoprint.ru",
+        },
+        mainPhone: "+7 (495) 627-75-88",
+      },
+      ekbInfo: {
+        storage1: {
+          name: "Офис продаж",
+          address:
+            '620142, г. Екатеринбург, ул.Фрунзе 35 "А", (территория ОАО "СИЗ")',
+          phone: "+7 (343) 219-87-20",
+          email: "ekb@izoprint.ru",
+        },
+        storage2: {
+          name: "Склад",
+          address:
+            "620017 г. Екатеринбург, улица Фронтовых Бригад, 13 лит. З микрорайон Эльмаш",
+          phone: "+7 (343) 219-87-20",
+          email: "izoprint@izoprint.ru",
+        },
+        mainPhone: "+7 (343) 219-87-20",
+      },
+    },
+    sales: {
+      mskAndSpb: [
+        {
+          name: "Лобынько Роман",
+          phone: "+7 (931) 397-02-11",
+          email: "spb5@izoprint.ru",
+          additional: "",
+        },
+        {
+          name: "Журавлева Ирина",
+          phone: "+7 (931) 398-21-46",
+          email: "manager1@izoprint.ru",
+          additional: "ICQ: 622-674-875",
+        },
+        {
+          name: "Копейкина Ольга",
+          phone: "+7 (931) 397-04-62",
+          email: "manager2@izoprint.ru",
+          additional: "",
+        },
+      ],
+      ekb: [
+        {
+          name: "Шихалева Татьяна",
+          phone: "+7 (931) 101-87-55",
+          email: "ekb3@izoprint.ru",
+          additional: "",
+        },
+        {
+          name: "Клюс Татьяна",
+          phone: "+7 (931) 101-75-26",
+          email: "ekb@izoprint.ru",
+          additional: "",
+        },
+      ],
+    },
   }),
   components: {},
   mounted() {
@@ -366,6 +445,7 @@ export default {
       column-gap: 30px;
 
       .about_main-left {
+        flex-basis: 50%;
         img {
           width: 60px;
           height: 60px;
@@ -380,6 +460,7 @@ export default {
       }
 
       .about_main-right {
+        flex-basis: 50%;
         display: flex;
         align-items: center;
         justify-content: center;

@@ -75,4 +75,7 @@ export default {
   async getBanners() {
     return await this.execute("GET", "/banners");
   },
+  async getHomeInfo() {
+    return await this.execute("GET", "/homeInfo");
+  },
 };

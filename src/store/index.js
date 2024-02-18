@@ -24,6 +24,7 @@ export const store = new Vuex.Store({
         ? Number(localStorage.getItem("favorites-count"))
         : 0,
     },
+    mainPhone: "",
   },
   getters: {
     page_title: (state) => {
@@ -46,6 +47,9 @@ export const store = new Vuex.Store({
     },
     city: (state) => {
       return state.city;
+    },
+    get_mainPhone: (state) => {
+      return state.mainPhone;
     },
   },
   mutations: {
@@ -147,6 +151,9 @@ export const store = new Vuex.Store({
       state.favorites.count = state.favorites.items.length;
       localStorage.setItem("favorites-count", state.favorites.items.length);
     },
+    set_mainPhone: (state, payload) => {
+      state.mainPhone = payload;
+    },
   },
   actions: {
     set_title: (context, payload) => {
@@ -191,6 +198,9 @@ export const store = new Vuex.Store({
     },
     toogle_favorites_item: (context, payload) => {
       context.commit("toogle_favorites_item", payload);
+    },
+    setMainPhone: (context, payload) => {
+      context.commit("set_mainPhone", payload);
     },
   },
   modules: {},

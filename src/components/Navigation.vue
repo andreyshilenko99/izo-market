@@ -131,7 +131,7 @@
             </div>
             <div class="nav__main-phone">
               <div class="nav_main-phone--div d-flex mr-3">
-                <a href="tel:+7(931)397-03-79"> +7 (931)397-03-79</a>
+                <a :href="'tel:' + get_mainPhone"> {{ get_mainPhone }} </a>
               </div>
               <button small class="btn pl-5" @click="dialog = true">
                 <img src="../assets/img/phone.svg" class="mr-2" alt="" />
@@ -204,7 +204,7 @@ import api from "../api";
 export default {
   name: "Navigation",
   computed: {
-    ...mapGetters(["backet_count"]),
+    ...mapGetters(["backet_count", "get_mainPhone"]),
   },
   watch: {
     targetCatId() {

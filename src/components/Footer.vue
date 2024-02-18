@@ -68,17 +68,17 @@
           <ul class="footer__footer footer_links">
             <li class="footer__nav-item">
               <img src="../assets/img/phoneFooter.svg" alt="" />
-              <a style="font-weight: bold" href="tel:+7(931)397-03-79">
-               +7 (931)397-03-79</a
-               >
+              <a style="font-weight: bold" :href="'tel:' + footerInfo.phone">
+                {{ footerInfo.phone }}</a
+              >
             </li>
             <li class="footer__nav-item">
-              <img src="../assets/img/email.svg" alt="" />info@izoprint.ru
+              <img src="../assets/img/email.svg" alt="" />
+              {{ footerInfo.email }}
             </li>
             <li class="footer__nav-item">
-              <img src="../assets/img/mark.svg" alt="" />195221,
-              Санкт-Петербург, <br />
-              Кораблестроителей 32
+              <img src="../assets/img/mark.svg" alt="" />
+              {{ footerInfo.address }}
             </li>
             <li class="footer__nav-item">
               <img src="../assets/img/clock.svg" alt="" />Пн-Пт: 9:00 — 18:00
@@ -126,7 +126,7 @@
           </ul>
         </v-col>
         <p class="footer_bottom mb-10 mb-md-0">
-          2023 © Все права защищены. IZOPRINT 1999-2023 г. | Сайт не является
+          2024 © Все права защищены. IZOPRINT 1999-2024 г. | Сайт не является
           публичной офертой и носит информационный характер.
         </p>
       </v-row>
@@ -195,7 +195,7 @@
           >Контакты</a
         >
         <div class="mobile_menu-phone">
-          <a href="tel:+7(931)397-03-79"> +7 (931)397-03-79</a>
+          <a :href="'tel:' + footerInfo.phone"> {{ footerInfo.phone }} </a>
 
           <button small class="btn" @click="dialog = true">
             <img src="../assets/img/phone.svg" class="mr-2" alt="" />
@@ -222,6 +222,11 @@ export default {
     openMenu: false,
     phone: "",
     name: "",
+    footerInfo: {
+      phone: "+7 (931)397-03-79",
+      email: "info@izoprint.ru",
+      address: "195221, Санкт-Петербург, Кораблестроителей 32",
+    },
   }),
   methods: {
     async sendForm() {
@@ -237,8 +242,14 @@ export default {
         $event.preventDefault();
       }
     },
+    async initInfo() {
+      // Получение информации
+      this.$store.dispatch("setMainPhone", this.footerInfo.phone);
+    },
   },
-  mounted() {},
+  mounted() {
+    this.initInfo();
+  },
 };
 </script>
 <style lang="scss">

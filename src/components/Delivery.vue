@@ -11,15 +11,7 @@
       Доставка
     </h1>
 
-    <h5 class="delivery_mainInfo">
-      Время обработки заказов: <br />
-      Пн.-Пт. - с 9:00 до 18:00
-
-      <br /><br /><br />
-
-      Заказ оформляется через корзину, после формирования заказа, с вами <br />
-      свяжется менеджер для уточнения деталей и выписки счета.
-    </h5>
+    <h5 class="delivery_mainInfo" v-html="deliveryInfo.description"></h5>
 
     <h2>Стоимость и способы доставки:</h2>
     <h5>Самовывоз</h5>
@@ -32,31 +24,32 @@
         style="border-radius: 10px"
       ></iframe>
       <div class="delivery_city">
-        <h6>Склад - Москва</h6>
+        <h6>{{ deliveryInfo.msk.name }}</h6>
         <span
-          ><img src="../assets/img/phoneFooter.svg" alt="" />+7 (495)
-          652-23-66</span
+          ><img src="../assets/img/phoneFooter.svg" alt="" />{{
+            deliveryInfo.msk.phone
+          }}</span
         >
         <span
-          ><img
-            src="../assets/img/email.svg"
-            alt=""
-          />izoprint@izoprint.ru</span
+          ><img src="../assets/img/email.svg" alt="" />{{
+            deliveryInfo.msk.email
+          }}</span
         >
         <span
-          ><img src="../assets/img/clock.svg" alt="" />Пн.-Пт. - с 8:00 до
-          17:00</span
+          ><img src="../assets/img/clock.svg" alt="" />{{
+            deliveryInfo.msk.time
+          }}</span
         >
         <span
-          ><img src="../assets/img/mark.svg" alt="" />город Москва, 2-й <br />
-          Иртышский пр., д.4, с.1А</span
+          ><img src="../assets/img/mark.svg" alt="" />{{
+            deliveryInfo.msk.address
+          }}</span
         >
       </div>
       <div class="delivery_car">
         <img src="../assets/img/time.svg" alt="" />
         <h6>
-          Бесплатная доставка по Москве в пределах МКАД при заказе от 40
-          тыс.рублей
+          {{ deliveryInfo.msk.description }}
         </h6>
       </div>
     </div>
@@ -69,29 +62,32 @@
         style="border-radius: 10px"
       ></iframe>
       <div class="delivery_city">
-        <h6>Склад - Санкт-Петербург</h6>
+        <h6>{{ deliveryInfo.spb.name }}</h6>
         <span
-          ><img src="../assets/img/phoneFooter.svg" alt="" />+7 (921)
-          928-33-76</span
+          ><img src="../assets/img/phoneFooter.svg" alt="" />{{
+            deliveryInfo.spb.phone
+          }}</span
         >
         <span
-          ><img src="../assets/img/email.svg" alt="" />sklad@izoprint.ru</span
+          ><img src="../assets/img/email.svg" alt="" />{{
+            deliveryInfo.spb.email
+          }}</span
         >
         <span
-          ><img src="../assets/img/clock.svg" alt="" />Пн.-Пт. - с 8:00 до
-          17:00</span
+          ><img src="../assets/img/clock.svg" alt="" />{{
+            deliveryInfo.spb.time
+          }}</span
         >
         <span
-          ><img src="../assets/img/mark.svg" alt="" />г. Санкт-Петербург, ул.
-          <br />
-          Салова, д. 35, лит. Б</span
+          ><img src="../assets/img/mark.svg" alt="" />{{
+            deliveryInfo.spb.address
+          }}</span
         >
       </div>
       <div class="delivery_car">
         <img src="../assets/img/time.svg" alt="" />
         <h6>
-          Бесплатная доставка по СПБ (в пределах 20 км) при заказе от 10
-          тыс.рублей
+          {{ deliveryInfo.spb.description }}
         </h6>
       </div>
     </div>
@@ -110,6 +106,35 @@ export default {
   name: "Delivery",
   data: () => ({
     dialog: false,
+    deliveryInfo: {
+      description: `
+      Время обработки заказов: <br />
+      Пн.-Пт. - с 9:00 до 18:00
+      <br />
+      <br />
+      <br />
+      Заказ оформляется через корзину, после формирования заказа, с вами <br />
+      свяжется менеджер для уточнения деталей и выписки счета.
+      `,
+      msk: {
+        name: "Склад - Москва",
+        phone: "+7 (495) 652-23-66",
+        email: "izoprint@izoprint.ru",
+        time: "Пн.-Пт. - с 8:00 до 17:00",
+        address: "город Москва, 2-й Иртышский пр., д.4, с.1А ",
+        description:
+          "Бесплатная доставка по Москве в пределах МКАД при заказе от 40 тыс.рублей",
+      },
+      spb: {
+        name: "Склад - Санкт-Петербург",
+        phone: "+7 (921) 928-33-76",
+        email: "sklad@izoprint.ru",
+        time: "Пн.-Пт. - с 8:00 до 17:00",
+        address: "г. Санкт-Петербург, ул. Салова, д. 35, лит. Б",
+        description:
+          "Бесплатная доставка по СПБ (в пределах 20 км) при заказе от 10 тыс.рублей",
+      },
+    },
   }),
   components: {},
 };
