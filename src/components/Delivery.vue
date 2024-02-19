@@ -102,6 +102,8 @@
 </template>
 
 <script>
+import api from '../api';
+
 export default {
   name: "Delivery",
   data: () => ({
@@ -136,7 +138,19 @@ export default {
       },
     },
   }),
+  methods: {
+    async initInfo(){
+      let res = await api.getDeliveryInfo();
+
+      if(res){
+        this.deliveryInfo = res.deliveryInfo
+      }
+    }
+  },
   components: {},
+  mounted(){
+    this.initInfo()
+  }
 };
 </script>
 <style lang="scss">

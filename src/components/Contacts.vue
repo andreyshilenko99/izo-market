@@ -269,6 +269,8 @@
 </template>
 
 <script>
+import api from '../api';
+
 export default {
   name: "Contacts",
   data: () => ({
@@ -361,8 +363,22 @@ export default {
       ],
     },
   }),
+  methods: {
+    async initInfo(){
+      let res = await api.getSalesInfo();
+      let res1 = await api.getStoragesInfo();
+
+      if(res){
+        this.sales = res.sales;
+      }
+      if (res1) {
+        this.contactInfo = res1.contactInfo;
+      }
+    }
+  },
   components: {},
   mounted() {
+    this.initInfo();
     if (window.location.hash) {
       document.querySelector(window.location.hash).scrollIntoView(false);
     }

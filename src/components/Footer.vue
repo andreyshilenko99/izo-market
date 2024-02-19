@@ -2,40 +2,20 @@
   <footer class="footer">
     <v-dialog v-model="dialog" max-width="560">
       <v-card class="d-flex call-dialog">
-        <a @click="dialog = false" class="dialog-close"
-          ><img src="../assets/img/close.svg" alt=""
-        /></a>
+        <a @click="dialog = false" class="dialog-close"><img src="../assets/img/close.svg" alt="" /></a>
         <v-card-text>
           <h3>Обратный звонок</h3>
           <form class="form">
             <label for="call-name">Ваше имя <b color="red ">*</b></label>
-            <input
-              required
-              id="call-name"
-              type="text"
-              placeholder="Введите имя"
-              v-model="name"
-            />
+            <input required id="call-name" type="text" placeholder="Введите имя" v-model="name" />
             <label for="call-phone">Телефон <b color="red ">*</b></label>
-            <input
-              required
-              id="call-phone"
-              type="tel"
-              placeholder="Введите телефон"
-              maxlength="11"
-              @keydown="onlyNumber"
-              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-              v-model="phone"
-            />
-            <button
-              :disabled="name == '' || phone == ''"
-              @click="
-                sendForm();
-                dialog = false;
-                dialog_thanks = true;
-              "
-              class="btn"
-            >
+            <input required id="call-phone" type="tel" placeholder="Введите телефон" maxlength="11" @keydown="onlyNumber"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" v-model="phone" />
+            <button :disabled="name == '' || phone == ''" @click="
+              sendForm();
+            dialog = false;
+            dialog_thanks = true;
+            " class="btn">
               Отправить
             </button>
           </form>
@@ -44,9 +24,7 @@
     </v-dialog>
     <v-dialog v-model="dialog_thanks" max-width="560">
       <v-card class="d-flex call-dialog thanks-dialog">
-        <a @click="dialog_thanks = false" class="dialog-close"
-          ><img src="../assets/img/close.svg" alt=""
-        /></a>
+        <a @click="dialog_thanks = false" class="dialog-close"><img src="../assets/img/close.svg" alt="" /></a>
         <v-card-text>
           <h3>Спасибо!</h3>
           <div class="thanks-text">
@@ -69,8 +47,7 @@
             <li class="footer__nav-item">
               <img src="../assets/img/phoneFooter.svg" alt="" />
               <a style="font-weight: bold" :href="'tel:' + footerInfo.phone">
-                {{ footerInfo.phone }}</a
-              >
+                {{ footerInfo.phone }}</a>
             </li>
             <li class="footer__nav-item">
               <img src="../assets/img/email.svg" alt="" />
@@ -126,7 +103,8 @@
           </ul>
         </v-col>
         <p class="footer_bottom mb-10 mb-md-0">
-          2024 © Все права защищены. IZOPRINT 1999-2024 г. | Сайт не является
+          {{ new Date().getFullYear() }} © Все права защищены. IZOPRINT 1999-{{ new Date().getFullYear() }} г. | Сайт не
+          является
           публичной офертой и носит информационный характер.
         </p>
       </v-row>
@@ -135,10 +113,7 @@
     <div class="footer__main-mobile d-block d-md-none">
       <div class="footer__main-mobile--bottom">
         <div class="footer-icon">
-          <a
-            class="footer-icon-link footer-icon-backet"
-            @click="openMenu = !openMenu"
-          >
+          <a class="footer-icon-link footer-icon-backet" @click="openMenu = !openMenu">
             <img src="../assets/img/List.svg" alt="" />
             <span>Меню</span>
           </a>
@@ -170,30 +145,10 @@
                 <img src="../assets/img/fire.svg" class="mr-1" alt="" />
                 Акции</a
               > -->
-        <a
-          @click="openMenu = false"
-          href="/catalog"
-          class="mobile_menu--items text"
-          >Каталог</a
-        >
-        <a
-          @click="openMenu = false"
-          href="/about"
-          class="mobile_menu--items text"
-          >О компании</a
-        >
-        <a
-          @click="openMenu = false"
-          href="/delivery"
-          class="mobile_menu--items text"
-          >Доставка</a
-        >
-        <a
-          @click="openMenu = false"
-          href="/contacts"
-          class="mobile_menu--items text"
-          >Контакты</a
-        >
+        <a @click="openMenu = false" href="/catalog" class="mobile_menu--items text">Каталог</a>
+        <a @click="openMenu = false" href="/about" class="mobile_menu--items text">О компании</a>
+        <a @click="openMenu = false" href="/delivery" class="mobile_menu--items text">Доставка</a>
+        <a @click="openMenu = false" href="/contacts" class="mobile_menu--items text">Контакты</a>
         <div class="mobile_menu-phone">
           <a :href="'tel:' + footerInfo.phone"> {{ footerInfo.phone }} </a>
 
@@ -229,6 +184,14 @@ export default {
     },
   }),
   methods: {
+    async initInfo() {
+      let res = await api.getFooterInfo();
+
+      if (res) {
+        this.footerInfo = res.footerInfo
+        this.$store.dispatch("setMainPhone", this.footerInfo.phone);
+      }
+    },
     async sendForm() {
       let data = {
         name: this.name,
@@ -241,10 +204,6 @@ export default {
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
         $event.preventDefault();
       }
-    },
-    async initInfo() {
-      // Получение информации
-      this.$store.dispatch("setMainPhone", this.footerInfo.phone);
     },
   },
   mounted() {
@@ -262,6 +221,7 @@ footer.footer {
     margin-bottom: 20px;
     font-weight: 500;
   }
+
   .footer_links {
     .footer__nav-item {
       margin-bottom: 20px;
@@ -281,6 +241,7 @@ footer.footer {
       color: #000;
     }
   }
+
   .footer_bottom {
     margin-top: 20px;
     font-weight: 400;
@@ -289,11 +250,13 @@ footer.footer {
     color: #8a8a8a;
   }
 }
+
 @media screen and (max-width: 1000px) {
   footer.footer .footer_links .footer__nav-item {
     font-size: 14px;
   }
 }
+
 .mobile_menu {
   position: fixed;
   top: 66px;
@@ -320,12 +283,14 @@ footer.footer {
       a {
         color: #000;
       }
+
       .btn {
         margin-right: auto;
       }
     }
   }
 }
+
 .footer__main-mobile {
   position: fixed;
   bottom: 0;
@@ -343,14 +308,17 @@ footer.footer {
       img {
         width: 22px;
       }
+
       display: flex;
       align-items: center;
       flex-direction: column;
+
       span {
         color: #696969;
       }
     }
   }
+
   .footer-icon-backet,
   .footer-icon-favotite {
     position: relative;
@@ -372,6 +340,7 @@ footer.footer {
       right: 12px;
     }
   }
+
   .footer-icon-favotite {
     i {
       right: 18px;

@@ -2,47 +2,22 @@
   <div class="about_page">
     <v-dialog v-model="dialog" max-width="560">
       <v-card class="d-flex call-dialog">
-        <a @click="dialog = false" class="dialog-close"
-          ><img src="../assets/img/close.svg" alt=""
-        /></a>
+        <a @click="dialog = false" class="dialog-close"><img src="../assets/img/close.svg" alt="" /></a>
         <v-card-text>
           <h3>Обратный звонок</h3>
           <div class="form">
             <label for="call-name1">Ваше имя <b color="red ">*</b></label>
-            <input
-              required
-              id="call-name1"
-              type="text"
-              placeholder="Введите имя"
-              v-model="name"
-            />
+            <input required id="call-name1" type="text" placeholder="Введите имя" v-model="name" />
             <label for="call-phone1">Телефон <b color="red ">*</b></label>
-            <input
-              required
-              id="call-phone1"
-              type="tel"
-              placeholder="Введите телефон"
-              maxlength="11"
-              @keydown="onlyNumber"
-              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-              v-model="phone"
-            />
+            <input required id="call-phone1" type="tel" placeholder="Введите телефон" maxlength="11" @keydown="onlyNumber"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" v-model="phone" />
             <label for="comment">Комментарий </label>
-            <input
-              id="comment"
-              type="text"
-              placeholder="Комментарий"
-              v-model="comment"
-            />
-            <button
-              :disabled="name == '' || phone == ''"
-              @click="
-                sendForm();
-                dialog = false;
-                dialog_thanks = true;
-              "
-              class="btn"
-            >
+            <input id="comment" type="text" placeholder="Комментарий" v-model="comment" />
+            <button :disabled="name == '' || phone == ''" @click="
+              sendForm();
+            dialog = false;
+            dialog_thanks = true;
+            " class="btn">
               Отправить
             </button>
           </div>
@@ -51,9 +26,7 @@
     </v-dialog>
     <v-dialog v-model="dialog_thanks" max-width="560">
       <v-card class="d-flex call-dialog thanks-dialog">
-        <a @click="dialog_thanks = false" class="dialog-close"
-          ><img src="../assets/img/close.svg" alt=""
-        /></a>
+        <a @click="dialog_thanks = false" class="dialog-close"><img src="../assets/img/close.svg" alt="" /></a>
         <v-card-text>
           <h3>Спасибо!</h3>
           <div class="thanks-text">
@@ -85,7 +58,7 @@
           </h6>
           <h6>
             <img src="../assets/img/manager.svg" alt="" /> Индивидуальная работа
-            с каждым заказчиком
+            с каждым клиентом
           </h6>
           <h6>
             <img src="../assets/img/map.svg" alt="" /> Доставка до двери по всей
@@ -106,28 +79,20 @@
           <ul>
             <li><span>Пленки для ламинирования (холодного/горячего);</span></li>
             <li>
-              <span
-                >Магнитные материалы (магнитный винил, лента, мягкое
-                железо);</span
-              >
+              <span>Магнитные материалы (магнитный винил, лента, мягкое
+                железо);</span>
             </li>
             <li>
-              <span
-                >Широкоформатная печать (магнитный винил под печать,
-                ферропленка, самоклеящаяся пленка);</span
-              >
+              <span>Широкоформатная печать (магнитный винил под печать,
+                ферропленка, самоклеящаяся пленка);</span>
             </li>
             <li>
-              <span
-                >Металлическая фурнитура (для папок, кольцевые,
-                прижимные);</span
-              >
+              <span>Металлическая фурнитура (для папок, кольцевые,
+                прижимные);</span>
             </li>
             <li>
-              <span
-                >Материалы для календарей (бобины, курсоры, ригели,
-                люверсы).</span
-              >
+              <span>Материалы для календарей (бобины, курсоры, ригели,
+                люверсы).</span>
             </li>
           </ul>
         </div>
@@ -135,16 +100,12 @@
           <h4>ОБОРУДОВАНИЕ:</h4>
           <ul>
             <li>
-              <span
-                >Для любых стадий печатного и производственного
-                процессов.;</span
-              >
+              <span>Для любых стадий печатного и производственного
+                процессов.;</span>
             </li>
             <li>
-              <span
-                >Поставляем из Европы и Азии новое и подержанное
-                оборудование;</span
-              >
+              <span>Поставляем из Европы и Азии новое и подержанное
+                оборудование;</span>
             </li>
             <li><span>Подбираем под задачи и требования заказчика;</span></li>
             <li><span>Помогаем с техническим сопровождением;</span></li>
@@ -164,10 +125,8 @@
         </p>
         <div class="callback_buttons">
           <button @click="dialog = true" class="btn btn-invert">
-            Заказать обратный звонок</button
-          ><button @click="dialog = true" class="btn btn-invert">
-            Задать вопрос менеджеру</button
-          ><button @click="dialog = true" class="btn btn-invert">
+            Заказать обратный звонок</button><button @click="dialog = true" class="btn btn-invert">
+            Задать вопрос менеджеру</button><button @click="dialog = true" class="btn btn-invert">
             Написать директору
           </button>
         </div>
@@ -214,6 +173,13 @@ export default {
       "IZOPRINT - это 20 лет на рынке полиграфических материалов и оборудования! Мы помогаем подбирать комплексные решения для задач вашего бизнеса.",
   }),
   methods: {
+    async initInfo() {
+      let res = await api.getAboutInfo();
+
+      if (res) {
+        this.aboutInfo = res.about.description[0];
+      }
+    },
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
@@ -235,6 +201,7 @@ export default {
   },
   components: {},
   mounted() {
+    this.initInfo()
     if (window.location.hash) {
       document.querySelector(window.location.hash).scrollIntoView(false);
     }

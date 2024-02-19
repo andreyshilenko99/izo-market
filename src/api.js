@@ -76,6 +76,21 @@ export default {
     return await this.execute("GET", "/banners");
   },
   async getHomeInfo() {
-    return await this.execute("GET", "/homeInfo");
+    return await this.execute("GET", "/homepage");
+  },
+  async getFooterInfo() {
+    return await this.execute("GET", "/footer");
+  },
+  async getSalesInfo() {
+    return await this.execute("GET", "/sales");
+  },
+  async getStoragesInfo() {
+    return await this.execute("GET", "/storages");
+  },
+  async getDeliveryInfo() {
+    return await this.execute("GET", "/delivery");
+  },
+  async getAboutInfo() {
+    return await this.execute("GET", "/about");
   },
 };

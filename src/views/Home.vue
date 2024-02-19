@@ -4,11 +4,7 @@
       <v-carousel height="400" hide-delimiter-background show-arrows-on-hover>
         <v-carousel-item v-for="banner in banners" :key="banner.id">
           <v-sheet height="100%" class="banner">
-            <a
-              target="_blank"
-              download
-              :href="url + 'images/' + banner.banner_file"
-            >
+            <a target="_blank" download :href="url + 'images/' + banner.banner_file">
               <img :src="url + 'images/' + banner.banner_image" alt="" />
             </a>
           </v-sheet>
@@ -16,18 +12,10 @@
       </v-carousel>
     </div>
     <div class="home_categories">
-      <div
-        class="home_categories-item"
-        v-for="category in categories"
-        :key="category.id"
-      >
+      <div class="home_categories-item" v-for="category in categories" :key="category.id">
         <h2>{{ category.name }}</h2>
         <div class="home_categories-list">
-          <div
-            class="home_categories-list--item"
-            v-for="item in category.items"
-            :key="item.id"
-          >
+          <div class="home_categories-list--item" v-for="item in category.items" :key="item.id">
             <a :href="'/item?id=' + item.id">
               <h5>{{ item.name }}</h5>
               <img :src="url + 'images/' + item.image" alt="" />
@@ -61,7 +49,7 @@ export default {
     items: [],
     homeInfo: {
       title:
-        "«IZO Маркет» — интернет-магазин материалов и оборудования для полиграфии в Санкт-Петербурге, Москве и Екатеринбурге",
+        "«IZO123 Маркет» — интернет-магазин материалов и оборудования для полиграфии в Санкт-Петербурге, Москве и Екатеринбурге",
       description: `В нашем магазине в СПб, Москве и Екатеринбурге можно выбрать и недорого
         купить магнитный винил, ферропленку, магнитное железо, магнитную ленту,
         а также пленки для ламинации. Сделайте покупку на сайте и с вами
@@ -78,6 +66,7 @@ export default {
     },
   }),
   mounted() {
+    this.initInfo();
     this.initItems();
     this.items = this.categories;
 
@@ -91,7 +80,12 @@ export default {
   },
   methods: {
     async initInfo() {
-      //
+      let res = await api.getHomeInfo();
+
+      if (res) {
+        res.homeInfo.description = res.homeInfo.description.replaceAll("\n", '<br>')
+        this.homeInfo = res.homeInfo
+      }
     },
     async initItems() {
       let answer = await api.getBanners();
@@ -211,6 +205,7 @@ export default {
       max-height: 400px;
     }
   }
+
   .banner {
     img {
       border-radius: 8px;
@@ -297,6 +292,7 @@ export default {
   .home_hits_left {
     width: 100%;
   }
+
   // .home_hits_right {
   //   width: 10%;
   // }
@@ -312,6 +308,7 @@ export default {
       .item-status--new {
         font-size: 10px;
       }
+
       .item-status--sale {
         font-size: 10px;
       }
@@ -323,10 +320,12 @@ export default {
   .home_categories .home_categories-item .home_categories-list--item {
     width: 32%;
   }
+
   .btn {
     line-height: 16px;
   }
 }
+
 @media screen and (max-width: 1100px) {
   .product-item {
     .item-buttons-wrapper {
@@ -344,32 +343,39 @@ export default {
       padding: 2px 5px;
     }
   }
+
   .home_hits .home_hits_list .home_hits-item {
     width: calc(33% - 20px);
   }
 }
+
 @media screen and (max-width: 960px) {
   .home_categories .home_categories-item .home_categories-list--item {
     width: 48%;
   }
+
   .home_hits .home_hits_list .home_hits-item {
     width: calc(48% - 20px);
   }
+
   .product-item .item-status--sale,
   .product-item .item-status--new {
     font-size: 10px !important;
   }
 }
+
 @media screen and (max-width: 600px) {
   .home_categories .home_categories-item .home_categories-list--item {
     width: 100%;
   }
+
   .home_hits .home_hits_list .home_hits-item {
     width: 100%;
   }
 
   .banner {
     height: 190px !important;
+
     a {
       display: block;
       position: relative;
