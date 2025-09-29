@@ -264,11 +264,18 @@ import VueHorizontal from "vue-horizontal";
 export default {
   name: "Item",
   watch: {
+    // количество → пересчёт цены
     count() {
       this.checkSale();
     },
+    // смена фильтра → сброс выбранного ряда
+    filterKey() {
+      this.resetSelection();
+    },
+    filterValue() {
+      this.resetSelection();
+    },
     additionalValue() {
-      // this.setAdditional();
       if (this.hugeArr.find((el) => el.values.length > 1)) {
         this.hugeArr.find((el) => el.values.length > 1).disabled = false;
         this.changeArr.forEach((el) => {
@@ -344,10 +351,15 @@ export default {
   }),
   computed: {
   filterAttributes() {
-  if (this.tableData.length === 0) return [];
-  return Object.keys(this.tableData[0]).filter(k => !k.startsWith("_") && k !== "Цена");
-},
+    if (this.tableData.length === 0) return [];
 
+    return Object.keys(this.tableData[0])
+      .filter(k => !k.startsWith("_") && k !== "Цена")   // исключаем служебные
+      .filter(key => {
+        const values = this.tableData.map(r => r[key]).filter(Boolean);
+        return new Set(values).size > 1;  // ✅ только если есть различия
+      });
+  },
   filterValues() {
     if (!this.filterKey) return [];
     let values = this.tableData.map(r => r[this.filterKey]).filter(Boolean);
@@ -356,9 +368,16 @@ export default {
   filteredTableData() {
     if (!this.filterKey || !this.filterValue) return this.tableData;
     return this.tableData.filter(r => r[this.filterKey] === this.filterValue);
-  }},
+  }
+},
   methods: {
-
+ resetSelection() {
+    this.selectedRow = null;
+    this.selectedKey = null;
+    this.price = 0;
+    this.totalPrice = 0;
+    this.sales = [];
+  },
   recalculatePrice() {
   if (!this.selectedRow) {
     this.price = 0;
