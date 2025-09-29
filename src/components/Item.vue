@@ -89,16 +89,16 @@
               {{ description }}
             </p>
           </div>
-          <div class="pageItem-characteristics">
-            <div
-              class="pageItem-characteristics--item"
-              v-for="item in itemChar"
-              :key="item.id"
-            >
-              <h5>{{ item.name }}</h5>
-              <h6>{{ item.value }}</h6>
-            </div>
-          </div>
+<!--          <div class="pageItem-characteristics">-->
+<!--            <div-->
+<!--              class="pageItem-characteristics&#45;&#45;item"-->
+<!--              v-for="item in itemChar"-->
+<!--              :key="item.id"-->
+<!--            >-->
+<!--              <h5>{{ item.name }}</h5>-->
+<!--              <h6>{{ item.value }}</h6>-->
+<!--            </div>-->
+<!--          </div>-->
         </div>
       </div>
       <div class="pageItem-right">
@@ -110,94 +110,108 @@
             <span v-else>Отсутсвует</span>
           </div>
           <div class="pageItem-variable">
-            <h6 v-if="additionalInfo" style="width: 100%">
-              {{ additionalInfoName }}
-            </h6>
-            <div v-if="additionalInfo" class="pageItem-variable-buttons">
-              <button
-                :disabled="additionalInfoDisabled"
-                class="btn btn-invert"
-                :active="additionalValue == additionalInfoArr[0]"
-                @click="additionalValue = additionalInfoArr[0]"
-              >
-                {{ additionalInfoArr[0] }}
-              </button>
-              <button
-                :disabled="additionalInfoDisabled"
-                class="btn btn-invert"
-                :active="additionalValue == additionalInfoArr[1]"
-                @click="additionalValue = additionalInfoArr[1]"
-              >
-                {{ additionalInfoArr[1] }}
-              </button>
-            </div>
-            <v-select
-              style="width: 100%"
-              v-for="elem in hugeArr.filter((el) => el.values.length > 1)"
-              :key="elem.name"
-              :label="elem.name + ' (' + elem.unit + ')'"
-              outlined
-              :items="elem.values"
-              v-model="changeArr.find((el) => el.name == elem.name).value"
-              dense
-              :disabled="elem.disabled"
-              @change="changeParam(elem.name)"
-            />
+  <!-- Панель фильтров -->
+  <div class="pageItem-filter pa-4 mb-5">
+    <v-row dense>
+      <v-col cols="12" sm="6">
+        <v-select
+          v-model="filterKey"
+          :items="filterAttributes"
+          label="Фильтр"
+          outlined
+          dense
+        />
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-select
+          v-model="filterValue"
+          :items="filterValues"
+          label="Значение"
+          outlined
+          dense
+        />
+      </v-col>
+    </v-row>
+  </div>
 
-            <div class="pageItem-variable--count">
-              <div class="item-count--wrapper">
-                <v-icon class="item-count-icon" @click="itemMinusCount"
-                  >mdi-minus</v-icon
-                >
-                <input
-                  @keypress="onlyNumber"
-                  type="text"
-                  class="item-count"
-                  v-model="count"
-                />
-                <v-icon class="item-count-icon" @click="itemPlusCount"
-                  >mdi-plus</v-icon
-                >
-              </div>
+  <!-- Таблица -->
+  <v-simple-table class="pageItem-table" v-if="tableData.length">
+    <thead>
+      <tr>
+        <th
+          v-for="(col, i) in Object.keys(tableData[0]).filter(k => !k.startsWith('_'))"
+          :key="i"
+        >
+          {{ col }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        v-for="(row, i) in filteredTableData"
+        :key="i"
+        :class="{ 'selected-row': selectedKey === i }"
+        @click="selectRow(row, i)"
+      >
+        <td
+          v-for="(col, j) in Object.keys(tableData[0]).filter(k => !k.startsWith('_'))"
+          :key="j"
+        >
+          {{ row[col] }}
+        </td>
+      </tr>
+    </tbody>
+  </v-simple-table>
 
-              <div class="pageItem-variable--price" v-if="target_attribute">
-                <h2>
-                  <span>Итого </span>
-                  <b>{{ prettify(totalPrice) }}<sup>*</sup> </b> ₽
-                </h2>
-                <h3>цена за {{ count }} шт * {{ price }} руб.</h3>
-              </div>
+  <!-- Блок цены -->
+  <div v-if="selectedRow" class="pageItem-variable--count">
+    <div class="item-count--wrapper">
+      <v-icon class="item-count-icon" @click="itemMinusCount">mdi-minus</v-icon>
+      <input
+        @keypress="onlyNumber"
+        type="text"
+        class="item-count"
+        v-model="count"
+      />
+      <v-icon class="item-count-icon" @click="itemPlusCount">mdi-plus</v-icon>
+    </div>
 
-              <div class="pageItem-variable--backet">
-                <button
-                  class="btn flex-grow-1"
-                  @click="addItem()"
-                  :disabled="target_attribute == null"
-                >
-                  <!-- changeBtn($event); -->
-                  <img src="../assets/img/cartW.svg" alt="" class="mr-2" /> В
-                  корзину
-                </button>
-                <span class="backet-dopInfo mt-1"
-                  >* возможно изменение цены в зависимости от курса, корректную
-                  цену на момент заказа сообщит менеджер</span
-                >
+    <!-- Контейнер цен -->
+<div class="pageItem-variable--priceBlock">
+  <!-- Итоговая сумма -->
+  <h2>
+    <span>Итого </span>
+    <b>{{ totalPrice.toLocaleString() }}</b> ₽
+  </h2>
 
-                <div class="pageItem-variable--salePrice">
-                  <ul class="item-bottom-price">
-                    <li
-                      class="item-bottom-el"
-                      v-for="sale in sales"
-                      :key="sale.id"
-                    >
-                      <span>от {{ sale.count }} шт. </span>
-                      <span>{{ sale.price }} ₽ / шт.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+  <!-- Старая цена (если есть скидка) -->
+  <h3 v-if="price !== initPrice" class="old-price">
+    Обычная цена: {{ initPrice.toLocaleString() }} ₽
+  </h3>
+
+  <!-- Цена за 1 шт -->
+  <h3>Цена за 1 шт: {{ price.toLocaleString() }} ₽</h3>
+
+  <!-- Количество -->
+  <h3>Кол-во: {{ count }} × {{ price.toLocaleString() }} ₽</h3>
+
+  <!-- Спеццены -->
+  <div class="pageItem-variable--salePrice">
+    <ul class="item-bottom-price" v-if="sales.length">
+      <li
+        class="item-bottom-el"
+        v-for="sale in sales"
+        :key="sale.id"
+      >
+        <span>от {{ sale.count }} шт.</span>
+        <span>{{ sale.price }} ₽ / шт.</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+  </div>
+</div>
         </div>
 
         <div class="pageItem-delivery">
@@ -271,6 +285,11 @@ export default {
     target_attribute: null,
     target_length: null,
     target_wide: null,
+    tableData: [],
+    selectedRow: null,
+    selectedKey: null,
+    filterKey: "",
+    filterValue: "",
     target_thickness: null,
     url: process.env.VUE_APP_ROOT_API,
     count: 1,
@@ -288,6 +307,7 @@ export default {
     itemFavorites: false,
     targetImage: "",
     tab: "",
+    finalPrice: 0,
     images: [],
     itemChar: [],
     category_id: 0,
@@ -322,7 +342,66 @@ export default {
     additionalInfoName: "",
     dialog_imgs: false,
   }),
+  computed: {
+  filterAttributes() {
+  if (this.tableData.length === 0) return [];
+  return Object.keys(this.tableData[0]).filter(k => !k.startsWith("_") && k !== "Цена");
+},
+
+  filterValues() {
+    if (!this.filterKey) return [];
+    let values = this.tableData.map(r => r[this.filterKey]).filter(Boolean);
+    return [...new Set(values)];
+  },
+  filteredTableData() {
+    if (!this.filterKey || !this.filterValue) return this.tableData;
+    return this.tableData.filter(r => r[this.filterKey] === this.filterValue);
+  }},
   methods: {
+
+  recalculatePrice() {
+  if (!this.selectedRow) {
+    this.price = 0;
+    this.totalPrice = 0;
+    return;
+  }
+
+  // начинаем с базовой цены
+  let unitPrice = this.initPrice;
+
+  // проверяем спецпредложения
+  if (this.sales && this.sales.length) {
+    const sorted = [...this.sales].sort((a, b) => a.count - b.count);
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      if (this.count >= sorted[i].count) {
+        unitPrice = Number(sorted[i].price);
+        break;
+      }
+    }
+  }
+
+  this.price = unitPrice;
+  this.totalPrice = this.count * unitPrice;
+},
+
+
+   selectRow(row, index) {
+  this.selectedRow = row;
+  this.selectedKey = index;
+
+  // базовая цена (число)
+  let basePrice = parseFloat(
+    (row["Цена"] || "0").toString().replace(/[^\d.]/g, "")
+  );
+
+  this.initPrice = basePrice;        // ✅ запоминаем "обычную" цену
+  this.sales = row._sales || [];     // спеццены
+  this.recalculatePrice();           // пересчёт по количеству
+},
+
+
+
+
     changeParam(name) {
       this.resetData();
       // this.additionalInfoDisabled = true;
@@ -548,6 +627,24 @@ export default {
       this.initBreadCrumbs();
 
       this.attributes = res.attribute;
+      this.tableData = this.attributes.map(attr => {
+  let row = {};
+  attr.param.forEach(p => {
+    row[p.name] = p.value + " " + (p.unit || "");
+    if (p.additional) {
+      row[p.name] = p.additional;
+    }
+  });
+  row["Цена"] = attr.price;
+  row._id = attr.id;
+  row._sales = Array.isArray(attr.offer) ? attr.offer.map(o => ({
+    id: o.id, count: o.offer, price: o.offer_price
+  })) : [];
+  return row;
+});
+console.log(JSON.parse(JSON.stringify(this.tableData)));
+
+
 
       this.attributes.forEach((a) => {
         a.param.forEach((el) => {
@@ -629,18 +726,16 @@ export default {
       this.totalPrice = this.count * this.price;
     },
     itemPlusCount() {
-      if (this.count <= 1) {
-        this.count = 1;
-      }
-      this.count = this.count + 1;
-    },
-    itemMinusCount() {
-      if (this.count <= 1) {
-        this.count = 1;
-      } else {
-        this.count = this.count - 1;
-      }
-    },
+  this.count++;
+  this.recalculatePrice(); // 👈 пересчёт с учётом sales
+},
+itemMinusCount() {
+  if (this.count > 1) {
+    this.count--;
+    this.recalculatePrice(); // 👈 пересчёт с учётом sales
+  }
+},
+
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
       if ((keyCode < 48 || keyCode > 57) && keyCode !== 46 && keyCode !== 8) {
@@ -724,6 +819,39 @@ export default {
 };
 </script>
 <style lang="scss">
+.pageItem-variable--priceBlock {
+  min-height: 180px; // фиксируем общую высоту, чтобы не прыгало
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  h2 {
+    margin-bottom: 5px;
+  }
+
+  h3 {
+    margin: 2px 0;
+  }
+
+  .old-price {
+    text-decoration: line-through;
+    color: #999;
+  }
+
+  .pageItem-variable--salePrice {
+    margin-top: 10px;
+  }
+}
+
+
+  .pageItem-table tr {
+  cursor: pointer;
+}
+
+.pageItem-table .selected-row {
+  background: #e6f7ff !important; /* нежно-голубой */
+  font-weight: 500;
+}
 .images-dialog {
   position: relative;
   .rightArrow,
@@ -734,6 +862,8 @@ export default {
     transform: translateY(-50%);
     cursor: pointer;
   }
+
+
   .leftArrow {
     left: 5px;
     transform: translateY(-50%) rotate(180deg);
@@ -742,6 +872,39 @@ export default {
     right: 5px;
   }
 }
+.pageItem-variable {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pageItem-filter {
+  box-shadow: 0px 0px 9px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pageItem-table {
+  width: 100%;
+  border: 1px solid #eee;
+
+  th {
+    background: #f8f8f8;
+    font-weight: 600;
+    color: #333;
+  }
+
+  td, th {
+    padding: 10px;
+    border: 1px solid #eee;
+    font-size: 14px;
+  }
+
+  tr:nth-child(even) {
+    background: #fafafa;
+  }
+}
+
 
 .pageItem {
   .v-hl-container {
