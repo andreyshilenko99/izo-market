@@ -27,6 +27,7 @@
     <div class="breadcrumbs">
       <v-breadcrumbs :items="breadcrumbs"></v-breadcrumbs>
     </div>
+
     <div class="category__panels">
       <vue-horizontal responsive>
         <a
@@ -41,23 +42,15 @@
         </a>
       </vue-horizontal>
     </div>
+
     <h1>
       {{ title }}
     </h1>
+
     <div class="pageItem-panel">
-      <!-- <span class="pageItem-panel--favorites"
-        ><img
-          v-if="itemFavorites"
-          src="../assets/img/heartFavActive.svg"
-          alt=""
-        /><img v-else src="../assets/img/heartFav.svg" alt="" />
-        В избранное
-      </span> -->
-      <!-- <span class="pageItem-panel--share"
-        ><img src="../assets/img/Share.svg" alt="" />
-        Поделиться
-      </span> -->
+      <!-- опциональные кнопки избранного/шеринга -->
     </div>
+
     <div class="pageItem-wrapper">
       <div class="pageItem-left">
         <div class="pageItem-photos">
@@ -83,24 +76,16 @@
             </div>
           </div>
         </div>
+
         <div class="pageItem-info">
           <div class="description">
             <p>
               {{ description }}
             </p>
           </div>
-<!--          <div class="pageItem-characteristics">-->
-<!--            <div-->
-<!--              class="pageItem-characteristics&#45;&#45;item"-->
-<!--              v-for="item in itemChar"-->
-<!--              :key="item.id"-->
-<!--            >-->
-<!--              <h5>{{ item.name }}</h5>-->
-<!--              <h6>{{ item.value }}</h6>-->
-<!--            </div>-->
-<!--          </div>-->
         </div>
       </div>
+
       <div class="pageItem-right">
         <div class="pageItem-actions">
           <div class="pageItem-hasIs">
@@ -109,109 +94,117 @@
             <span v-if="hasIs">В наличии</span>
             <span v-else>Отсутсвует</span>
           </div>
+
           <div class="pageItem-variable">
-  <!-- Панель фильтров -->
-  <div class="pageItem-filter pa-4 mb-5">
-    <v-row dense>
-      <v-col cols="12" sm="6">
-        <v-select
-          v-model="filterKey"
-          :items="filterAttributes"
-          label="Фильтр"
-          outlined
-          dense
-        />
-      </v-col>
-      <v-col cols="12" sm="6">
-        <v-select
-          v-model="filterValue"
-          :items="filterValues"
-          label="Значение"
-          outlined
-          dense
-        />
-      </v-col>
-    </v-row>
-  </div>
+            <!-- Панель фильтров (каждый фильтр — отдельная строка) -->
+            <div class="pageItem-filter pa-4 mb-5">
+              <v-row dense>
+                <v-col
+                  v-for="attr in visibleFilterAttributes"
+                  :key="attr"
+                  cols="12"
+                >
+                  <v-card outlined class="filter-box filter-row">
+                    <div class="filter-row__label">
+                      <span class="text-subtitle-2">{{ attr }}</span>
+                    </div>
+                    <div class="filter-row__control">
+                      <v-select
+                        v-model="filters[attr]"
+                        :items="getUniqueValuesFor(attr)"
+                        label="Выберите значение"
+                        outlined
+                        dense
+                        clearable
+                      />
+                    </div>
+                  </v-card>
+                </v-col>
 
-  <!-- Таблица -->
-  <v-simple-table class="pageItem-table" v-if="tableData.length">
-    <thead>
-      <tr>
-        <th
-          v-for="(col, i) in Object.keys(tableData[0]).filter(k => !k.startsWith('_'))"
-          :key="i"
-        >
-          {{ col }}
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="(row, i) in filteredTableData"
-        :key="i"
-        :class="{ 'selected-row': selectedKey === i }"
-        @click="selectRow(row, i)"
-      >
-        <td
-          v-for="(col, j) in Object.keys(tableData[0]).filter(k => !k.startsWith('_'))"
-          :key="j"
-        >
-          {{ row[col] }}
-        </td>
-      </tr>
-    </tbody>
-  </v-simple-table>
+                <!-- Глобальный сброс всех фильтров -->
+                <v-col cols="12" class="d-flex align-center">
+                  <v-btn color="secondary" outlined @click="clearFilters">
+                    Сбросить все фильтры
+                  </v-btn>
+                </v-col>
+              </v-row>
+            </div>
 
-  <!-- Блок цены -->
-  <div v-if="selectedRow" class="pageItem-variable--count">
-    <div class="item-count--wrapper">
-      <v-icon class="item-count-icon" @click="itemMinusCount">mdi-minus</v-icon>
-      <input
-        @keypress="onlyNumber"
-        type="text"
-        class="item-count"
-        v-model="count"
-      />
-      <v-icon class="item-count-icon" @click="itemPlusCount">mdi-plus</v-icon>
-    </div>
+            <!-- Таблица -->
+            <v-simple-table class="pageItem-table" v-if="tableData.length">
+              <thead>
+                <tr>
+                  <th
+                    v-for="(col, i) in Object.keys(tableData[0]).filter(
+                      (k) => !k.startsWith('_')
+                    )"
+                    :key="i"
+                  >
+                    {{ col }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(row, i) in filteredTableData"
+                  :key="i"
+                  :class="{ 'selected-row': selectedKey === i }"
+                  @click="selectRow(row, i)"
+                >
+                  <td
+                    v-for="(col, j) in Object.keys(tableData[0]).filter(
+                      (k) => !k.startsWith('_')
+                    )"
+                    :key="j"
+                  >
+                    {{ row[col] }}
+                  </td>
+                </tr>
+              </tbody>
+            </v-simple-table>
 
-    <!-- Контейнер цен -->
-<div class="pageItem-variable--priceBlock">
-  <!-- Итоговая сумма -->
-  <h2>
-    <span>Итого </span>
-    <b>{{ totalPrice.toLocaleString() }}</b> ₽
-  </h2>
+            <!-- Блок цены -->
+            <div v-if="selectedRow" class="pageItem-variable--count">
+              <div class="item-count--wrapper">
+                <v-icon class="item-count-icon" @click="itemMinusCount">mdi-minus</v-icon>
+                <input
+                  @keypress="onlyNumber"
+                  type="text"
+                  class="item-count"
+                  v-model="count"
+                />
+                <v-icon class="item-count-icon" @click="itemPlusCount">mdi-plus</v-icon>
+              </div>
 
-  <!-- Старая цена (если есть скидка) -->
-  <h3 v-if="price !== initPrice" class="old-price">
-    Обычная цена: {{ initPrice.toLocaleString() }} ₽
-  </h3>
+              <!-- Контейнер цен -->
+              <div class="pageItem-variable--priceBlock">
+                <h2>
+                  <span>Итого </span>
+                  <b>{{ totalPrice.toLocaleString() }}</b> ₽
+                </h2>
 
-  <!-- Цена за 1 шт -->
-  <h3>Цена за 1 шт: {{ price.toLocaleString() }} ₽</h3>
+                <h3 v-if="price !== initPrice" class="old-price">
+                  Обычная цена: {{ initPrice.toLocaleString() }} ₽
+                </h3>
 
-  <!-- Количество -->
-  <h3>Кол-во: {{ count }} × {{ price.toLocaleString() }} ₽</h3>
+                <h3>Цена за 1 шт: {{ price.toLocaleString() }} ₽</h3>
+                <h3>Кол-во: {{ count }} × {{ price.toLocaleString() }} ₽</h3>
 
-  <!-- Спеццены -->
-  <div class="pageItem-variable--salePrice">
-    <ul class="item-bottom-price" v-if="sales.length">
-      <li
-        class="item-bottom-el"
-        v-for="sale in sales"
-        :key="sale.id"
-      >
-        <span>от {{ sale.count }} шт.</span>
-        <span>{{ sale.price }} ₽ / шт.</span>
-      </li>
-    </ul>
-  </div>
-</div>
-
-  </div>
-</div>
+                <div class="pageItem-variable--salePrice">
+                  <ul class="item-bottom-price" v-if="sales.length">
+                    <li
+                      class="item-bottom-el"
+                      v-for="sale in sales"
+                      :key="sale.id"
+                    >
+                      <span>от {{ sale.count }} шт.</span>
+                      <span>{{ sale.price }} ₽ / шт.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="pageItem-delivery">
@@ -224,12 +217,14 @@
               тыс.рублей
             </h6>
           </div>
+
           <div class="pageItem-delivery--item mt-5">
             <h6>
               Бесплатная доставка по СПБ (в пределах 20 км) при заказе от 10
               тыс.рублей
             </h6>
           </div>
+
           <div class="pageItem-delivery--item mt-5">
             <h6 class="mb-4">Отправка транспортными компаниями:</h6>
             <h6 class="logotips">
@@ -246,6 +241,7 @@
               <img src="../assets/img/business_lines.png" alt="" />
             </h6>
           </div>
+
           <p class="mt-5">
             Подробнее смотрите на странице
             <router-link to="/delivery"> доставки</router-link>
@@ -264,17 +260,20 @@ import VueHorizontal from "vue-horizontal";
 export default {
   name: "Item",
   watch: {
-    // количество → пересчёт цены
     count() {
       this.checkSale();
     },
-    // смена фильтра → сброс выбранного ряда
-    filterKey() {
-      this.resetSelection();
+
+    tableData(newVal) {
+      if (newVal.length > 0 && Object.keys(this.filters).length === 0) {
+        this.$nextTick(this.initFiltersFromAttributes);
+      }
     },
-    filterValue() {
-      this.resetSelection();
+
+    item_id() {
+      this.$nextTick(this.initFiltersFromAttributes);
     },
+
     additionalValue() {
       if (this.hugeArr.find((el) => el.values.length > 1)) {
         this.hugeArr.find((el) => el.values.length > 1).disabled = false;
@@ -287,16 +286,35 @@ export default {
         return;
       }
     },
+
+    // глубокий вотчер для фасетов
+    filters: {
+      deep: true,
+      handler() {
+        this.resetSelection();
+      },
+    },
   },
   data: () => ({
+    itemFiltersConfig: {
+      1: ["Наличие клеевого слоя", "Толщина"],
+      2: ["Наличие клеевого слоя"],
+      3: ["Ширина", "Тип"],
+      4: ["Ширина"],
+      5: ["Ширина"],
+      6: ["Ширина"],
+      7: ["Ширина"],
+      8: ["Ширина"],
+      9: ["Тип", "Ширина"],
+    },
     target_attribute: null,
     target_length: null,
     target_wide: null,
     tableData: [],
     selectedRow: null,
     selectedKey: null,
-    filterKey: "",
-    filterValue: "",
+    filters: {},
+
     target_thickness: null,
     url: process.env.VUE_APP_ROOT_API,
     count: 1,
@@ -325,16 +343,8 @@ export default {
     wide_arr: [],
     length_arr: [],
     breadcrumbs: [
-      {
-        text: "Главная",
-        disabled: false,
-        href: "/",
-      },
-      {
-        text: "Каталог",
-        disabled: false,
-        href: "/catalog",
-      },
+      { text: "Главная", disabled: false, href: "/" },
+      { text: "Каталог", disabled: false, href: "/catalog" },
     ],
     sub_cateogrys: [],
     attributes: [],
@@ -350,81 +360,97 @@ export default {
     dialog_imgs: false,
   }),
   computed: {
-  filterAttributes() {
-    if (this.tableData.length === 0) return [];
-
-    return Object.keys(this.tableData[0])
-      .filter(k => !k.startsWith("_") && k !== "Цена")   // исключаем служебные
-      .filter(key => {
-        const values = this.tableData.map(r => r[key]).filter(Boolean);
-        return new Set(values).size > 1;  // ✅ только если есть различия
-      });
-  },
-  filterValues() {
-    if (!this.filterKey) return [];
-    let values = this.tableData.map(r => r[this.filterKey]).filter(Boolean);
-    return [...new Set(values)];
-  },
-  filteredTableData() {
-    if (!this.filterKey || !this.filterValue) return this.tableData;
-    return this.tableData.filter(r => r[this.filterKey] === this.filterValue);
-  }
-},
-  methods: {
- resetSelection() {
-    this.selectedRow = null;
-    this.selectedKey = null;
-    this.price = 0;
-    this.totalPrice = 0;
-    this.sales = [];
-  },
-  recalculatePrice() {
-  if (!this.selectedRow) {
-    this.price = 0;
-    this.totalPrice = 0;
-    return;
-  }
-
-  // начинаем с базовой цены
-  let unitPrice = this.initPrice;
-
-  // проверяем спецпредложения
-  if (this.sales && this.sales.length) {
-    const sorted = [...this.sales].sort((a, b) => a.count - b.count);
-    for (let i = sorted.length - 1; i >= 0; i--) {
-      if (this.count >= sorted[i].count) {
-        unitPrice = Number(sorted[i].price);
-        break;
+    visibleFilterAttributes() {
+      const allowed = this.itemFiltersConfig[this.item_id];
+      if (!allowed) return this.filterAttributes;
+      return this.filterAttributes.filter((f) => allowed.includes(f));
+    },
+    filterAttributes() {
+      const allowed = this.itemFiltersConfig[this.item_id];
+      return Array.isArray(allowed) ? allowed : [];
+    },
+    filteredTableData() {
+      let rows = this.tableData;
+      for (const [k, v] of Object.entries(this.filters)) {
+        if (v) rows = rows.filter((r) => r[k] === v);
       }
-    }
-  }
+      return rows;
+    },
+  },
+  methods: {
+    // Инициализация фасетов
+    initFiltersFromAttributes() {
+      const keys = this.visibleFilterAttributes;
+      const next = {};
+      keys.forEach((k) => (next[k] = ""));
+      this.filters = next;
+    },
 
-  this.price = unitPrice;
-  this.totalPrice = this.count * unitPrice;
-},
+    // Значения для конкретного фасета с учётом выбранных остальных
+    getUniqueValuesFor(attr) {
+      let rows = this.tableData;
+      for (const [k, v] of Object.entries(this.filters)) {
+        if (k !== attr && v) rows = rows.filter((r) => r[k] === v);
+      }
+      const values = rows.map((r) => r[attr]).filter(Boolean);
+      return [...new Set(values)];
+    },
 
+    // метод clearFilter оставлен на будущее, но не используется в шаблоне
+    clearFilter(attr) {
+      if (this.filters[attr]) {
+        this.$set(this.filters, attr, "");
+      }
+    },
 
-   selectRow(row, index) {
-  this.selectedRow = row;
-  this.selectedKey = index;
+    resetSelection() {
+      this.selectedRow = null;
+      this.selectedKey = null;
+      this.price = 0;
+      this.totalPrice = 0;
+      this.sales = [];
+    },
 
-  // базовая цена (число)
-  let basePrice = parseFloat(
-    (row["Цена"] || "0").toString().replace(/[^\d.]/g, "")
-  );
+    clearFilters() {
+      const next = { ...this.filters };
+      Object.keys(next).forEach((k) => (next[k] = ""));
+      this.filters = next;
+      this.resetSelection();
+    },
 
-  this.initPrice = basePrice;        // ✅ запоминаем "обычную" цену
-  this.sales = row._sales || [];     // спеццены
-  this.recalculatePrice();           // пересчёт по количеству
-},
+    recalculatePrice() {
+      if (!this.selectedRow) {
+        this.price = 0;
+        this.totalPrice = 0;
+        return;
+      }
+      let unitPrice = this.initPrice;
+      if (this.sales && this.sales.length) {
+        const sorted = [...this.sales].sort((a, b) => a.count - b.count);
+        for (let i = sorted.length - 1; i >= 0; i--) {
+          if (this.count >= sorted[i].count) {
+            unitPrice = Number(sorted[i].price);
+            break;
+          }
+        }
+      }
+      this.price = unitPrice;
+      this.totalPrice = this.count * unitPrice;
+    },
 
-
-
+    selectRow(row, index) {
+      this.selectedRow = row;
+      this.selectedKey = index;
+      let basePrice = parseFloat(
+        (row["Цена"] || "0").toString().replace(/[^\d.]/g, "")
+      );
+      this.initPrice = basePrice;
+      this.sales = row._sales || [];
+      this.recalculatePrice();
+    },
 
     changeParam(name) {
       this.resetData();
-      // this.additionalInfoDisabled = true;
-      // this.additionalValue = "";
 
       let countFull = 0;
 
@@ -552,6 +578,7 @@ export default {
             this.hugeArr.find((el) => el.name == "Втулка").values;
       }
     },
+
     setAdditional() {
       if (this.additionalValue) {
         let fFilter = this.changeArr[0];
@@ -578,6 +605,7 @@ export default {
         this.changeData();
       }
     },
+
     changeData() {
       if (this.target_attribute) {
         this.itemChar = [];
@@ -604,6 +632,7 @@ export default {
         this.resetData();
       }
     },
+
     resetData() {
       if (this.item_id == 1) {
         if (this.hugeArr.find((el) => el.name == "Длина").values[0])
@@ -621,7 +650,6 @@ export default {
           this.hugeArr.find((el) => el.name == "Втулка").values =
             this.hugeArr.find((el) => el.name == "Втулка").values;
       }
-      // this.additionalValue = "";
       this.target_attribute = null;
       this.itemChar = [];
       this.hugeArrInit.forEach((el) => {
@@ -636,6 +664,7 @@ export default {
       this.initPrice = 0;
       this.checkSale();
     },
+
     async initItem() {
       let res = await api.getItemById(this.item_id);
       this.title = res.name;
@@ -646,31 +675,31 @@ export default {
       this.initBreadCrumbs();
 
       this.attributes = res.attribute;
-      this.tableData = this.attributes.map(attr => {
-  let row = {};
-  attr.param.forEach(p => {
-    row[p.name] = p.value + " " + (p.unit || "");
-    if (p.additional) {
-      row[p.name] = p.additional;
-    }
-  });
-  row["Цена"] = attr.price;
-  row._id = attr.id;
-  row._sales = Array.isArray(attr.offer) ? attr.offer.map(o => ({
-    id: o.id, count: o.offer, price: o.offer_price
-  })) : [];
-  return row;
-});
-console.log(JSON.parse(JSON.stringify(this.tableData)));
-
-
+      this.tableData = this.attributes.map((attr) => {
+        let row = {};
+        attr.param.forEach((p) => {
+          row[p.name] = p.value + " " + (p.unit || "");
+          if (p.additional) {
+            row[p.name] = p.additional;
+          }
+        });
+        row["Цена"] = attr.price;
+        row._id = attr.id;
+        row._sales = Array.isArray(attr.offer)
+          ? attr.offer.map((o) => ({
+              id: o.id,
+              count: o.offer,
+              price: o.offer_price,
+            }))
+          : [];
+        return row;
+      });
+      console.log(JSON.parse(JSON.stringify(this.tableData)));
 
       this.attributes.forEach((a) => {
         a.param.forEach((el) => {
           if (this.hugeArrInit.find((i) => i.name == el.name)) {
-            this.hugeArrInit
-              .find((i) => i.name == el.name)
-              .values.push(el.value);
+            this.hugeArrInit.find((i) => i.name == el.name).values.push(el.value);
           } else {
             if (el.value) {
               let item = {
@@ -705,28 +734,23 @@ console.log(JSON.parse(JSON.stringify(this.tableData)));
         }
       } else {
         this.hugeArr.forEach((el) => {
-          this.changeArr.push({
-            name: el.name,
-            value: null,
-          });
+          this.changeArr.push({ name: el.name, value: null });
         });
         this.changeParam();
         this.checkSale();
-
+        this.$nextTick(this.initFiltersFromAttributes);
         return;
       }
 
       this.hugeArr.forEach((el) => {
-        this.changeArr.push({
-          name: el.name,
-          value: null,
-        });
+        this.changeArr.push({ name: el.name, value: null });
       });
 
       this.resetData();
-
       this.checkSale();
+      this.$nextTick(this.initFiltersFromAttributes);
     },
+
     checkSale() {
       let breakFor = false;
       this.price = this.initPrice;
@@ -736,7 +760,6 @@ console.log(JSON.parse(JSON.stringify(this.tableData)));
           if (this.count >= s.count) {
             if (breakFor) return;
             this.price = s.price;
-
             this.totalPrice = this.count * this.price;
             breakFor = true;
           }
@@ -744,16 +767,17 @@ console.log(JSON.parse(JSON.stringify(this.tableData)));
       }
       this.totalPrice = this.count * this.price;
     },
+
     itemPlusCount() {
-  this.count++;
-  this.recalculatePrice(); // 👈 пересчёт с учётом sales
-},
-itemMinusCount() {
-  if (this.count > 1) {
-    this.count--;
-    this.recalculatePrice(); // 👈 пересчёт с учётом sales
-  }
-},
+      this.count++;
+      this.recalculatePrice();
+    },
+    itemMinusCount() {
+      if (this.count > 1) {
+        this.count--;
+        this.recalculatePrice();
+      }
+    },
 
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
@@ -837,68 +861,64 @@ itemMinusCount() {
   components: { VueHorizontal },
 };
 </script>
+
 <style lang="scss">
 .pageItem-variable--priceBlock {
-  min-height: 180px; // фиксируем общую высоту, чтобы не прыгало
+  min-height: 180px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
 
-  h2 {
-    margin-bottom: 5px;
-  }
+  h2 { margin-bottom: 5px; }
+  h3 { margin: 2px 0; }
 
-  h3 {
-    margin: 2px 0;
-  }
-
-  .old-price {
-    text-decoration: line-through;
-    color: #999;
-  }
-
-  .pageItem-variable--salePrice {
-    margin-top: 10px;
-  }
+  .old-price { text-decoration: line-through; color: #999; }
+  .pageItem-variable--salePrice { margin-top: 10px; }
 }
 
+.pageItem-table tr { cursor: pointer; }
+.pageItem-table .selected-row { background: #e6f7ff !important; font-weight: 500; }
 
-  .pageItem-table tr {
-  cursor: pointer;
-}
-
-.pageItem-table .selected-row {
-  background: #e6f7ff !important; /* нежно-голубой */
-  font-weight: 500;
-}
+/* диалог изображений */
 .images-dialog {
   position: relative;
-  .rightArrow,
-  .leftArrow {
-    position: absolute;
-    width: 25px;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
+  .rightArrow, .leftArrow {
+    position: absolute; width: 25px; top: 50%;
+    transform: translateY(-50%); cursor: pointer;
   }
-
-
-  .leftArrow {
-    left: 5px;
-    transform: translateY(-50%) rotate(180deg);
-  }
-  .rightArrow {
-    right: 5px;
-  }
+  .leftArrow { left: 5px; transform: translateY(-50%) rotate(180deg); }
+  .rightArrow { right: 5px; }
 }
-.pageItem-variable {
+
+/* стили для боксов фильтров-строк */
+.filter-box { border-radius: 8px; }
+
+/* горизонтальная компоновка строки фильтра */
+.filter-row {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+
+  .filter-row__label {
+    min-width: 220px; /* фиксированная ширина под заголовок */
+    font-weight: 600;
+    color: #333;
+  }
+
+  .filter-row__control {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+
+    .v-input--dense { margin: 0; }
+  }
 }
+
+.pageItem-variable { display: flex; flex-direction: column; gap: 20px; }
 
 .pageItem-filter {
-  box-shadow: 0px 0px 9px rgba(0,0,0,0.1);
+  box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   background: #fff;
 }
@@ -908,369 +928,185 @@ itemMinusCount() {
   border: 1px solid #eee;
 
   th {
-    background: #f8f8f8;
-    font-weight: 600;
-    color: #333;
+    background: #f8f8f8; font-weight: 600; color: #333;
   }
-
   td, th {
-    padding: 10px;
-    border: 1px solid #eee;
-    font-size: 14px;
+    padding: 10px; border: 1px solid #eee; font-size: 14px;
   }
-
-  tr:nth-child(even) {
-    background: #fafafa;
-  }
+  tr:nth-child(even) { background: #fafafa; }
 }
 
-
 .pageItem {
-  .v-hl-container {
-    padding-left: 7px !important;
-    padding-right: 7px !important;
-  }
+  .v-hl-container { padding-left: 7px !important; padding-right: 7px !important; }
 
   .category__panels-item {
-    margin: 10px 0;
-    padding: 15px;
-    border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    column-gap: 15px;
-    height: 111px;
-
+    margin: 10px 0; padding: 15px; border-radius: 4px;
+    display: flex; justify-content: center; align-items: center;
+    column-gap: 15px; height: 111px;
     box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
     border: 1px solid transparent;
 
-    &:hover {
-      border: 1px solid var(--color);
-    }
-
-    h2 {
-      font-size: 15px;
-      line-height: 20px;
-      color: #000;
-    }
-
-    img {
-      width: 70px;
-      height: 70px;
-      object-fit: contain;
-    }
+    &:hover { border: 1px solid var(--color); }
+    h2 { font-size: 15px; line-height: 20px; color: #000; }
+    img { width: 70px; height: 70px; object-fit: contain; }
   }
+
   .pageItem-panel {
-    margin-top: 15px;
-    margin-bottom: 15px;
-    display: flex;
-    column-gap: 10px;
-
-    span {
-      display: flex;
-      align-items: center;
-      column-gap: 5px;
-    }
+    margin-top: 15px; margin-bottom: 15px; display: flex; column-gap: 10px;
+    span { display: flex; align-items: center; column-gap: 5px; }
   }
+
   .pageItem-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 40px;
+    display: flex; flex-wrap: wrap; column-gap: 40px;
+
     .pageItem-left {
-      width: 45%;
-      flex-grow: 1;
+      width: 45%; flex-grow: 1;
 
       .pageItem-photos {
         .pageItem-mainPhoto {
           height: 440px;
-          img {
-            object-fit: contain;
-            width: 100%;
-            height: 100%;
-          }
+          img { object-fit: contain; width: 100%; height: 100%; }
         }
         .pageItem-galery {
-          display: flex;
-          width: 100%;
-          justify-content: space-evenly;
+          display: flex; width: 100%; justify-content: space-evenly;
 
           &--item {
-            border-radius: 4px;
-            width: 80px;
-            height: 80px;
-
-            cursor: pointer;
-
-            img {
-              width: 100%;
-              height: 100%;
-              object-fit: contain;
-            }
+            border-radius: 4px; width: 80px; height: 80px; cursor: pointer;
+            img { width: 100%; height: 100%; object-fit: contain; }
           }
-
-          .galery-active {
-            border: 2px solid #1c472f;
-          }
+          .galery-active { border: 2px solid #1c472f; }
         }
       }
 
       .pageItem-tabs {
         margin-top: 20px;
-        .v-slide-group__content {
-          .v-tab {
-            margin-left: 0 !important;
-            color: #000;
-            text-transform: none;
-          }
+        .v-slide-group__content .v-tab {
+          margin-left: 0 !important; color: #000; text-transform: none;
         }
       }
 
       .pageItem-characteristics {
-        margin-top: 20px;
-        display: flex;
-        flex-direction: column;
-        row-gap: 20px;
+        margin-top: 20px; display: flex; flex-direction: column; row-gap: 20px;
         &--item {
-          display: block;
-          overflow-x: hidden;
-
+          display: block; overflow-x: hidden;
           &:before {
-            float: left;
-            width: 0;
-            white-space: nowrap;
+            float: left; width: 0; white-space: nowrap;
             content: ". . . . . . . . . . . . . . . . . . . . "
-              ". . . . . . . . . . . . . . . . . . . . "
-              ". . . . . . . . . . . . . . . . . . . . "
-              ". . . . . . . . . . . . . . . . . . . . ";
+                   ". . . . . . . . . . . . . . . . . . . . "
+                   ". . . . . . . . . . . . . . . . . . . . "
+                   ". . . . . . . . . . . . . . . . . . . . ";
           }
-
           h5 {
-            display: inline;
-            padding: 0;
-            overflow: hidden;
-            background: #fff;
-            color: rgba(34, 38, 45, 0.7);
-            font-weight: 400;
-            font-size: 16px;
-            line-height: 30px;
+            display: inline; padding: 0; overflow: hidden; background: #fff;
+            color: rgba(34, 38, 45, 0.7); font-weight: 400; font-size: 16px; line-height: 30px;
           }
-
           h6 {
-            background: #fff;
-            display: inline;
-            float: right;
-            color: rgba(34, 38, 45, 1);
-            font-weight: 400;
-            font-size: 16px;
-            line-height: 30px;
+            background: #fff; display: inline; float: right; color: rgba(34, 38, 45, 1);
+            font-weight: 400; font-size: 16px; line-height: 30px;
           }
         }
       }
-      .description {
-        margin-top: 20px;
-      }
+
+      .description { margin-top: 20px; }
     }
+
     .pageItem-right {
-      width: 45%;
-      flex-grow: 1;
+      width: 45%; flex-grow: 1;
 
       .pageItem-actions {
-        padding: 20px;
-        box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.1);
-        display: flex;
-        flex-direction: column;
+        padding: 20px; box-shadow: 0px 0px 9px rgba(0,0,0,0.1);
+        display: flex; flex-direction: column;
 
         .pageItem-hasIs {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          column-gap: 5px;
-          margin-bottom: 25px;
+          display: flex; align-items: center; justify-content: flex-start;
+          column-gap: 5px; margin-bottom: 25px;
         }
 
         .pageItem-variable {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
+          display: flex; flex-wrap: wrap; gap: 10px;
 
-          h6 {
-            width: 100%;
-          }
+          h6 { width: 100%; }
           .pageItem-variable-buttons {
-            width: 100%;
-            display: flex;
-            column-gap: 10px;
-
+            width: 100%; display: flex; column-gap: 10px;
             .btn {
-              margin: 0;
-
-              color: #a5a5ad;
-              border-color: #a5a5ad;
-              cursor: pointer;
-              border-width: 2px;
-
-              &:hover,
-              &[active] {
-                background: transparent;
-                color: var(--color);
-                font-weight: bold;
-                border-color: var(--color);
-              }
-              &:disabled {
-                color: rgba(0, 0, 0, 0.2);
-                font-weight: normal;
-                background: transparent;
-                border-width: 1px;
-              }
+              margin: 0; color: #a5a5ad; border-color: #a5a5ad; cursor: pointer; border-width: 2px;
+              &:hover, &[active] { background: transparent; color: var(--color); font-weight: bold; border-color: var(--color); }
+              &:disabled { color: rgba(0,0,0,0.2); font-weight: normal; background: transparent; border-width: 1px; }
             }
           }
 
           .pageItem-variable--count {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
+            width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
 
             .item-count--wrapper {
-              width: 180px;
-              display: flex;
-              justify-content: center;
-              column-gap: 5px;
-              border: 2px solid #e4e4e4;
-              border-radius: 4px;
-              height: 50px;
-              margin-bottom: 32px;
-
-              input {
-                text-align: center;
-                width: 40px;
-                outline: none;
-              }
-
-              .item-count-icon {
-                cursor: pointer;
-
-                &::after {
-                  display: none;
-                }
-              }
+              width: 180px; display: flex; justify-content: center; column-gap: 5px;
+              border: 2px solid #e4e4e4; border-radius: 4px; height: 50px; margin-bottom: 32px;
+              input { text-align: center; width: 40px; outline: none; }
+              .item-count-icon { cursor: pointer; &::after { display: none; } }
             }
 
-            .pageItem-variable--price {
-              margin-bottom: 20px;
-              span,
-              h3 {
-                font-weight: 300;
-                font-size: 16px;
-                line-height: 19px;
-                color: #1f2021;
-              }
-
-              b {
-                font-size: 36px;
-                line-height: 43px;
-              }
+            .pageItem-variable--price { margin-bottom: 20px;
+              span, h3 { font-weight: 300; font-size: 16px; line-height: 19px; color: #1f2021; }
+              b { font-size: 36px; line-height: 43px; }
             }
 
             .pageItem-variable--backet {
-              width: 100%;
-              display: flex;
-              flex-wrap: wrap;
-              column-gap: 20px;
-
-              .btn {
-                height: 50px;
-              }
-
-              .pageItem-variable--salePrice {
-                width: 100%;
-                margin-top: 20px;
-
-                .item-bottom-price {
-                  display: flex;
-                  flex-direction: column;
-                  row-gap: 3px;
+              width: 100%; display: flex; flex-wrap: wrap; column-gap: 20px;
+              .btn { height: 50px; }
+              .pageItem-variable--salePrice { width: 100%; margin-top: 20px;
+                .item-bottom-price { display: flex; flex-direction: column; row-gap: 3px;
                   .item-bottom-el {
-                    padding: 0px 8px;
-                    display: flex;
-                    justify-content: space-between;
-                    border: 1px solid #e4e4e4;
-                    border-radius: 4px;
-                    color: #969696;
+                    padding: 0px 8px; display: flex; justify-content: space-between;
+                    border: 1px solid #e4e4e4; border-radius: 4px; color: #969696;
                   }
                 }
               }
             }
           }
         }
-
-        .primary--text {
-          color: var(--color) !important;
-        }
       }
-      .pageItem-delivery {
-        margin-top: 30px;
-        padding: 20px;
-        box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.1);
-        display: flex;
-        flex-direction: column;
 
-        .pageItem-delivery--item {
-          .logotips {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-          }
-        }
-
-        h5 {
-          color: rgba(34, 38, 45, 0.8);
-        }
-      }
+      .primary--text { color: var(--color) !important; }
     }
 
-    .pageItem-items {
-      margin-top: 55px;
-      width: 100%;
-      display: flex;
-      column-gap: 15px;
-      flex-wrap: wrap;
+    .pageItem-delivery {
+      margin-top: 30px; padding: 20px; box-shadow: 0px 0px 9px rgba(0,0,0,0.1);
+      display: flex; flex-direction: column;
 
-      h2 {
-        width: 100%;
-        margin-bottom: 25px;
+      .pageItem-delivery--item {
+        .logotips { width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       }
-
-      .pageItem-items-item {
-        width: 19%;
-      }
+      h5 { color: rgba(34, 38, 45, 0.8); }
     }
+  }
+
+  .pageItem-items {
+    margin-top: 55px; width: 100%; display: flex; column-gap: 15px; flex-wrap: wrap;
+    h2 { width: 100%; margin-bottom: 25px; }
+    .pageItem-items-item { width: 19%; }
   }
 }
 
 @media screen and (max-width: 1500px) {
-  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
-    width: 24%;
-  }
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item { width: 24%; }
 }
 @media screen and (max-width: 1265px) {
-  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
-    width: 30%;
-  }
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item { width: 30%; }
 }
 @media screen and (max-width: 960px) {
+  .filter-row {
+    flex-wrap: wrap;
+    .filter-row__label { min-width: 100%; }
+  }
+
   .pageItem
     .pageItem-wrapper
     .pageItem-right
     .pageItem-actions
     .pageItem-variable
     .pageItem-variable--count
-    .pageItem-variable--backet {
-    row-gap: 20px;
-  }
+    .pageItem-variable--backet { row-gap: 20px; }
+
   .pageItem
     .pageItem-wrapper
     .pageItem-right
@@ -1278,61 +1114,35 @@ itemMinusCount() {
     .pageItem-variable
     .pageItem-variable--count
     .pageItem-variable--backet
-    .btn {
-    width: 100%;
-  }
+    .btn { width: 100%; }
+
   .pageItem-info {
-    .v-slide-group.v-item-group > .v-slide-group__prev {
-      display: none !important;
-    }
+    .v-slide-group.v-item-group > .v-slide-group__prev { display: none !important; }
   }
   .pageItem
     .pageItem-wrapper
     .pageItem-left
     .pageItem-tabs
     .v-slide-group__content
-    .v-tab {
-    font-size: 12px;
-  }
+    .v-tab { font-size: 12px; }
 }
 @media screen and (max-width: 760px) {
-  .pageItem .pageItem-wrapper .pageItem-left {
-    width: 100%;
-  }
-  .pageItem .pageItem-wrapper .pageItem-right {
-    width: 100%;
-    margin-top: 30px;
-  }
-  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
-    width: 48%;
-  }
-  .pageItem-variable--price {
-    margin-top: 20px;
-  }
-  .pageItem-variable-buttons {
-    .btn {
-      flex-grow: 1;
-    }
-  }
+  .pageItem .pageItem-wrapper .pageItem-left { width: 100%; }
+  .pageItem .pageItem-wrapper .pageItem-right { width: 100%; margin-top: 30px; }
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item { width: 48%; }
+  .pageItem-variable--price { margin-top: 20px; }
+  .pageItem-variable-buttons .btn { flex-grow: 1; }
   .pageItem
     .pageItem-wrapper
     .pageItem-right
     .pageItem-actions
     .pageItem-variable
     .pageItem-variable--count
-    .item-count--wrapper {
-    width: 100%;
-  }
-  .v-hl-btn-next.v-hl-btn-between {
-    transform: translate(20%) !important;
-  }
-  .v-hl-btn-prev.v-hl-btn-between {
-    transform: translate(-20%) !important;
-  }
+    .item-count--wrapper { width: 100%; }
+  .v-hl-btn-next.v-hl-btn-between { transform: translate(20%) !important; }
+  .v-hl-btn-prev.v-hl-btn-between { transform: translate(-20%) !important; }
 }
 @media screen and (max-width: 420px) {
-  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item {
-    width: 100%;
-  }
+  .pageItem .pageItem-wrapper .pageItem-items .pageItem-items-item { width: 100%; }
 }
 </style>

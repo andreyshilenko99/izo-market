@@ -178,7 +178,7 @@ export default {
     phone: "",
     name: "",
     footerInfo: {
-      phone: "+7 (931)397-03-79",
+      phone: "+7(812) 327 60 60",
       email: "info@izoprint.ru",
       address: "195221, Санкт-Петербург, Кораблестроителей 32",
     },

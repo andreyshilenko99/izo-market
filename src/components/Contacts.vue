@@ -110,13 +110,13 @@
               </h5>
               <h5>
                 <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 9:00 до
-                18:00
+                17:00
               </h5>
             </div>
           </div>
           <div class="contacts-item_map">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d559.7391556739584!2d38.195962829260246!3d55.86341899878645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414ad11166b81aa1%3A0xdf04b4ce5b251713!2z0YPQuy4g0JTQsNGH0L3QsNGPLCAxLCDQm9C-0YHQuNC90L4t0J_QtdGC0YDQvtCy0YHQutC40LksINCc0L7RgdC60L7QstGB0LrQsNGPINC-0LHQuy4sIDE0MTE1MA!5e0!3m2!1sru!2sru!4v1678544258022!5m2!1sru!2sru"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1972.171603977192!2d37.95363398589389!3d55.94518871387348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b52cf81672bde5%3A0x94be442fbd97d061!2z0YPQuy4g0JHRgNCw0LLQsNGA0YHQutCw0Y8sIDEwMCDRgTIsINCp0ZHQu9C60L7QstC-LCDQnNC-0YHQutC-0LLRgdC60LDRjyDQvtCx0LsuLCDQoNC-0YHRgdC40Y8sIDE0MTEwNw!5e0!3m2!1sru!2suk!4v1761027556809!5m2!1sru!2suk"
               width="330"
               height="330"
               style="border: 0"
@@ -126,41 +126,7 @@
             ></iframe>
           </div>
         </div>
-        <div class="contacts-item--right">
-          <div class="contacts-item_main">
-            <h3>{{ contactInfo.mskInfo.storage2.name }}</h3>
-            <div class="contacts-item--info">
-              <h5 class="address">
-                <img src="../assets/img/mark.svg" alt="" />{{
-                  contactInfo.mskInfo.storage2.address
-                }}
-              </h5>
-              <h5>
-                <img src="../assets/img/phoneFooter.svg" alt="" />
-                {{ contactInfo.mskInfo.storage2.phone }}
-              </h5>
-              <h5>
-                <img src="../assets/img/email.svg" alt="" />
-                {{ contactInfo.mskInfo.storage2.email }}
-              </h5>
-              <h5>
-                <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
-                18:00
-              </h5>
-            </div>
-          </div>
-          <div class="contacts-item_map">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2241.922200163666!2d37.75735793063366!3d55.811951034495195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b534ee4a3929a3%3A0x6bed941b80ac4d83!2zMi3QuSDQmNGA0YLRi9GI0YHQutC40Lkg0L_RgC3QtCwgNC4g0YHRgtGALiAx0JAsINCc0L7RgdC60LLQsCwgMTA3MTQz!5e0!3m2!1sru!2sru!4v1678544316924!5m2!1sru!2sru"
-              width="330"
-              height="330"
-              style="border: 0"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-        </div>
+
       </div>
     </div>
     <div class="contacts-item contacts_ecb">
@@ -222,8 +188,8 @@
                 {{ contactInfo.ekbInfo.storage2.email }}
               </h5>
               <h5>
-                <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:00 до
-                18:00
+                <img src="../assets/img/clock.svg" alt="" /> Пн.-Пт. - с 8:30 до
+                17:30
               </h5>
             </div>
           </div>
@@ -250,7 +216,8 @@
           v-for="item in sales.mskAndSpb"
           :key="item.name"
         >
-          <h6>{{ item.name }} - {{ item.phone }}</h6>
+          <h6>{{ item.name }}</h6>
+          <h6>{{ item.phone }}</h6>
           <h6>E-mail: {{ item.email }}</h6>
           <h6 v-if="item.additional">{{ item.additional }}</h6>
         </li>
@@ -259,7 +226,8 @@
 
       <ul class="managers-list ecb">
         <li class="managers-item" v-for="item in sales.ekb" :key="item.name">
-          <h6>{{ item.name }} - {{ item.phone }}</h6>
+          <h6>{{ item.name }}</h6>
+          <h6>{{ item.phone }}</h6>
           <h6>E-mail: {{ item.email }}</h6>
           <h6 v-if="item.additional">{{ item.additional }}</h6>
         </li>
@@ -282,7 +250,7 @@ export default {
           address:
             "199397, г. Санкт-Петербург, ул. Кораблестроителей, д. 32 кор. 1, лит. А, пом. 39Н",
           phone: "+7 (812) 327-60-60",
-          email: "sklad@izoprint.ru",
+          email: "izoprint@izoprint.ru",
         },
         storage2: {
           name: "Склад",
@@ -294,19 +262,13 @@ export default {
       },
       mskInfo: {
         storage1: {
-          name: "Склад 1",
+          name: "Склад",
           address:
-            "141150, Московская область, Щелковский район, г. Лосино-Петровский, ул. Дачная, дом 2, стр 1",
-          phone: "+7 (495) 526-33-37",
-          email: "izoprint@izoprint.ru",
+            "141107, Московская обл., г.Щелково, ул. Браварская д.100 стр2",
+          phone: "+7 (931) 101 98 16",
+          email: "msk-sklad@izoprint.ru ",
         },
-        storage2: {
-          name: "Склад 2",
-          address: "107497, город Москва, 2-й Иртышский пр., д.4, с.1А",
-          phone: "+7 (495) 526-33-37",
-          email: "izoprint@izoprint.ru",
-        },
-        mainPhone: "+7 (495) 627-75-88",
+        mainPhone: "+7 (931) 101 98 16",
       },
       ekbInfo: {
         storage1: {
@@ -329,27 +291,27 @@ export default {
     sales: {
       mskAndSpb: [
         {
-          name: "Лобынько Роман",
-          phone: "+7 (931) 397-02-11",
-          email: "spb5@izoprint.ru",
-          additional: "",
-        },
-        {
-          name: "Журавлева Ирина",
+          name: "Журавлева Ирина Михайловна",
           phone: "+7 (931) 398-21-46",
           email: "manager1@izoprint.ru",
-          additional: "ICQ: 622-674-875",
+          additional: "",
         },
         {
-          name: "Копейкина Ольга",
-          phone: "+7 (931) 397-04-62",
-          email: "manager2@izoprint.ru",
+          name: "Хурсина София Андреевна",
+          phone: "+7 (931) 398-21-25",
+          email: "manager3@izoprint.ru",
           additional: "",
+        },
+        {
+          name: "Стемповская Ольга Олеговна",
+          phone: "+7 (931) 398-21-25",
+          email: "manager4@izoprint.ru",
+          additional: "Менеджер по оборудованию",
         },
       ],
       ekb: [
         {
-          name: "Шихалева Татьяна",
+          name: "Фролова Ольга Васильевна",
           phone: "+7 (931) 101-87-55",
           email: "ekb3@izoprint.ru",
           additional: "",
